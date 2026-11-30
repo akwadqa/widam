@@ -2455,6 +2455,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your order has been delivered'**
   String get homeOrderTitleDelivered;
+
+  /// No description provided for @mubadaraBookNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Book now'**
+  String get mubadaraBookNow;
+
+  /// No description provided for @mubadaraSubsidized.
+  ///
+  /// In en, this message translates to:
+  /// **'Subsidized'**
+  String get mubadaraSubsidized;
+
+  /// No description provided for @mubadaraMockBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Eid offer · For citizens'**
+  String get mubadaraMockBadge;
+
+  /// No description provided for @mubadaraMockSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Subsidized price for families in Ramadan'**
+  String get mubadaraMockSubtitle;
+
+  /// No description provided for @mubadaraMockBookingDeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'9 Dhu al-Hijjah'**
+  String get mubadaraMockBookingDeadline;
+
+  /// No description provided for @mubadaraWeightRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight {min} - {max} kg'**
+  String mubadaraWeightRange(Object max, Object min);
+
+  /// No description provided for @mubadaraBookingAvailableUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking available until {date}'**
+  String mubadaraBookingAvailableUntil(Object date);
+
+  /// No description provided for @viewAll.
+  ///
+  /// In en, this message translates to:
+  /// **'View all'**
+  String get viewAll;
+
+  /// No description provided for @homeSignOffFirstLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepared with care'**
+  String get homeSignOffFirstLine;
+
+  /// No description provided for @homeSignOffSecondLine.
+  ///
+  /// In en, this message translates to:
+  /// **'every day,'**
+  String get homeSignOffSecondLine;
+
+  /// No description provided for @homeSignOffThirdLine.
+  ///
+  /// In en, this message translates to:
+  /// **'the Widam way!'**
+  String get homeSignOffThirdLine;
 }
 
 class _AppLocalizationsDelegate

@@ -6,9 +6,9 @@ part 'item.g.dart';
 @freezed
 abstract class Item with _$Item {
   factory Item({
-    required String websiteItemId,
-    required String websiteItemName,
-    required String imageView,
+    required String? websiteItemId,
+    required String? websiteItemName,
+    required String? imageView,
     required double quantity,
   }) = _Item;
 

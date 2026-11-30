@@ -88,7 +88,7 @@ class AppInitialController extends _$AppInitialController {
   }
 
   Future<void> setDefaultAddress(
-      WidgetRef ref, String geofenceId, String latitude, String longitude,
+      WidgetRef ref, String? geofenceId, String latitude, String longitude,
       [String? warehouseId]) async {
     ref
         .read(localLocationInfoProvider.notifier)

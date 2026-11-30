@@ -38,9 +38,9 @@ class AddressesListController extends _$AddressesListController {
 
   void _refreshAppLocationInfo(Address address) {
     ref.read(localLocationInfoProvider.notifier).setLocalLocationInfo(
-        address.latitude, address.longitude, address.warehouse?.warehouseId);
+        address.latitude ?? '0', address.longitude ?? '0', address.warehouse?.warehouseId);
     ref
         .read(localGeofenceIdProvider.notifier)
-        .setLocalGeofenceIdWithoutUpdateState(address.geofence!.geofenceId);
+        .setLocalGeofenceIdWithoutUpdateState(address.geofence?.geofenceId);
   }
 }

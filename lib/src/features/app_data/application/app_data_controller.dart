@@ -59,15 +59,15 @@ class AppDataController extends _$AppDataController {
     await ref
         .read(localLocationInfoProvider.notifier)
         .setLocalLocationInfo(
-          address.latitude,
-          address.longitude,
+          address.latitude ?? '0',
+          address.longitude ?? '0',
           address.warehouse?.warehouseId,
         );
 
     await ref
         .read(localGeofenceIdProvider.notifier)
         .setLocalGeofenceId(
-          address.geofence!.geofenceId,
+          address.geofence?.geofenceId,
         );
 
     final current = state.value;

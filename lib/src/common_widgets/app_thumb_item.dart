@@ -11,7 +11,8 @@ class AppThumbItem extends StatelessWidget {
   });
 
   final String quantity;
-  final String image;
+  /// Empty frame when `null` (the API may send no image).
+  final String? image;
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +27,9 @@ class AppThumbItem extends StatelessWidget {
         decoration: BoxDecoration(
           border: Border.all(color: AppColors.brightGray, width: 0.5),
           borderRadius: BorderRadius.circular(2),
-          image: DecorationImage(image: CachedNetworkImageProvider(image)),
+          image: image == null
+              ? null
+              : DecorationImage(image: CachedNetworkImageProvider(image!)),
         ),
       ),
     );

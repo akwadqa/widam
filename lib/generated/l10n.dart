@@ -3228,6 +3228,61 @@ class S {
   String get homeOrderTitleDelivered {
     return Intl.message('Your order has been delivered', name: 'homeOrderTitleDelivered', desc: '', args: []);
   }
+
+  /// `Book now`
+  String get mubadaraBookNow {
+    return Intl.message('Book now', name: 'mubadaraBookNow', desc: '', args: []);
+  }
+
+  /// `Subsidized`
+  String get mubadaraSubsidized {
+    return Intl.message('Subsidized', name: 'mubadaraSubsidized', desc: '', args: []);
+  }
+
+  /// `Eid offer · For citizens`
+  String get mubadaraMockBadge {
+    return Intl.message('Eid offer · For citizens', name: 'mubadaraMockBadge', desc: '', args: []);
+  }
+
+  /// `Subsidized price for families in Ramadan`
+  String get mubadaraMockSubtitle {
+    return Intl.message('Subsidized price for families in Ramadan', name: 'mubadaraMockSubtitle', desc: '', args: []);
+  }
+
+  /// `9 Dhu al-Hijjah`
+  String get mubadaraMockBookingDeadline {
+    return Intl.message('9 Dhu al-Hijjah', name: 'mubadaraMockBookingDeadline', desc: '', args: []);
+  }
+
+  /// `Weight {min} - {max} kg`
+  String mubadaraWeightRange(Object min, Object max) {
+    return Intl.message('Weight $min - $max kg', name: 'mubadaraWeightRange', desc: '', args: [min, max]);
+  }
+
+  /// `Booking available until {date}`
+  String mubadaraBookingAvailableUntil(Object date) {
+    return Intl.message('Booking available until $date', name: 'mubadaraBookingAvailableUntil', desc: '', args: [date]);
+  }
+
+  /// `View all`
+  String get viewAll {
+    return Intl.message('View all', name: 'viewAll', desc: '', args: []);
+  }
+
+  /// `Prepared with care`
+  String get homeSignOffFirstLine {
+    return Intl.message('Prepared with care', name: 'homeSignOffFirstLine', desc: '', args: []);
+  }
+
+  /// `every day,`
+  String get homeSignOffSecondLine {
+    return Intl.message('every day,', name: 'homeSignOffSecondLine', desc: '', args: []);
+  }
+
+  /// `the Widam way!`
+  String get homeSignOffThirdLine {
+    return Intl.message('the Widam way!', name: 'homeSignOffThirdLine', desc: '', args: []);
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

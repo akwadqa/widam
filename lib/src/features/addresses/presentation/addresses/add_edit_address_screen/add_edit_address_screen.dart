@@ -39,7 +39,7 @@ class AddEditAddressScreen extends ConsumerStatefulWidget {
   final Address? address;
   final String latitude;
   final String longitude;
-  final String geofenceId;
+  final String? geofenceId;
 
   @override
   ConsumerState<AddEditAddressScreen> createState() =>

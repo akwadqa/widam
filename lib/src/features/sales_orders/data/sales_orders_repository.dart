@@ -83,16 +83,13 @@ class SalesOrdersRepository {
 FutureOr<ProcessingOrder?> processingOrder(
   Ref ref,
 ) async {
-  try {
-    final isLoggedIn = ref.watch(userDataProvider);
-
-  if (isLoggedIn== null) {
+  final isLoggedIn = ref.watch(userDataProvider);
+  if (isLoggedIn == null) {
     return null;
   }
-
-  return ref
-      .watch(salesOrderRepositoryProvider)
-      .getProcessingOrder();
+  final repository = ref.watch(salesOrderRepositoryProvider);
+  try {
+    return await repository.getProcessingOrder();
   } catch (e) {
     return null;
   }

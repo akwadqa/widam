@@ -29,8 +29,8 @@ class AddressCard extends StatelessWidget {
               borderRadius: const BorderRadius.all(Radius.circular(3)),
               child: AppCachedNetworkImage(
                   imageUrl: getMapImageURL(
-                      address.latitude,
-                      address.longitude,
+                      address.latitude ?? '0',
+                      address.longitude ?? '0',
                       Directionality.of(context) == TextDirection.ltr
                           ? 'en'
                           : 'ar')),

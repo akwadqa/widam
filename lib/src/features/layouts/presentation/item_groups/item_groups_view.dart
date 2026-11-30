@@ -3,6 +3,7 @@ import '../../../layouts/domain/basic_item_group/basic_item_group.dart';
 import 'grid_item_groups.dart';
 import 'horizontal_grid_item_groups.dart';
 import 'horizontal_list_item_groups.dart';
+import '../widgets/block_section_header.dart';
 
 class ItemGroupsView extends StatelessWidget {
   const ItemGroupsView(
@@ -27,7 +28,13 @@ class ItemGroupsView extends StatelessWidget {
       return HorizontalGridItemGroups(
           itemGroups: itemGroups, backgroundColor: backgroundColor!);
     }
-    return HorizontalListItemGroups(itemGroups: itemGroups);
+    // Lists with the new section header (see `BlockItem`) align with it.
+    return HorizontalListItemGroups(
+      itemGroups: itemGroups,
+      horizontalPadding: showTitleBlock
+          ? BlockSectionHeader.horizontalPadding
+          : HorizontalListItemGroups.defaultHorizontalPadding,
+    );
   }
 }
 //       "block_id": "BLOCK-0064",

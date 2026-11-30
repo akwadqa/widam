@@ -128,7 +128,7 @@ class AddEditAddressScreen
     _i36.Address? address,
     required String latitude,
     required String longitude,
-    required String geofenceId,
+    required String? geofenceId,
     List<_i34.PageRouteInfo>? children,
   }) : super(
           AddEditAddressScreen.name,
@@ -176,7 +176,7 @@ class AddEditAddressScreenArgs {
 
   final String longitude;
 
-  final String geofenceId;
+  final String? geofenceId;
 
   @override
   String toString() {

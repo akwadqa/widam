@@ -57,8 +57,8 @@ class _RealTimeMap extends ConsumerWidget {
 
   LatLng _getLatLngFromAddress(Address address) {
     return LatLng(
-      double.parse(address.latitude),
-      double.parse(address.longitude),
+      double.parse(address.latitude ?? '0'),
+      double.parse(address.longitude ?? '0'),
     );
   }
 

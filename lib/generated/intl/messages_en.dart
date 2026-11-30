@@ -20,8 +20,23 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'en';
 
+  static String m0(Object min, Object max) => "Weight ${min} - ${max} kg";
+
+  static String m1(Object date) => "Booking available until ${date}";
+
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
+    "homeSignOffFirstLine": MessageLookupByLibrary.simpleMessage("Prepared with care"),
+    "homeSignOffSecondLine": MessageLookupByLibrary.simpleMessage("every day,"),
+    "homeSignOffThirdLine": MessageLookupByLibrary.simpleMessage("the Widam way!"),
+    "viewAll": MessageLookupByLibrary.simpleMessage("View all"),
+    "mubadaraBookNow": MessageLookupByLibrary.simpleMessage("Book now"),
+    "mubadaraSubsidized": MessageLookupByLibrary.simpleMessage("Subsidized"),
+    "mubadaraMockBadge": MessageLookupByLibrary.simpleMessage("Eid offer · For citizens"),
+    "mubadaraMockSubtitle": MessageLookupByLibrary.simpleMessage("Subsidized price for families in Ramadan"),
+    "mubadaraMockBookingDeadline": MessageLookupByLibrary.simpleMessage("9 Dhu al-Hijjah"),
+    "mubadaraWeightRange": m0,
+    "mubadaraBookingAvailableUntil": m1,
     "homeEarliestDelivery": MessageLookupByLibrary.simpleMessage("Earliest delivery"),
     "homeDeliverTo": MessageLookupByLibrary.simpleMessage("Deliver to"),
     "homeSwitchLanguage": MessageLookupByLibrary.simpleMessage("عربي"),

@@ -59,6 +59,9 @@ abstract class AppColors {
   static const Color poloBlue = Color(0xFF9DB9DF);
   static const Color skyBlue = Color(0xFF8FD3F5);
   static const Color paleCyanBlue = Color(0xFFBDE8FA);
+  static const Color royalBlue = Color(0xFF1558BE);
+  static const Color yellowGreen = Color(0xFF8CC63F);
+  static const Color periwinkleGray = Color(0xFFC9D6E6);
 
   static Color hexToColor(String hexColor) {
     hexColor = hexColor.replaceAll("#", "");

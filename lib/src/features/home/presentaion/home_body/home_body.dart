@@ -11,6 +11,7 @@ import '../../../../utils/utils.dart';
 import '../../../cart/presentation/cart_item_added_dialog/cart_item_added_dialog.dart';
 import '../../../layouts/presentation/blocks_list.dart';
 import 'widgets/home_body_order_tracking_card.dart';
+import 'widgets/home_body_sign_off.dart';
 
 class HomeBody extends ConsumerWidget {
   const HomeBody({super.key});
@@ -44,7 +45,7 @@ class HomeBody extends ConsumerWidget {
           break;
         case ShowCartDialog():
           Future.delayed(const Duration(milliseconds: 300), () {
-            _showCartDialog(context);
+            if (context.mounted) _showCartDialog(context);
           });
       }
     });
@@ -69,6 +70,7 @@ class HomeBody extends ConsumerWidget {
             SliverToBoxAdapter(child: SizedBox(height: _topFadeHeight)),
             SliverToBoxAdapter(child: HomeBodyOrderTrackingCard()),
             BlocksList(layoutType: LayoutType.home),
+            SliverToBoxAdapter(child: HomeBodySignOff()),
           ],
         ),
       ),

@@ -194,9 +194,9 @@ class __AnimatedListState extends State<_AnimatedList>
         onEdit: () {
           context.pushRoute(AddEditAddressScreen(
               address: address,
-              latitude: address.latitude,
-              longitude: address.longitude,
-              geofenceId: address.geofence!.geofenceId));
+              latitude: address.latitude ?? '0',
+              longitude: address.longitude ?? '0',
+              geofenceId: address.geofence?.geofenceId));
         });
   }
 }

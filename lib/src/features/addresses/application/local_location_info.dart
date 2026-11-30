@@ -51,13 +51,16 @@ class LocalGeofenceId extends _$LocalGeofenceId {
     return geofenceId;
   }
 
-  Future<void> setLocalGeofenceIdWithoutUpdateState(String geofenceId) async {
+  /// A `null` id (address without a geofence) keeps the saved geofence.
+  Future<void> setLocalGeofenceIdWithoutUpdateState(String? geofenceId) async {
+    if (geofenceId == null) return;
     SharedPreferences sharedPreferences =
         ref.read(sharedPreferencesProvider).requireValue;
     await sharedPreferences.setString(Keys.geofenceId, geofenceId);
   }
 
-  Future<void> setLocalGeofenceId(String geofenceId) async {
+  Future<void> setLocalGeofenceId(String? geofenceId) async {
+    if (geofenceId == null) return;
     await setLocalGeofenceIdWithoutUpdateState(geofenceId);
     state = geofenceId;
   }

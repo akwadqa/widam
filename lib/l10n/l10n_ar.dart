@@ -1210,4 +1210,41 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get homeOrderTitleDelivered => 'تم توصيل طلبك';
+
+  @override
+  String get mubadaraBookNow => 'احجز الآن';
+
+  @override
+  String get mubadaraSubsidized => 'مدعوم';
+
+  @override
+  String get mubadaraMockBadge => 'عرض العيد · للمواطنين';
+
+  @override
+  String get mubadaraMockSubtitle => 'سعر مدعوم للأسر خاص في رمضان';
+
+  @override
+  String get mubadaraMockBookingDeadline => '9 ذو الحجة';
+
+  @override
+  String mubadaraWeightRange(Object max, Object min) {
+    return 'الوزن $min - $max كغ';
+  }
+
+  @override
+  String mubadaraBookingAvailableUntil(Object date) {
+    return 'الحجز متاح حتى $date';
+  }
+
+  @override
+  String get viewAll => 'عرض الكل';
+
+  @override
+  String get homeSignOffFirstLine => 'يُحضر باهتمام';
+
+  @override
+  String get homeSignOffSecondLine => 'كل يوم،';
+
+  @override
+  String get homeSignOffThirdLine => 'على طريقة ودام!';
 }

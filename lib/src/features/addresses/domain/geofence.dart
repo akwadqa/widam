@@ -6,8 +6,8 @@ part 'geofence.g.dart';
 @freezed
 abstract class Geofence with _$Geofence {
   factory Geofence({
-    required String geofenceId,
-    required String geofenceName,
+    required String? geofenceId,
+    required String? geofenceName,
   }) = _Geofence;
 
   factory Geofence.fromJson(Map<String, dynamic> json) =>

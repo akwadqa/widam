@@ -390,5 +390,16 @@
   "homeOrderTitlePlaced": "تم استلام طلبك",
   "homeOrderTitlePreparing": "طلبك قيد التجهيز",
   "homeOrderTitleOnTheWay": "طلبك في الطريق",
-  "homeOrderTitleDelivered": "تم توصيل طلبك"
+  "homeOrderTitleDelivered": "تم توصيل طلبك",
+  "mubadaraBookNow": "احجز الآن",
+  "mubadaraSubsidized": "مدعوم",
+  "mubadaraMockBadge": "عرض العيد · للمواطنين",
+  "mubadaraMockSubtitle": "سعر مدعوم للأسر خاص في رمضان",
+  "mubadaraMockBookingDeadline": "9 ذو الحجة",
+  "mubadaraWeightRange": "الوزن {min} - {max} كغ",
+  "mubadaraBookingAvailableUntil": "الحجز متاح حتى {date}",
+  "viewAll": "عرض الكل",
+  "homeSignOffFirstLine": "يُحضر باهتمام",
+  "homeSignOffSecondLine": "كل يوم،",
+  "homeSignOffThirdLine": "على طريقة ودام!"
 }

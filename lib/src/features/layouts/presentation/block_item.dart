@@ -4,22 +4,60 @@ import '../../layouts/domain/block.dart';
 import '../../../theme/app_colors.dart';
 
 import 'block_data_item.dart';
+import 'categories/categories_block_view.dart';
+import 'category_tiles/category_tiles_block_view.dart';
+import 'mubadara/mubadara_block_view.dart';
+import 'widgets/block_section_header.dart';
 
 class BlockItem extends StatelessWidget {
   const BlockItem({super.key, required this.block});
 
   final Block block;
 
+  static const String _mubadaraBlockType = 'Mubadara';
+  static const String _itemGroupBlockType = 'Item Group';
+  static const String _squareViewType = 'Square';
+  static const String _horizontalScrollViewType = 'Horizontal Scroll';
+  static const EdgeInsets _sectionHeaderPadding = EdgeInsets.only(
+    left: BlockSectionHeader.horizontalPadding,
+    right: BlockSectionHeader.horizontalPadding,
+    bottom: 14,
+  );
+
+  /// Square category grids that show the category names use the new
+  /// designs; the ones without names keep the old grid.
+  bool get _isNamedSquareItemGroups =>
+      block.blockType == _itemGroupBlockType &&
+      block.viewType == _squareViewType &&
+      block.showTitleBlock == 1;
+
+  /// Horizontal category image lists ("Within everyone's reach") keep their
+  /// old content and only get the new section header.
+  bool get _usesSectionHeader =>
+      block.blockType == _itemGroupBlockType &&
+      block.viewType == _horizontalScrollViewType &&
+      block.showTitleBlock == 1;
+
   @override
   Widget build(BuildContext context) {
+    if (block.blockType == _mubadaraBlockType) {
+      return MubadaraBlockView(block: block);
+    }
+    if (_isNamedSquareItemGroups) {
+      // TODO(category-tiles): the API has no field that tells "Shop by
+      // category" from "Meat corner"; only the corner has a title icon.
+      // Switch on a dedicated view type once the backend adds one.
+      return block.icon != null
+          ? CategoryTilesBlockView(block: block)
+          : CategoriesBlockView(block: block);
+    }
     final backgroundColor = AppColors.hexToColor(block.background);
     final isBannerWithMultipleItems = block.blockType == 'Banner' &&
         block.data is List &&
         block.data.length > 1;
     final withoutHorizontalPadding = block.viewType == 'Circle' ||
         block.viewType == 'Horizontal Scroll' ||
-        block.blockType == 'Item' ||
-        block.blockType == 'Mubadara';
+        block.blockType == 'Item';
     const titlePadding = EdgeInsets.only(right: 10, left: 10, bottom: 10);
 
     Widget buildTitle() {
@@ -58,7 +96,10 @@ class BlockItem extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const SizedBox(height: 4),
-          Row(children: [buildTitle()]),
+          if (_usesSectionHeader)
+            _buildSectionHeader()
+          else
+            Row(children: [buildTitle()]),
           Padding(
             padding: isBannerWithMultipleItems || withoutHorizontalPadding
                 ? EdgeInsets.zero
@@ -68,6 +109,17 @@ class BlockItem extends StatelessWidget {
           const SizedBox(height: 4),
         ],
       ),
+    );
+  }
+
+  Widget _buildSectionHeader() {
+    final title = block.title;
+    if (block.showTitle == 0 || title == null) return const SizedBox.shrink();
+    return Padding(
+      padding: _sectionHeaderPadding,
+      // The cards here are images with no background color of their own, so
+      // the bar uses a fixed light blue ("item_group_background" is white).
+      child: BlockSectionHeader(title: title, accentColor: AppColors.babyBlue),
     );
   }
 }

@@ -391,5 +391,16 @@
   "homeOrderTitlePlaced": "We received your order",
   "homeOrderTitlePreparing": "Your order is being prepared",
   "homeOrderTitleOnTheWay": "Your order is on the way",
-  "homeOrderTitleDelivered": "Your order has been delivered"
+  "homeOrderTitleDelivered": "Your order has been delivered",
+  "mubadaraBookNow": "Book now",
+  "mubadaraSubsidized": "Subsidized",
+  "mubadaraMockBadge": "Eid offer · For citizens",
+  "mubadaraMockSubtitle": "Subsidized price for families in Ramadan",
+  "mubadaraMockBookingDeadline": "9 Dhu al-Hijjah",
+  "mubadaraWeightRange": "Weight {min} - {max} kg",
+  "mubadaraBookingAvailableUntil": "Booking available until {date}",
+  "viewAll": "View all",
+  "homeSignOffFirstLine": "Prepared with care",
+  "homeSignOffSecondLine": "every day,",
+  "homeSignOffThirdLine": "the Widam way!"
 }

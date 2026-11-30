@@ -7,8 +7,15 @@ import 'package:widam/src/utils/utils.dart';
 import '../../../layouts/domain/basic_item_group/basic_item_group.dart';
 
 class HorizontalListItemGroups extends ConsumerWidget {
-  const HorizontalListItemGroups({super.key, required this.itemGroups});
+  const HorizontalListItemGroups({
+    super.key,
+    required this.itemGroups,
+    this.horizontalPadding = defaultHorizontalPadding,
+  });
   final List<BasicItemGroup> itemGroups;
+  final double horizontalPadding;
+
+  static const double defaultHorizontalPadding = 10;
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return SizedBox(
@@ -40,7 +47,7 @@ class HorizontalListItemGroups extends ConsumerWidget {
         scrollDirection: Axis.horizontal,
         separatorBuilder: (BuildContext context, int index) =>
             const SizedBox(width: 10),
-        padding: const EdgeInsets.symmetric(horizontal: 10),
+        padding: EdgeInsets.symmetric(horizontal: horizontalPadding),
       ),
     );
   }

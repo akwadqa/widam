@@ -1214,4 +1214,41 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeOrderTitleDelivered => 'Your order has been delivered';
+
+  @override
+  String get mubadaraBookNow => 'Book now';
+
+  @override
+  String get mubadaraSubsidized => 'Subsidized';
+
+  @override
+  String get mubadaraMockBadge => 'Eid offer · For citizens';
+
+  @override
+  String get mubadaraMockSubtitle => 'Subsidized price for families in Ramadan';
+
+  @override
+  String get mubadaraMockBookingDeadline => '9 Dhu al-Hijjah';
+
+  @override
+  String mubadaraWeightRange(Object max, Object min) {
+    return 'Weight $min - $max kg';
+  }
+
+  @override
+  String mubadaraBookingAvailableUntil(Object date) {
+    return 'Booking available until $date';
+  }
+
+  @override
+  String get viewAll => 'View all';
+
+  @override
+  String get homeSignOffFirstLine => 'Prepared with care';
+
+  @override
+  String get homeSignOffSecondLine => 'every day,';
+
+  @override
+  String get homeSignOffThirdLine => 'the Widam way!';
 }
