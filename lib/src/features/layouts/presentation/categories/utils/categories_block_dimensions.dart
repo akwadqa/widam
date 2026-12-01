@@ -24,8 +24,17 @@ abstract final class CategoriesBlockDimensions {
   /// Image height relative to its width.
   static const double imageAspectRatio = 0.92;
 
-  static int columnsCount(int itemsCount) =>
-      (itemsCount / rowsCount).ceil();
+  /// Few items stay in one row instead of one item per row; the grid only
+  /// grows to [rowsCount] rows when the first rows are full.
+  static int rowsFor(int itemsCount) {
+    final rows = (itemsCount / visibleColumns).ceil();
+    return rows < rowsCount ? rows : rowsCount;
+  }
+
+  static int columnsCount(int itemsCount) {
+    final rows = rowsFor(itemsCount);
+    return rows == 0 ? 0 : (itemsCount / rows).ceil();
+  }
 
   /// Width of one card for the given block width.
   static double cardWidth(double availableWidth, {required int columns}) {

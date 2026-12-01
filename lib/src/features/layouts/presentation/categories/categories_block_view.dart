@@ -110,9 +110,7 @@ class _CategoriesGridState extends State<_CategoriesGrid> {
   @override
   Widget build(BuildContext context) {
     final itemGroups = widget.itemGroups;
-    final rows = itemGroups.length < CategoriesBlockDimensions.rowsCount
-        ? itemGroups.length
-        : CategoriesBlockDimensions.rowsCount;
+    final rows = CategoriesBlockDimensions.rowsFor(itemGroups.length);
     final columns = CategoriesBlockDimensions.columnsCount(itemGroups.length);
     final pages = CategoriesBlockDimensions.pagesCount(columns);
 

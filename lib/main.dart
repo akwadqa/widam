@@ -13,7 +13,7 @@ import 'src/app.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   // Riverpod 3 retries failed providers automatically; keep the old
-  // behaviour so API errors surface immediately instead of being retried.
+  // behaviour so API errors surface immediately instead of being retried.مح 
   final container = ProviderContainer(
     observers: [RiverpodObserver()],
     retry: (retryCount, error) => null,
@@ -34,34 +34,3 @@ Future<void> main() async {
   runApp(UncontrolledProviderScope(
       container: container, child: App(analytics: analytics)));
 }
-
-
-// تغيير اللغة في اول صفحة
-
-// في صفحة الضيوف و تعديل الضيف تثبيت الرقم  من جهته
-
-// انتبه عال sample data في ال templates 
-
-// اضافة صورة لل confirm او decline في حال رجعت
-
-// الغاء زر التعديل في ال templates 
-
-// تعديل الخطوط للعربية و التأكيد
-
-// اضافة مسافة guests cards 
-
-// تعديل ضيف من الاكسل انتباه للغة العريبة في الرقم
-
-// جهات الاتصال ايضا 
-
-// اضافة ضيف من جهات الاتصال لا استطيع اضافة مقاعد اضافية له 
-
-// في المعاينة لا تظهر اسمه ال tamplate كليا عن التعديل 
-
-// انتباه لل oncick  في تعيدل الضيف بعد انشاءه 
-
-// اظهار تحميل بعد انشاء المناسبة بحيث يتم تأكيد ان الدعوات ارسلت
-
-// الشيك ان اليدوي نفسه بس بدون QR و نمرر ال Guest invitee 
-
-// تأكد من ال template الخاصة بالتذكير و قد تظهر صورة 

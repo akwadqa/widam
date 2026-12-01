@@ -4,9 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../../common_widgets/app_cached_network_image.dart';
 import '../../../../../theme/app_colors.dart';
 import '../../../../../theme/app_text_styles.dart';
-import '../../../../../utils/utils.dart';
-import '../../../../item_groups/presentation/item_group_screen/params_controller.dart';
 import '../../../domain/basic_item_group/basic_item_group.dart';
+import '../../utils/item_group_navigation.dart';
 
 /// Wide category tile on [cardColor]: image on [imageBackgroundColor], the
 /// name in up to two lines and an arrow. Tapping it opens the category screen.
@@ -39,11 +38,8 @@ class CategoryTilesBlockTile extends ConsumerWidget {
       ),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
-        onTap: () {
-          ref.read(paramsControllerProvider.notifier).set(itemGroup.parameters);
-          pushItemGroupScreen(
-              context: context, itemGroupId: itemGroup.itemGroupId);
-        },
+        onTap: () =>
+            openItemGroup(context: context, ref: ref, itemGroup: itemGroup),
         child: Padding(
           padding: const EdgeInsetsDirectional.fromSTEB(
               _padding, _padding, _padding + 4, _padding),

@@ -4,9 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../../common_widgets/app_cached_network_image.dart';
 import '../../../../../theme/app_colors.dart';
 import '../../../../../theme/app_text_styles.dart';
-import '../../../../../utils/utils.dart';
-import '../../../../item_groups/presentation/item_group_screen/params_controller.dart';
 import '../../../domain/basic_item_group/basic_item_group.dart';
+import '../../utils/item_group_navigation.dart';
 import '../utils/categories_block_dimensions.dart';
 
 /// White card of one category: image on a colored box and the name under
@@ -41,13 +40,8 @@ class CategoriesBlockItemCard extends ConsumerWidget {
         ),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
-          onTap: () {
-            ref
-                .read(paramsControllerProvider.notifier)
-                .set(itemGroup.parameters);
-            pushItemGroupScreen(
-                context: context, itemGroupId: itemGroup.itemGroupId);
-          },
+          onTap: () =>
+              openItemGroup(context: context, ref: ref, itemGroup: itemGroup),
           child: Padding(
             padding: const EdgeInsets.all(CategoriesBlockDimensions.cardPadding),
             child: Column(

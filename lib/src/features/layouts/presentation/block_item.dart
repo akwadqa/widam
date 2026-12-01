@@ -5,6 +5,7 @@ import '../../../theme/app_colors.dart';
 
 import 'block_data_item.dart';
 import 'categories/categories_block_view.dart';
+import 'category_circles/category_circles_block_view.dart';
 import 'category_tiles/category_tiles_block_view.dart';
 import 'mubadara/mubadara_block_view.dart';
 import 'widgets/block_section_header.dart';
@@ -31,6 +32,13 @@ class BlockItem extends StatelessWidget {
       block.viewType == _squareViewType &&
       block.showTitleBlock == 1;
 
+  bool get _hasWhiteItemBackground {
+    final itemBackground = block.itemGroupBackground;
+    return itemBackground == null ||
+        AppColors.hexToColor(itemBackground).toARGB32() ==
+            Colors.white.toARGB32();
+  }
+
   /// Horizontal category image lists ("Within everyone's reach") keep their
   /// old content and only get the new section header.
   bool get _usesSectionHeader =>
@@ -44,12 +52,16 @@ class BlockItem extends StatelessWidget {
       return MubadaraBlockView(block: block);
     }
     if (_isNamedSquareItemGroups) {
-      // TODO(category-tiles): the API has no field that tells "Shop by
-      // category" from "Meat corner"; only the corner has a title icon.
-      // Switch on a dedicated view type once the backend adds one.
-      return block.icon != null
-          ? CategoryTilesBlockView(block: block)
-          : CategoriesBlockView(block: block);
+      // TODO(category-tiles): the API has no field that tells these designs
+      // apart, so they are picked from the data: "Meat corner" is the only
+      // one with a title icon, and "Latest products" the only one whose
+      // cards have no background color (white). Switch on dedicated view
+      // types once the backend adds them.
+      if (block.icon != null) return CategoryTilesBlockView(block: block);
+      if (_hasWhiteItemBackground) {
+        return CategoryCirclesBlockView(block: block);
+      }
+      return CategoriesBlockView(block: block);
     }
     final backgroundColor = AppColors.hexToColor(block.background);
     final isBannerWithMultipleItems = block.blockType == 'Banner' &&
