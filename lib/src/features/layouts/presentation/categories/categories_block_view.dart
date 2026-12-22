@@ -6,6 +6,7 @@ import '../../../../utils/utils.dart';
 import '../../domain/basic_item_group/basic_item_group.dart';
 import '../../domain/block.dart';
 import '../item_groups/item_groups_bottom_sheet.dart';
+import '../utils/block_background.dart';
 import '../widgets/block_section_header.dart';
 import 'utils/categories_block_dimensions.dart';
 import 'widgets/categories_block_item_card.dart';
@@ -35,8 +36,11 @@ class CategoriesBlockView extends StatelessWidget {
         : AppColors.iceBlue;
     final header = _buildHeader(context, itemGroups, accentColor);
 
-    return ColoredBox(
-      color: AppColors.hexToColor(block.background),
+    return DecoratedBox(
+      decoration: blockBackground(
+        AppColors.hexToColor(block.background),
+        hasGradient: block.hasGradient,
+      ),
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: _verticalPadding),
         child: Column(

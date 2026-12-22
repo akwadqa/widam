@@ -64,9 +64,6 @@ class _MubadaraBlockContent extends StatelessWidget {
     if (items.isEmpty) return const SizedBox.shrink();
     return MubadaraBlockFrame(
       block: block,
-      // TODO(mubadara): the API has no background image for the block yet.
-      // Pass it here once the backend adds it; null shows the blue gradient.
-      backgroundImageUrl: null,
       child: MubadaraBlockItemsList(
         items: items,
         attributionToken: block.attributionToken,

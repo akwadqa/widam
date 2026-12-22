@@ -1251,4 +1251,267 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeSignOffThirdLine => 'the Widam way!';
+
+  @override
+  String get mubadaraOrderBannerTitle => 'Mubadara order';
+
+  @override
+  String get mubadaraOrderBannerText =>
+      'Choose delivery or pickup from a butchery or pickup point. Options for Mubadara products only.';
+
+  @override
+  String get mubadaraTag => 'Mubadara';
+
+  @override
+  String get fulfilmentMethod => 'Receiving method';
+
+  @override
+  String get fulfilmentDelivery => 'Delivery';
+
+  @override
+  String get fulfilmentDeliverySubtitle => 'To your address';
+
+  @override
+  String get fulfilmentPickup => 'Pickup';
+
+  @override
+  String get fulfilmentPickupSubtitle => 'From a butchery or pickup point';
+
+  @override
+  String get deliverTo => 'Deliver to';
+
+  @override
+  String get addDeliveryAddress => 'Add a delivery address';
+
+  @override
+  String get deliveryTime => 'Delivery time';
+
+  @override
+  String get pickupPlace => 'Pickup place';
+
+  @override
+  String get pickupTimeTitle => 'Pickup time';
+
+  @override
+  String pickupSlotsAt(Object name) {
+    return 'Available times at $name';
+  }
+
+  @override
+  String get choosePickupPlaceFirst =>
+      'Choose a pickup place first to see its times';
+
+  @override
+  String get slotFull => 'Full';
+
+  @override
+  String get noPickupSlots => 'No pickup times are available at this place.';
+
+  @override
+  String get noDeliverySlots => 'No delivery times are available.';
+
+  @override
+  String get unavailablePickupPoints => 'Not available for your cart';
+
+  @override
+  String get reasonNotOfferedForItem =>
+      'Doesn\'t offer every item in your cart';
+
+  @override
+  String get reasonNoSlotsConfigured => 'No pickup times yet';
+
+  @override
+  String get reasonInsufficientStock => 'Not enough stock for your cart';
+
+  @override
+  String get reasonNoCapacity => 'All times are fully booked';
+
+  @override
+  String get noEligiblePickupPoints =>
+      'No pickup place can take your order right now.';
+
+  @override
+  String get switchToDelivery => 'Switch to delivery';
+
+  @override
+  String nextAvailableSlot(Object value) {
+    return 'Next: $value';
+  }
+
+  @override
+  String get openMap => 'Map';
+
+  @override
+  String get whoCollects => 'Who will collect the order?';
+
+  @override
+  String get collectorMe => 'Me';
+
+  @override
+  String get collectorSomeoneElse => 'Someone else';
+
+  @override
+  String get collectorName => 'Collector\'s name';
+
+  @override
+  String get collectorQid => 'Collector\'s ID number (QID)';
+
+  @override
+  String get qidHint => '11 digits';
+
+  @override
+  String get collectorIdReminder =>
+      'The collector must show their original ID at pickup.';
+
+  @override
+  String get saveCollector => 'Save collector';
+
+  @override
+  String get missingDeliverySlot => 'Choose a delivery time to continue';
+
+  @override
+  String get missingDeliveryAddress => 'Add a delivery address to continue';
+
+  @override
+  String get missingPickupPoint => 'Choose a pickup place to continue';
+
+  @override
+  String get missingPickupSlot => 'Choose a pickup time to continue';
+
+  @override
+  String get missingCollector => 'Choose who will collect the order';
+
+  @override
+  String get missingCollectorDetails =>
+      'Enter the collector\'s name and ID number';
+
+  @override
+  String get missingLineQid => 'Add an ID number for every item';
+
+  @override
+  String get missingPaymentMethod => 'Choose a payment method to continue';
+
+  @override
+  String get lineQidTitle => 'ID numbers for your items';
+
+  @override
+  String get lineQidMissing => 'ID number needed';
+
+  @override
+  String get addQid => 'Add ID number';
+
+  @override
+  String get qidNumber => 'ID number (QID)';
+
+  @override
+  String get qidPhoto => 'ID photo';
+
+  @override
+  String get pickupFee => 'Pickup fee';
+
+  @override
+  String get freeFee => 'Free';
+
+  @override
+  String get pickupPaidOnline => 'Pickup orders are paid online.';
+
+  @override
+  String get noticePickupPointCleared =>
+      'Your pickup place can no longer take your order. Choose another one.';
+
+  @override
+  String get noticeTimeSlotChanged =>
+      'Your pickup time changed to the next available one. Check it before you confirm.';
+
+  @override
+  String get errPickupNotOffered => 'Pickup isn\'t offered for this order.';
+
+  @override
+  String get errDeliveryNotOffered => 'Delivery isn\'t offered for this order.';
+
+  @override
+  String get errPickupNotConfigured =>
+      'Pickup isn\'t ready yet. Please try again later.';
+
+  @override
+  String get errPickupPointNotEligible =>
+      'This pickup place can\'t take your order. Choose another one.';
+
+  @override
+  String get errPickupPointRequired => 'Choose a pickup place first.';
+
+  @override
+  String get errTimeSlotRequired => 'Choose a pickup time.';
+
+  @override
+  String get errTimeSlotNotAvailable =>
+      'This time is no longer available. Choose another one.';
+
+  @override
+  String get errCollectorTypeRequired => 'Choose who will collect the order.';
+
+  @override
+  String get errCollectorDetailsRequired =>
+      'Enter the collector\'s name and ID number.';
+
+  @override
+  String get errInvalidCollectorQid =>
+      'The collector\'s ID number must be a valid 11-digit number.';
+
+  @override
+  String get errOnlinePaymentRequired =>
+      'Pickup orders are paid online. Choose an online payment method.';
+
+  @override
+  String get errPickupNotReady =>
+      'Complete your pickup details before you confirm.';
+
+  @override
+  String get errInsufficientStock =>
+      'The stock at your pickup place is no longer enough. Choose another place.';
+
+  @override
+  String get errOrderRejectedAfterPayment =>
+      'Your payment was received, but your pickup time or the stock at your pickup place is no longer available. Our team will refund you and contact you.';
+
+  @override
+  String get pickupDetailsTitle => 'Pickup details';
+
+  @override
+  String get pickupSlotLabel => 'Time';
+
+  @override
+  String get collectorLabel => 'Collector';
+
+  @override
+  String get idNumberLabel => 'ID number';
+
+  @override
+  String get pickupConfirmNote =>
+      'The collector must show the original ID that matches the saved number, with the order number, at the pickup place.';
+
+  @override
+  String get viewPickupQr => 'Show pickup QR code';
+
+  @override
+  String get couponStatusActive => 'Active';
+
+  @override
+  String get couponStatusDelivered => 'Collected';
+
+  @override
+  String get couponStatusInactive => 'Cancelled';
+
+  @override
+  String get couponStatusNoShow => 'Not collected';
+
+  @override
+  String get pickupQrMsg => 'Show this code at the pickup place';
+
+  @override
+  String get qrUnavailable =>
+      'The QR code shows only while the coupon is active.';
+
+  @override
+  String get tryAgain => 'Try again';
 }

@@ -13,16 +13,36 @@ abstract class DeliveryType with _$DeliveryType {
   factory DeliveryType({
     required String deliveryMethodId,
     required String deliveryMethodTitle,
-    required DeliveryDate deliveryDate,
-    required TimeSlot timeSlot,
+    @JsonKey(fromJson: deliveryDateOrNullFromJson)
+    required DeliveryDate? deliveryDate,
+    @JsonKey(fromJson: timeSlotOrNullFromJson) required TimeSlot? timeSlot,
     required List<ItemDetails> websiteItems,
     required double deliveryCharges,
     required double subTotal,
     required Coordinates? coordinates,
-      required String? pickupPointId, // Add this
-
+    required String? pickupPointId,
   }) = _DeliveryType;
 
   factory DeliveryType.fromJson(Map<String, dynamic> json) =>
       _$DeliveryTypeFromJson(json);
+}
+
+/// The cart sends `{"date": null, "date_formatted": null}` until a date is
+/// chosen.
+DeliveryDate? deliveryDateOrNullFromJson(Object? json) {
+  if (json is! Map<String, dynamic> ||
+      json['date'] == null ||
+      json['date_formatted'] == null) {
+    return null;
+  }
+  return DeliveryDate.fromJson(json);
+}
+
+/// The cart sends `{"time_slot_id": null, "time_formatted": null}` until a
+/// slot is chosen.
+TimeSlot? timeSlotOrNullFromJson(Object? json) {
+  if (json is! Map<String, dynamic> || json['time_formatted'] == null) {
+    return null;
+  }
+  return TimeSlot.fromJson(json);
 }

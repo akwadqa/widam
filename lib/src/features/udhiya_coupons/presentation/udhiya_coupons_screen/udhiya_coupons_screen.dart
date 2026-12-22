@@ -3,12 +3,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:widam/gen/assets.gen.dart';
 import 'package:widam/generated/l10n.dart';
-import 'package:widam/src/common_widgets/app_cached_network_image.dart';
 import 'package:widam/src/common_widgets/banner/app_banner.dart';
 import 'package:widam/src/common_widgets/fade_circle_loading_indicator.dart';
 import 'package:widam/src/routing/app_router.gr.dart';
 
 import '../../data/udhiya_coupons_repository.dart';
+import '../widgets/coupon_qr_image.dart';
+import '../widgets/coupon_status_label.dart';
 
 @RoutePage()
 class UdhiyaCouponsScreen extends StatelessWidget {
@@ -39,10 +40,10 @@ class UdhiyaCouponsScreen extends StatelessWidget {
                         },
                         child: Row(
                           children: [
-                            AppCachedNetworkImage(
-                                imageUrl: coupon.qrCode,
-                                width: 80.0,
-                                height: 80.0),
+                            CouponQrImage(
+                                qrCode: coupon.qrCode,
+                                qrCodeDataUri: coupon.qrCodeDataUri,
+                                size: 80.0),
                             const Spacer(),
                             Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
@@ -69,12 +70,7 @@ class UdhiyaCouponsScreen extends StatelessWidget {
                             Column(
                               crossAxisAlignment: CrossAxisAlignment.end,
                               children: [
-                                Text(coupon.status,
-                                    style: TextStyle(
-                                        color: coupon.status == 'Active'
-                                            ? Colors.green
-                                            : null,
-                                        fontWeight: FontWeight.bold)),
+                                CouponStatusLabel(status: coupon.status),
                                 const SizedBox(height: 10),
                                 Text(coupon.pickupDetails.pickupDate.date),
                                 TextButton(

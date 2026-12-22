@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:widam/src/features/layouts/presentation/item/item_view.dart';
 
 import '../../layouts/domain/block.dart';
+import '../domain/block_types.dart';
 import 'banner/banner_view.dart';
 import 'item_groups/item_groups_view.dart';
 import 'tiles/tiles_grid_view.dart';
@@ -12,15 +13,16 @@ class BlockDataItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return switch (block.blockType) {
-      'Banner' => BannerView(banners: block.data),
-      'Item Group' => ItemGroupsView(
+      BlockTypes.banner =>
+        BannerView(banners: block.data, viewType: block.bannerView),
+      BlockTypes.itemGroup => ItemGroupsView(
           showTitleBlock: block.showTitleBlock == 1,
           itemGroups: block.data,
           viewType: block.viewType!,
           backgroundColor: block.itemGroupBackground),
-      'Item' => ItemView(block: block),
-      'Tile' => TilesGridView(tiles: block.data),
-      _ => const Placeholder()
+      BlockTypes.item => ItemView(block: block),
+      BlockTypes.tile => TilesGridView(tiles: block.data),
+      _ => const SizedBox.shrink()
     };
   }
 }

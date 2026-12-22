@@ -24,8 +24,8 @@ class TimeSlotsSelector extends ConsumerWidget {
       required this.initialDate,
       required this.initialTimeSlot});
   final String deleiveryMethodId;
-  final String initialDate;
-  final TimeSlot initialTimeSlot;
+  final String? initialDate;
+  final TimeSlot? initialTimeSlot;
   @override
   Widget build(BuildContext context,WidgetRef ref) {
            final cartDetails=   ref.read(cartControllerProvider).asData?.value;
@@ -66,8 +66,8 @@ class _DatesList extends ConsumerWidget {
       required this.initialDate,
       required this.initialTimeSlot});
   final String deleviryMethodId;
-  final String initialDate;
-  final TimeSlot initialTimeSlot;
+  final String? initialDate;
+  final TimeSlot? initialTimeSlot;
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final geofenceDetailsAsync = ref.watch(geofenceDetailsProvider);
@@ -107,8 +107,8 @@ class _Body extends StatefulWidget {
   });
 
   final List<Date> dates;
-  final String initialDate;
-  final TimeSlot initialTimeSlot;
+  final String? initialDate;
+  final TimeSlot? initialTimeSlot;
   final String deliveryCharges;
 
   @override
@@ -116,14 +116,18 @@ class _Body extends StatefulWidget {
 }
 
 class __BodyState extends State<_Body> {
-  late String _selectedDate;
-  late TimeSlot _selectedTimeSlot;
+  String? _selectedDate;
+  TimeSlot? _selectedTimeSlot;
 
   final _formKey = GlobalKey<FormState>();
 
   @override
   void initState() {
-    _selectedDate = widget.initialDate;
+    _selectedDate = widget.initialDate ??
+        widget.dates
+            .where((date) => date.timeSlots?.isNotEmpty ?? false)
+            .firstOrNull
+            ?.date;
     _selectedTimeSlot = widget.initialTimeSlot;
     super.initState();
   }
@@ -210,7 +214,9 @@ class __BodyState extends State<_Body> {
               });
             },
             validator: (value) {
-              if (_selectedDate != widget.initialDate && value == null) {
+              if ((_selectedDate != widget.initialDate ||
+                      widget.initialTimeSlot == null) &&
+                  value == null) {
                 return S.of(context).required;
               }
               return null;
@@ -222,10 +228,14 @@ class __BodyState extends State<_Body> {
           text: S.of(context).select,
           onPressed: () {
             if (_formKey.currentState!.validate()) {
-              if (_selectedTimeSlot.timeSlotId !=
-                  widget.initialTimeSlot.timeSlotId) {
+              final selectedTimeSlot = _selectedTimeSlot;
+              final selectedDate = _selectedDate;
+              if (selectedTimeSlot != null &&
+                  selectedDate != null &&
+                  selectedTimeSlot.timeSlotId !=
+                      widget.initialTimeSlot?.timeSlotId) {
                 context.maybePop<({TimeSlot timeSlot, String deliveryDate})?>(
-                    (timeSlot: _selectedTimeSlot, deliveryDate: _selectedDate));
+                    (timeSlot: selectedTimeSlot, deliveryDate: selectedDate));
               } else {
                 context.maybePop();
               }
@@ -265,7 +275,7 @@ class __BodyState extends State<_Body> {
 class _TimeSlotOptionsFormField extends FormField<TimeSlot> {
   _TimeSlotOptionsFormField({
     required List<TimeSlot> timeSlots,
-    required TimeSlot selectedTimeSlot,
+    required TimeSlot? selectedTimeSlot,
     required String deliveryCharges,
     required void Function(TimeSlot timeSlot) onSelected,
     super.validator,
@@ -299,7 +309,7 @@ class _TimeSlotOptionsFormField extends FormField<TimeSlot> {
                                   style: TextStyle(
                                     fontSize: 15,
                                     fontWeight: FontWeight.bold,
-                                    color: selectedTimeSlot.timeSlotId ==
+                                    color: selectedTimeSlot?.timeSlotId ==
                                             timeSlots[index].timeSlotId
                                         ? AppColors.darkBlue
                                         : null,
@@ -311,7 +321,7 @@ class _TimeSlotOptionsFormField extends FormField<TimeSlot> {
                                       ? S.of(context).fullyBooked
                                       : '${S.of(context).deliveryFee}: $deliveryCharges',
                                   style: TextStyle(
-                                    color: selectedTimeSlot.timeSlotId ==
+                                    color: selectedTimeSlot?.timeSlotId ==
                                             timeSlots[index].timeSlotId
                                         ? AppColors.darkBlue
                                         : null,
@@ -320,12 +330,12 @@ class _TimeSlotOptionsFormField extends FormField<TimeSlot> {
                               ],
                             ),
                           ),
-                          side: selectedTimeSlot.timeSlotId ==
+                          side: selectedTimeSlot?.timeSlotId ==
                                   timeSlots[index].timeSlotId
                               ? const BorderSide(
                                   color: AppColors.darkBlue, width: 1)
                               : null,
-                          selected: selectedTimeSlot.timeSlotId ==
+                          selected: selectedTimeSlot?.timeSlotId ==
                               timeSlots[index].timeSlotId,
                           onSelected: timeSlots[index].timeslotOverload == 1
                               ? null

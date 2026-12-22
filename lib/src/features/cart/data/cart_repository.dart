@@ -51,8 +51,13 @@ class CartRepository {
       String? shippingAddress,
       bool? express,
       List<Map<String, dynamic>>? productOptions, // ✅ added
-
-      bool? expressPickup}) async {
+      bool? expressPickup,
+      int? pickup,
+      String? mubadaraPickupPoint,
+      String? collectorType,
+      String? collectorName,
+      String? collectorQid,
+      String? row}) async {
     return await _lock.synchronized(() async {
       final FormData formData = FormData.fromMap({
         if (itemId != null)
@@ -90,7 +95,13 @@ class CartRepository {
           'delivery_date': deliveryDate,
         if (useWalletBalance != null) 'use_wallet_balance': useWalletBalance,
         if (express != null) 'express': express ? 1 : 0,
-        if (expressPickup != null) 'express_pickup': expressPickup ? 1 : 0
+        if (expressPickup != null) 'express_pickup': expressPickup ? 1 : 0,
+        if (pickup != null) 'pickup': pickup,
+        if (mubadaraPickupPoint != null) 'pickup_point': mubadaraPickupPoint,
+        if (collectorType != null) 'collector_type': collectorType,
+        if (collectorName != null) 'collector_name': collectorName,
+        if (collectorQid != null) 'collector_qid': collectorQid,
+        if (row != null) 'row': row,
       });
       debugPrint(formData.toString());
       for (var field in formData.fields) {

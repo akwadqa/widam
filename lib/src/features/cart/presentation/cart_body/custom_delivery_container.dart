@@ -25,8 +25,8 @@ class CustomDeliveryContainer extends StatelessWidget {
         title: title ?? deliveryType.deliveryMethodTitle,
         timeSlotWidget: timeSlotWidget ??
             TimeSlotLabel(
-              formattedDate: deliveryType.deliveryDate.dateFormatted,
-              formattedTime: deliveryType.timeSlot.timeFormatted,
+              formattedDate: deliveryType.deliveryDate?.dateFormatted ?? '',
+              formattedTime: deliveryType.timeSlot?.timeFormatted ?? '',
             ),
         content: Column(
             children: deliveryType.websiteItems

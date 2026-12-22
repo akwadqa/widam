@@ -131,9 +131,21 @@ List<DeliveryType> getAllDeliveryTypes(dynamic cartContent) {
       if (cartContent.pickupDelivery != null) cartContent.pickupDelivery!,
     ];
   } else if (cartContent is List<Pickup>) {
-    return cartContent.map((p) => p.toDeliveryType()).toList();
+    return cartContent.map((p) => p.toDeliveryType()).nonNulls.toList();
   }
   return [];
+}
+
+/// Every line of the cart, including pickup groups whose point or slot is not
+/// chosen yet.
+List<ItemDetails> getAllCartItems(dynamic cartContent) {
+  if (cartContent is List<Pickup>) {
+    return [for (final pickup in cartContent) ...pickup.websiteItems];
+  }
+  return [
+    for (final deliveryType in getAllDeliveryTypes(cartContent))
+      ...deliveryType.websiteItems,
+  ];
 }
 
 @Riverpod(keepAlive: true)

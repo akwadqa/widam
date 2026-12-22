@@ -77,6 +77,7 @@ class CategoryTilesBlockView extends StatelessWidget {
                     itemGroup: itemGroups[start + column],
                     cardColor: cardColor,
                     imageBackgroundColor: imageColor,
+                    hasGradient: block.hasGradient,
                   )
                 : const SizedBox.shrink(),
           ),

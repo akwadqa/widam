@@ -3283,6 +3283,406 @@ class S {
   String get homeSignOffThirdLine {
     return Intl.message('the Widam way!', name: 'homeSignOffThirdLine', desc: '', args: []);
   }
+
+  /// `Mubadara order`
+  String get mubadaraOrderBannerTitle {
+    return Intl.message('Mubadara order', name: 'mubadaraOrderBannerTitle', desc: '', args: []);
+  }
+
+  /// `Choose delivery or pickup from a butchery or pickup point. Options for Mubadara products only.`
+  String get mubadaraOrderBannerText {
+    return Intl.message('Choose delivery or pickup from a butchery or pickup point. Options for Mubadara products only.', name: 'mubadaraOrderBannerText', desc: '', args: []);
+  }
+
+  /// `Mubadara`
+  String get mubadaraTag {
+    return Intl.message('Mubadara', name: 'mubadaraTag', desc: '', args: []);
+  }
+
+  /// `Receiving method`
+  String get fulfilmentMethod {
+    return Intl.message('Receiving method', name: 'fulfilmentMethod', desc: '', args: []);
+  }
+
+  /// `Delivery`
+  String get fulfilmentDelivery {
+    return Intl.message('Delivery', name: 'fulfilmentDelivery', desc: '', args: []);
+  }
+
+  /// `To your address`
+  String get fulfilmentDeliverySubtitle {
+    return Intl.message('To your address', name: 'fulfilmentDeliverySubtitle', desc: '', args: []);
+  }
+
+  /// `Pickup`
+  String get fulfilmentPickup {
+    return Intl.message('Pickup', name: 'fulfilmentPickup', desc: '', args: []);
+  }
+
+  /// `From a butchery or pickup point`
+  String get fulfilmentPickupSubtitle {
+    return Intl.message('From a butchery or pickup point', name: 'fulfilmentPickupSubtitle', desc: '', args: []);
+  }
+
+  /// `Deliver to`
+  String get deliverTo {
+    return Intl.message('Deliver to', name: 'deliverTo', desc: '', args: []);
+  }
+
+  /// `Add a delivery address`
+  String get addDeliveryAddress {
+    return Intl.message('Add a delivery address', name: 'addDeliveryAddress', desc: '', args: []);
+  }
+
+  /// `Delivery time`
+  String get deliveryTime {
+    return Intl.message('Delivery time', name: 'deliveryTime', desc: '', args: []);
+  }
+
+  /// `Pickup place`
+  String get pickupPlace {
+    return Intl.message('Pickup place', name: 'pickupPlace', desc: '', args: []);
+  }
+
+  /// `Pickup time`
+  String get pickupTimeTitle {
+    return Intl.message('Pickup time', name: 'pickupTimeTitle', desc: '', args: []);
+  }
+
+  /// `Available times at {name}`
+  String pickupSlotsAt(Object name) {
+    return Intl.message('Available times at ${name}', name: 'pickupSlotsAt', desc: '', args: [name]);
+  }
+
+  /// `Choose a pickup place first to see its times`
+  String get choosePickupPlaceFirst {
+    return Intl.message('Choose a pickup place first to see its times', name: 'choosePickupPlaceFirst', desc: '', args: []);
+  }
+
+  /// `Full`
+  String get slotFull {
+    return Intl.message('Full', name: 'slotFull', desc: '', args: []);
+  }
+
+  /// `No pickup times are available at this place.`
+  String get noPickupSlots {
+    return Intl.message('No pickup times are available at this place.', name: 'noPickupSlots', desc: '', args: []);
+  }
+
+  /// `No delivery times are available.`
+  String get noDeliverySlots {
+    return Intl.message('No delivery times are available.', name: 'noDeliverySlots', desc: '', args: []);
+  }
+
+  /// `Not available for your cart`
+  String get unavailablePickupPoints {
+    return Intl.message('Not available for your cart', name: 'unavailablePickupPoints', desc: '', args: []);
+  }
+
+  /// `Doesn't offer every item in your cart`
+  String get reasonNotOfferedForItem {
+    return Intl.message('Doesn\'t offer every item in your cart', name: 'reasonNotOfferedForItem', desc: '', args: []);
+  }
+
+  /// `No pickup times yet`
+  String get reasonNoSlotsConfigured {
+    return Intl.message('No pickup times yet', name: 'reasonNoSlotsConfigured', desc: '', args: []);
+  }
+
+  /// `Not enough stock for your cart`
+  String get reasonInsufficientStock {
+    return Intl.message('Not enough stock for your cart', name: 'reasonInsufficientStock', desc: '', args: []);
+  }
+
+  /// `All times are fully booked`
+  String get reasonNoCapacity {
+    return Intl.message('All times are fully booked', name: 'reasonNoCapacity', desc: '', args: []);
+  }
+
+  /// `No pickup place can take your order right now.`
+  String get noEligiblePickupPoints {
+    return Intl.message('No pickup place can take your order right now.', name: 'noEligiblePickupPoints', desc: '', args: []);
+  }
+
+  /// `Switch to delivery`
+  String get switchToDelivery {
+    return Intl.message('Switch to delivery', name: 'switchToDelivery', desc: '', args: []);
+  }
+
+  /// `Next: {value}`
+  String nextAvailableSlot(Object value) {
+    return Intl.message('Next: ${value}', name: 'nextAvailableSlot', desc: '', args: [value]);
+  }
+
+  /// `Map`
+  String get openMap {
+    return Intl.message('Map', name: 'openMap', desc: '', args: []);
+  }
+
+  /// `Who will collect the order?`
+  String get whoCollects {
+    return Intl.message('Who will collect the order?', name: 'whoCollects', desc: '', args: []);
+  }
+
+  /// `Me`
+  String get collectorMe {
+    return Intl.message('Me', name: 'collectorMe', desc: '', args: []);
+  }
+
+  /// `Someone else`
+  String get collectorSomeoneElse {
+    return Intl.message('Someone else', name: 'collectorSomeoneElse', desc: '', args: []);
+  }
+
+  /// `Collector's name`
+  String get collectorName {
+    return Intl.message('Collector\'s name', name: 'collectorName', desc: '', args: []);
+  }
+
+  /// `Collector's ID number (QID)`
+  String get collectorQid {
+    return Intl.message('Collector\'s ID number (QID)', name: 'collectorQid', desc: '', args: []);
+  }
+
+  /// `11 digits`
+  String get qidHint {
+    return Intl.message('11 digits', name: 'qidHint', desc: '', args: []);
+  }
+
+  /// `The collector must show their original ID at pickup.`
+  String get collectorIdReminder {
+    return Intl.message('The collector must show their original ID at pickup.', name: 'collectorIdReminder', desc: '', args: []);
+  }
+
+  /// `Save collector`
+  String get saveCollector {
+    return Intl.message('Save collector', name: 'saveCollector', desc: '', args: []);
+  }
+
+  /// `Choose a delivery time to continue`
+  String get missingDeliverySlot {
+    return Intl.message('Choose a delivery time to continue', name: 'missingDeliverySlot', desc: '', args: []);
+  }
+
+  /// `Add a delivery address to continue`
+  String get missingDeliveryAddress {
+    return Intl.message('Add a delivery address to continue', name: 'missingDeliveryAddress', desc: '', args: []);
+  }
+
+  /// `Choose a pickup place to continue`
+  String get missingPickupPoint {
+    return Intl.message('Choose a pickup place to continue', name: 'missingPickupPoint', desc: '', args: []);
+  }
+
+  /// `Choose a pickup time to continue`
+  String get missingPickupSlot {
+    return Intl.message('Choose a pickup time to continue', name: 'missingPickupSlot', desc: '', args: []);
+  }
+
+  /// `Choose who will collect the order`
+  String get missingCollector {
+    return Intl.message('Choose who will collect the order', name: 'missingCollector', desc: '', args: []);
+  }
+
+  /// `Enter the collector's name and ID number`
+  String get missingCollectorDetails {
+    return Intl.message('Enter the collector\'s name and ID number', name: 'missingCollectorDetails', desc: '', args: []);
+  }
+
+  /// `Add an ID number for every item`
+  String get missingLineQid {
+    return Intl.message('Add an ID number for every item', name: 'missingLineQid', desc: '', args: []);
+  }
+
+  /// `Choose a payment method to continue`
+  String get missingPaymentMethod {
+    return Intl.message('Choose a payment method to continue', name: 'missingPaymentMethod', desc: '', args: []);
+  }
+
+  /// `ID numbers for your items`
+  String get lineQidTitle {
+    return Intl.message('ID numbers for your items', name: 'lineQidTitle', desc: '', args: []);
+  }
+
+  /// `ID number needed`
+  String get lineQidMissing {
+    return Intl.message('ID number needed', name: 'lineQidMissing', desc: '', args: []);
+  }
+
+  /// `Add ID number`
+  String get addQid {
+    return Intl.message('Add ID number', name: 'addQid', desc: '', args: []);
+  }
+
+  /// `ID number (QID)`
+  String get qidNumber {
+    return Intl.message('ID number (QID)', name: 'qidNumber', desc: '', args: []);
+  }
+
+  /// `ID photo`
+  String get qidPhoto {
+    return Intl.message('ID photo', name: 'qidPhoto', desc: '', args: []);
+  }
+
+  /// `Pickup fee`
+  String get pickupFee {
+    return Intl.message('Pickup fee', name: 'pickupFee', desc: '', args: []);
+  }
+
+  /// `Free`
+  String get freeFee {
+    return Intl.message('Free', name: 'freeFee', desc: '', args: []);
+  }
+
+  /// `Pickup orders are paid online.`
+  String get pickupPaidOnline {
+    return Intl.message('Pickup orders are paid online.', name: 'pickupPaidOnline', desc: '', args: []);
+  }
+
+  /// `Your pickup place can no longer take your order. Choose another one.`
+  String get noticePickupPointCleared {
+    return Intl.message('Your pickup place can no longer take your order. Choose another one.', name: 'noticePickupPointCleared', desc: '', args: []);
+  }
+
+  /// `Your pickup time changed to the next available one. Check it before you confirm.`
+  String get noticeTimeSlotChanged {
+    return Intl.message('Your pickup time changed to the next available one. Check it before you confirm.', name: 'noticeTimeSlotChanged', desc: '', args: []);
+  }
+
+  /// `Pickup isn't offered for this order.`
+  String get errPickupNotOffered {
+    return Intl.message('Pickup isn\'t offered for this order.', name: 'errPickupNotOffered', desc: '', args: []);
+  }
+
+  /// `Delivery isn't offered for this order.`
+  String get errDeliveryNotOffered {
+    return Intl.message('Delivery isn\'t offered for this order.', name: 'errDeliveryNotOffered', desc: '', args: []);
+  }
+
+  /// `Pickup isn't ready yet. Please try again later.`
+  String get errPickupNotConfigured {
+    return Intl.message('Pickup isn\'t ready yet. Please try again later.', name: 'errPickupNotConfigured', desc: '', args: []);
+  }
+
+  /// `This pickup place can't take your order. Choose another one.`
+  String get errPickupPointNotEligible {
+    return Intl.message('This pickup place can\'t take your order. Choose another one.', name: 'errPickupPointNotEligible', desc: '', args: []);
+  }
+
+  /// `Choose a pickup place first.`
+  String get errPickupPointRequired {
+    return Intl.message('Choose a pickup place first.', name: 'errPickupPointRequired', desc: '', args: []);
+  }
+
+  /// `Choose a pickup time.`
+  String get errTimeSlotRequired {
+    return Intl.message('Choose a pickup time.', name: 'errTimeSlotRequired', desc: '', args: []);
+  }
+
+  /// `This time is no longer available. Choose another one.`
+  String get errTimeSlotNotAvailable {
+    return Intl.message('This time is no longer available. Choose another one.', name: 'errTimeSlotNotAvailable', desc: '', args: []);
+  }
+
+  /// `Choose who will collect the order.`
+  String get errCollectorTypeRequired {
+    return Intl.message('Choose who will collect the order.', name: 'errCollectorTypeRequired', desc: '', args: []);
+  }
+
+  /// `Enter the collector's name and ID number.`
+  String get errCollectorDetailsRequired {
+    return Intl.message('Enter the collector\'s name and ID number.', name: 'errCollectorDetailsRequired', desc: '', args: []);
+  }
+
+  /// `The collector's ID number must be a valid 11-digit number.`
+  String get errInvalidCollectorQid {
+    return Intl.message('The collector\'s ID number must be a valid 11-digit number.', name: 'errInvalidCollectorQid', desc: '', args: []);
+  }
+
+  /// `Pickup orders are paid online. Choose an online payment method.`
+  String get errOnlinePaymentRequired {
+    return Intl.message('Pickup orders are paid online. Choose an online payment method.', name: 'errOnlinePaymentRequired', desc: '', args: []);
+  }
+
+  /// `Complete your pickup details before you confirm.`
+  String get errPickupNotReady {
+    return Intl.message('Complete your pickup details before you confirm.', name: 'errPickupNotReady', desc: '', args: []);
+  }
+
+  /// `The stock at your pickup place is no longer enough. Choose another place.`
+  String get errInsufficientStock {
+    return Intl.message('The stock at your pickup place is no longer enough. Choose another place.', name: 'errInsufficientStock', desc: '', args: []);
+  }
+
+  /// `Your payment was received, but your pickup time or the stock at your pickup place is no longer available. Our team will refund you and contact you.`
+  String get errOrderRejectedAfterPayment {
+    return Intl.message('Your payment was received, but your pickup time or the stock at your pickup place is no longer available. Our team will refund you and contact you.', name: 'errOrderRejectedAfterPayment', desc: '', args: []);
+  }
+
+  /// `Pickup details`
+  String get pickupDetailsTitle {
+    return Intl.message('Pickup details', name: 'pickupDetailsTitle', desc: '', args: []);
+  }
+
+  /// `Time`
+  String get pickupSlotLabel {
+    return Intl.message('Time', name: 'pickupSlotLabel', desc: '', args: []);
+  }
+
+  /// `Collector`
+  String get collectorLabel {
+    return Intl.message('Collector', name: 'collectorLabel', desc: '', args: []);
+  }
+
+  /// `ID number`
+  String get idNumberLabel {
+    return Intl.message('ID number', name: 'idNumberLabel', desc: '', args: []);
+  }
+
+  /// `The collector must show the original ID that matches the saved number, with the order number, at the pickup place.`
+  String get pickupConfirmNote {
+    return Intl.message('The collector must show the original ID that matches the saved number, with the order number, at the pickup place.', name: 'pickupConfirmNote', desc: '', args: []);
+  }
+
+  /// `Show pickup QR code`
+  String get viewPickupQr {
+    return Intl.message('Show pickup QR code', name: 'viewPickupQr', desc: '', args: []);
+  }
+
+  /// `Active`
+  String get couponStatusActive {
+    return Intl.message('Active', name: 'couponStatusActive', desc: '', args: []);
+  }
+
+  /// `Collected`
+  String get couponStatusDelivered {
+    return Intl.message('Collected', name: 'couponStatusDelivered', desc: '', args: []);
+  }
+
+  /// `Cancelled`
+  String get couponStatusInactive {
+    return Intl.message('Cancelled', name: 'couponStatusInactive', desc: '', args: []);
+  }
+
+  /// `Not collected`
+  String get couponStatusNoShow {
+    return Intl.message('Not collected', name: 'couponStatusNoShow', desc: '', args: []);
+  }
+
+  /// `Show this code at the pickup place`
+  String get pickupQrMsg {
+    return Intl.message('Show this code at the pickup place', name: 'pickupQrMsg', desc: '', args: []);
+  }
+
+  /// `The QR code shows only while the coupon is active.`
+  String get qrUnavailable {
+    return Intl.message('The QR code shows only while the coupon is active.', name: 'qrUnavailable', desc: '', args: []);
+  }
+
+  /// `Try again`
+  String get tryAgain {
+    return Intl.message('Try again', name: 'tryAgain', desc: '', args: []);
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

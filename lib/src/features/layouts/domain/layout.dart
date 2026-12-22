@@ -2,6 +2,7 @@ import '../../items/domain/item/item.dart';
 import 'banner/banner.dart';
 import 'basic_item_group/basic_item_group.dart';
 import 'block.dart';
+import 'block_types.dart';
 import 'layout_data/layout_data.dart';
 import 'tile/tile.dart';
 
@@ -33,18 +34,22 @@ class Layout {
       return Block.fromJson(json, (data) => data);
     }
     return switch (type) {
-      'Item' || 'Mubadara' => Block<List<Item>>.fromJson(
+      BlockTypes.item || BlockTypes.mubadara => Block<List<Item>>.fromJson(
           json, (data) => List<Item>.from(data.map((x) => Item.fromJson(x)))),
-      'Item Group' => Block<List<BasicItemGroup>>.fromJson(
-          json,
-          (data) => List<BasicItemGroup>.from(
-              data.map((x) => BasicItemGroup.fromJson(x)))),
-      'Banner' => Block<List<Banner>>.fromJson(json,
+      BlockTypes.itemGroup ||
+      BlockTypes.featuredItemGroup =>
+        Block<List<BasicItemGroup>>.fromJson(
+            json,
+            (data) => List<BasicItemGroup>.from(
+                data.map((x) => BasicItemGroup.fromJson(x)))),
+      BlockTypes.banner => Block<List<Banner>>.fromJson(json,
           (data) => List<Banner>.from(data.map((x) => Banner.fromJson(x)))),
-      'Layout' =>
+      BlockTypes.layout =>
         Block<LayoutData>.fromJson(json, (data) => LayoutData.fromJson(data)),
-      _ => Block<List<Tile>>.fromJson(
-          json, (data) => List<Tile>.from(data.map((x) => Tile.fromJson(x))))
+      BlockTypes.tile => Block<List<Tile>>.fromJson(
+          json, (data) => List<Tile>.from(data.map((x) => Tile.fromJson(x)))),
+      // Unknown types keep their raw data and are skipped by the page.
+      _ => Block.fromJson(json, (data) => data),
     };
   }
 }

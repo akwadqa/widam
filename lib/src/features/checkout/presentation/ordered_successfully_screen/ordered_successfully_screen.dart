@@ -9,6 +9,8 @@ import 'package:widam/src/features/checkout/domain/order/order.dart';
 import '../../../../routing/app_router.gr.dart';
 import '../../../../theme/app_colors.dart';
 import '../../../items/domain/item_details/item_details.dart';
+import '../../../mubadara_pickup/domain/mubadara_pickup_summary.dart';
+import '../../../mubadara_pickup/presentation/widgets/mubadara_pickup_confirmation.dart';
 import 'check_circle_widget.dart';
 
 @RoutePage()
@@ -17,10 +19,14 @@ class OrderedSuccessfullyScreen extends StatelessWidget {
     super.key,
     required this.order,
     this.pun,
+    this.pickupSummary,
   });
 
   final Order order;
   final String? pun;
+
+  /// Set for a Mubadara pickup order.
+  final MubadaraPickupSummary? pickupSummary;
   List<String> get _orderIds {
     return order.orderId
         .split(',')
@@ -63,6 +69,14 @@ class OrderedSuccessfullyScreen extends StatelessWidget {
                 style: const TextStyle(
                   fontWeight: FontWeight.w600,
                 ),
+              ),
+            ],
+
+            if (pickupSummary case final pickupSummary?) ...[
+              const SizedBox(height: 20),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: MubadaraPickupConfirmation(summary: pickupSummary),
               ),
             ],
 

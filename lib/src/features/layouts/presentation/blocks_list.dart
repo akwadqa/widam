@@ -4,6 +4,7 @@ import '../../../common_widgets/banner/app_banner.dart';
 
 import '../../../common_widgets/fade_circle_loading_indicator.dart';
 import '../data/layouts_repository.dart';
+import '../domain/block_types.dart';
 import 'block_item.dart';
 
 class BlocksList extends ConsumerWidget {
@@ -14,8 +15,11 @@ class BlocksList extends ConsumerWidget {
     final layout = ref.watch(layoutProvider(layoutType));
     return layout.when(
         data: (layout) {
-          final blocks =
-              layout.data.where((element) => element.popups != 1).toList();
+          final blocks = layout.data
+              .where((block) =>
+                  block.popups != 1 &&
+                  BlockTypes.supported.contains(block.blockType))
+              .toList();
           return SliverList(
             
               delegate: SliverChildBuilderDelegate((context, index) {

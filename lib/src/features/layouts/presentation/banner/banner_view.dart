@@ -9,17 +9,40 @@ import '../../../../utils/utils.dart';
 
 import '../../../../common_widgets/app_cached_network_image.dart';
 import '../../domain/banner/banner.dart';
+import '../../domain/block_types.dart';
 import 'carousel_dots_indicator.dart';
 
 class BannerView extends ConsumerWidget {
-  const BannerView({super.key, required this.banners});
+  const BannerView({
+    super.key,
+    required this.banners,
+    this.viewType = BannerViewType.horizontal,
+  });
   final List<Banner> banners;
+  final BannerViewType viewType;
+
+  static const double _verticalSpacing = 10;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final firstBanner = banners.firstOrNull;
+    if (firstBanner == null) return const SizedBox.shrink();
     if (banners.length == 1) {
       return _BannerImage(
-          banner: banners.first,
-          onTap: () => _onBannerTap(context, banners.first, ref));
+          banner: firstBanner,
+          onTap: () => _onBannerTap(context, firstBanner, ref));
+    }
+    if (viewType == BannerViewType.vertical) {
+      return Column(
+        children: [
+          for (var index = 0; index < banners.length; index++) ...[
+            if (index > 0) const SizedBox(height: _verticalSpacing),
+            _BannerImage(
+                banner: banners[index],
+                onTap: () => _onBannerTap(context, banners[index], ref)),
+          ],
+        ],
+      );
     }
     return _BannerCarousel(
         banners: banners,
@@ -47,8 +70,8 @@ class BannerView extends ConsumerWidget {
         context
             .pushRoute(MubadaraItemsScreen(mubadaraId: banner.bannerLink!))
             .then((index) {
-          if (index != null) {
-            context.tabsRouter.setActiveIndex(index as int);
+          if (index is int && context.mounted) {
+            context.tabsRouter.setActiveIndex(index);
           }
         });
       }

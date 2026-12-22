@@ -11,7 +11,7 @@
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 
 import 'package:auto_route/auto_route.dart' as _i34;
-import 'package:collection/collection.dart' as _i41;
+import 'package:collection/collection.dart' as _i42;
 import 'package:flutter/material.dart' as _i35;
 import 'package:widam/src/features/account/presentation/edit_profile_screen/edit_profile_screen.dart'
     as _i10;
@@ -60,6 +60,8 @@ import 'package:widam/src/features/loyalty_points/presentation/widam_loyalty_pro
     as _i32;
 import 'package:widam/src/features/main/presentation/main_screen/main_screen.dart'
     as _i16;
+import 'package:widam/src/features/mubadara_pickup/domain/mubadara_pickup_summary.dart'
+    as _i40;
 import 'package:widam/src/features/notifications/presentation/notifications_settings_screen/notifications_settings_screen.dart'
     as _i18;
 import 'package:widam/src/features/profile/presentation/profile_screen/profile_screen.dart'
@@ -67,7 +69,7 @@ import 'package:widam/src/features/profile/presentation/profile_screen/profile_s
 import 'package:widam/src/features/profile/presentation/terms_conditions_and_privacy_policy_screen.dart'
     as _i27;
 import 'package:widam/src/features/sales_orders/domain/sales_order/sales_order.dart'
-    as _i40;
+    as _i41;
 import 'package:widam/src/features/sales_orders/presentaion/sales_order_details_screen/sales_order_details_screen.dart'
     as _i24;
 import 'package:widam/src/features/sales_orders/presentaion/sales_orders_screen/sales_orders_screen.dart'
@@ -625,10 +627,16 @@ class OrderedSuccessfullyScreen
     _i35.Key? key,
     required _i39.Order order,
     String? pun,
+    _i40.MubadaraPickupSummary? pickupSummary,
     List<_i34.PageRouteInfo>? children,
   }) : super(
           OrderedSuccessfullyScreen.name,
-          args: OrderedSuccessfullyScreenArgs(key: key, order: order, pun: pun),
+          args: OrderedSuccessfullyScreenArgs(
+            key: key,
+            order: order,
+            pun: pun,
+            pickupSummary: pickupSummary,
+          ),
           initialChildren: children,
         );
 
@@ -642,6 +650,7 @@ class OrderedSuccessfullyScreen
         key: args.key,
         order: args.order,
         pun: args.pun,
+        pickupSummary: args.pickupSummary,
       );
     },
   );
@@ -652,6 +661,7 @@ class OrderedSuccessfullyScreenArgs {
     this.key,
     required this.order,
     this.pun,
+    this.pickupSummary,
   });
 
   final _i35.Key? key;
@@ -660,20 +670,26 @@ class OrderedSuccessfullyScreenArgs {
 
   final String? pun;
 
+  final _i40.MubadaraPickupSummary? pickupSummary;
+
   @override
   String toString() {
-    return 'OrderedSuccessfullyScreenArgs{key: $key, order: $order, pun: $pun}';
+    return 'OrderedSuccessfullyScreenArgs{key: $key, order: $order, pun: $pun, pickupSummary: $pickupSummary}';
   }
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     if (other is! OrderedSuccessfullyScreenArgs) return false;
-    return key == other.key && order == other.order && pun == other.pun;
+    return key == other.key &&
+        order == other.order &&
+        pun == other.pun &&
+        pickupSummary == other.pickupSummary;
   }
 
   @override
-  int get hashCode => key.hashCode ^ order.hashCode ^ pun.hashCode;
+  int get hashCode =>
+      key.hashCode ^ order.hashCode ^ pun.hashCode ^ pickupSummary.hashCode;
 }
 
 /// generated route for
@@ -811,7 +827,7 @@ class SalesOrderDetailsScreen
     extends _i34.PageRouteInfo<SalesOrderDetailsScreenArgs> {
   SalesOrderDetailsScreen({
     _i35.Key? key,
-    required _i40.SalesOrder salesOrder,
+    required _i41.SalesOrder salesOrder,
     required List<String> statuses,
     List<_i34.PageRouteInfo>? children,
   }) : super(
@@ -848,7 +864,7 @@ class SalesOrderDetailsScreenArgs {
 
   final _i35.Key? key;
 
-  final _i40.SalesOrder salesOrder;
+  final _i41.SalesOrder salesOrder;
 
   final List<String> statuses;
 
@@ -863,14 +879,14 @@ class SalesOrderDetailsScreenArgs {
     if (other is! SalesOrderDetailsScreenArgs) return false;
     return key == other.key &&
         salesOrder == other.salesOrder &&
-        const _i41.ListEquality<String>().equals(statuses, other.statuses);
+        const _i42.ListEquality<String>().equals(statuses, other.statuses);
   }
 
   @override
   int get hashCode =>
       key.hashCode ^
       salesOrder.hashCode ^
-      const _i41.ListEquality<String>().hash(statuses);
+      const _i42.ListEquality<String>().hash(statuses);
 }
 
 /// generated route for
@@ -1002,7 +1018,7 @@ class TermsConditionsAndPrivacyPolicyScreenArgs {
 class TrackMapScreen extends _i34.PageRouteInfo<TrackMapScreenArgs> {
   TrackMapScreen({
     _i35.Key? key,
-    required _i40.SalesOrder salesOrder,
+    required _i41.SalesOrder salesOrder,
     List<_i34.PageRouteInfo>? children,
   }) : super(
           TrackMapScreen.name,
@@ -1026,7 +1042,7 @@ class TrackMapScreenArgs {
 
   final _i35.Key? key;
 
-  final _i40.SalesOrder salesOrder;
+  final _i41.SalesOrder salesOrder;
 
   @override
   String toString() {

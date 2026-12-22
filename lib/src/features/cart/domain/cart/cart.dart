@@ -7,6 +7,7 @@ import 'pickup/pickup.dart';
 
 import 'cart_content.dart';
 import 'delivery_charge.dart';
+import 'fulfilment/fulfilment.dart';
 
 part 'cart.freezed.dart';
 part 'cart.g.dart';
@@ -32,6 +33,7 @@ abstract class Cart with _$Cart {
     required int mubadara,
     required List<DeliveryCharge> deliveryCharges,
     required OrderTotal orderTotal,
+    required Fulfilment? fulfilment,
     @_CartContentConverter() required dynamic cartContent,
   }) = _Cart;
 

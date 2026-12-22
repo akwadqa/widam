@@ -15,58 +15,69 @@ class PickupList extends StatelessWidget {
   final Cart cart;
   @override
   Widget build(BuildContext context) {
+    final pickups = cart.cartContent as List<Pickup>;
     return SliverList(
       delegate: SliverChildBuilderDelegate(
         (context, index) {
-          final Pickup pickup = cart.cartContent[index];
+          final pickup = pickups[index];
+          final deliveryDate = pickup.deliveryDate;
+          final timeSlot = pickup.timeSlot;
+          final pickupPointName = pickup.pickupPointName;
+          final coordinates = pickup.coordinates;
           return Padding(
             padding: EdgeInsets.only(top: index != 0 ? 20 : 0),
             child: ItemsContainer(
-                title: pickup.timeSlotGroup,
-                timeSlotWidget: TimeSlotLabel(
-                  formattedDate: pickup.deliveryDate.dateFormatted,
-                  formattedTime: pickup.timeSlot.timeFormatted,
-                  customeTitle: S.of(context).pickupTimeSlot,
-                ),
-                content: Column(children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Flexible(
-                        child: PickupData(
-                            title: pickup.pickupPointName,
-                            description: pickup.address,
-                            openingHours: pickup.timeSlot.timeFormatted),
-                      ),
-                      const SizedBox(height: 10),
-                      Flexible(
-                        child: Column(
-                          children: [
-                            Text(S.of(context).pickupLocation,
-                                style: const TextStyle(
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.w600,
-                                    color: AppColors.darkBlue)),
-                            const SizedBox(height: 2),
-                            PickupMapImage(
-                              latitude: pickup.coordinates.latitude,
-                              longitude: pickup.coordinates.longitude,
-                            )
-                          ],
-                        ),
+                title: pickup.timeSlotGroup ??
+                    pickupPointName ??
+                    S.of(context).pickup,
+                timeSlotWidget: deliveryDate != null && timeSlot != null
+                    ? TimeSlotLabel(
+                        formattedDate: deliveryDate.dateFormatted,
+                        formattedTime: timeSlot.timeFormatted,
+                        customeTitle: S.of(context).pickupTimeSlot,
                       )
-                    ],
-                  ),
+                    : const SizedBox.shrink(),
+                content: Column(children: [
+                  if (pickupPointName != null)
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Flexible(
+                          child: PickupData(
+                              title: pickupPointName,
+                              description:
+                                  pickup.address ?? pickup.description ?? '',
+                              openingHours: timeSlot?.timeFormatted ?? ''),
+                        ),
+                        const SizedBox(height: 10),
+                        if (coordinates != null)
+                          Flexible(
+                            child: Column(
+                              children: [
+                                Text(S.of(context).pickupLocation,
+                                    style: const TextStyle(
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.w600,
+                                        color: AppColors.darkBlue)),
+                                const SizedBox(height: 2),
+                                PickupMapImage(
+                                  latitude: coordinates.latitude,
+                                  longitude: coordinates.longitude,
+                                )
+                              ],
+                            ),
+                          )
+                      ],
+                    ),
                   const SizedBox(height: 15),
                   ...pickup.websiteItems.map((e) => CartItem(itemDetails: e))
                 ]),
-                subTotal:
-                    '${pickup.subTotal} ${pickup.websiteItems.first.price.currency}',
+                subTotal: '${pickup.subTotal} ${cart.currency}',
                 itemsCount: pickup.websiteItems.length.toString()),
           );
         },
-        childCount: cart.cartContent.length,
+        childCount: pickups.length,
       ),
     );
   }

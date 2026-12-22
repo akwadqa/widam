@@ -126,7 +126,7 @@ class DeliveryContainer extends StatelessWidget {
                                 return TimeSlotsSelector(
                                     deleiveryMethodId:
                                         deliveryType.deliveryMethodId,
-                                    initialDate: deliveryType.deliveryDate.date,
+                                    initialDate: deliveryType.deliveryDate?.date,
                                     initialTimeSlot: deliveryType.timeSlot);
                               }).then((value) {
                             if (value != null) {
@@ -150,7 +150,14 @@ class DeliveryContainer extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
                       Text(
-                          '${deliveryType.deliveryDate.dateFormatted.split(', ').last}, ${deliveryType.timeSlot.timeFormatted}',
+                          switch ((
+                            deliveryType.deliveryDate,
+                            deliveryType.timeSlot
+                          )) {
+                            (final date?, final slot?) =>
+                              '${date.dateFormatted.split(', ').last}, ${slot.timeFormatted}',
+                            _ => S.of(context).chooseYourTimeSlot,
+                          },
                           style: const TextStyle(
                               fontSize: 13.0,
                               color: AppColors.londonRain,

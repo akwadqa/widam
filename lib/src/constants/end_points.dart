@@ -39,4 +39,7 @@ abstract class EndPoints {
   static const String userLanguage = '.user.user_language';
   static const String mubadaraItems = '.mubadara_item.mubadara_items';
   static const String udhiyaCoupons = '.udhiyah_coupon.udhiyah_coupon';
+  static const String mubadaraPickupPoints =
+      '.mubadara_pickup.get_pickup_points';
+  static const String mubadaraPickupSlots = '.mubadara_pickup.get_pickup_slots';
 }

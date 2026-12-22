@@ -2521,6 +2521,486 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'the Widam way!'**
   String get homeSignOffThirdLine;
+
+  /// No description provided for @mubadaraOrderBannerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mubadara order'**
+  String get mubadaraOrderBannerTitle;
+
+  /// No description provided for @mubadaraOrderBannerText.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose delivery or pickup from a butchery or pickup point. Options for Mubadara products only.'**
+  String get mubadaraOrderBannerText;
+
+  /// No description provided for @mubadaraTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Mubadara'**
+  String get mubadaraTag;
+
+  /// No description provided for @fulfilmentMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'Receiving method'**
+  String get fulfilmentMethod;
+
+  /// No description provided for @fulfilmentDelivery.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery'**
+  String get fulfilmentDelivery;
+
+  /// No description provided for @fulfilmentDeliverySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'To your address'**
+  String get fulfilmentDeliverySubtitle;
+
+  /// No description provided for @fulfilmentPickup.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup'**
+  String get fulfilmentPickup;
+
+  /// No description provided for @fulfilmentPickupSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'From a butchery or pickup point'**
+  String get fulfilmentPickupSubtitle;
+
+  /// No description provided for @deliverTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Deliver to'**
+  String get deliverTo;
+
+  /// No description provided for @addDeliveryAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a delivery address'**
+  String get addDeliveryAddress;
+
+  /// No description provided for @deliveryTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery time'**
+  String get deliveryTime;
+
+  /// No description provided for @pickupPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup place'**
+  String get pickupPlace;
+
+  /// No description provided for @pickupTimeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup time'**
+  String get pickupTimeTitle;
+
+  /// No description provided for @pickupSlotsAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Available times at {name}'**
+  String pickupSlotsAt(Object name);
+
+  /// No description provided for @choosePickupPlaceFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a pickup place first to see its times'**
+  String get choosePickupPlaceFirst;
+
+  /// No description provided for @slotFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Full'**
+  String get slotFull;
+
+  /// No description provided for @noPickupSlots.
+  ///
+  /// In en, this message translates to:
+  /// **'No pickup times are available at this place.'**
+  String get noPickupSlots;
+
+  /// No description provided for @noDeliverySlots.
+  ///
+  /// In en, this message translates to:
+  /// **'No delivery times are available.'**
+  String get noDeliverySlots;
+
+  /// No description provided for @unavailablePickupPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'Not available for your cart'**
+  String get unavailablePickupPoints;
+
+  /// No description provided for @reasonNotOfferedForItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Doesn\'t offer every item in your cart'**
+  String get reasonNotOfferedForItem;
+
+  /// No description provided for @reasonNoSlotsConfigured.
+  ///
+  /// In en, this message translates to:
+  /// **'No pickup times yet'**
+  String get reasonNoSlotsConfigured;
+
+  /// No description provided for @reasonInsufficientStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough stock for your cart'**
+  String get reasonInsufficientStock;
+
+  /// No description provided for @reasonNoCapacity.
+  ///
+  /// In en, this message translates to:
+  /// **'All times are fully booked'**
+  String get reasonNoCapacity;
+
+  /// No description provided for @noEligiblePickupPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'No pickup place can take your order right now.'**
+  String get noEligiblePickupPoints;
+
+  /// No description provided for @switchToDelivery.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch to delivery'**
+  String get switchToDelivery;
+
+  /// No description provided for @nextAvailableSlot.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {value}'**
+  String nextAvailableSlot(Object value);
+
+  /// No description provided for @openMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Map'**
+  String get openMap;
+
+  /// No description provided for @whoCollects.
+  ///
+  /// In en, this message translates to:
+  /// **'Who will collect the order?'**
+  String get whoCollects;
+
+  /// No description provided for @collectorMe.
+  ///
+  /// In en, this message translates to:
+  /// **'Me'**
+  String get collectorMe;
+
+  /// No description provided for @collectorSomeoneElse.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone else'**
+  String get collectorSomeoneElse;
+
+  /// No description provided for @collectorName.
+  ///
+  /// In en, this message translates to:
+  /// **'Collector\'s name'**
+  String get collectorName;
+
+  /// No description provided for @collectorQid.
+  ///
+  /// In en, this message translates to:
+  /// **'Collector\'s ID number (QID)'**
+  String get collectorQid;
+
+  /// No description provided for @qidHint.
+  ///
+  /// In en, this message translates to:
+  /// **'11 digits'**
+  String get qidHint;
+
+  /// No description provided for @collectorIdReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'The collector must show their original ID at pickup.'**
+  String get collectorIdReminder;
+
+  /// No description provided for @saveCollector.
+  ///
+  /// In en, this message translates to:
+  /// **'Save collector'**
+  String get saveCollector;
+
+  /// No description provided for @missingDeliverySlot.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a delivery time to continue'**
+  String get missingDeliverySlot;
+
+  /// No description provided for @missingDeliveryAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a delivery address to continue'**
+  String get missingDeliveryAddress;
+
+  /// No description provided for @missingPickupPoint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a pickup place to continue'**
+  String get missingPickupPoint;
+
+  /// No description provided for @missingPickupSlot.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a pickup time to continue'**
+  String get missingPickupSlot;
+
+  /// No description provided for @missingCollector.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose who will collect the order'**
+  String get missingCollector;
+
+  /// No description provided for @missingCollectorDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the collector\'s name and ID number'**
+  String get missingCollectorDetails;
+
+  /// No description provided for @missingLineQid.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an ID number for every item'**
+  String get missingLineQid;
+
+  /// No description provided for @missingPaymentMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a payment method to continue'**
+  String get missingPaymentMethod;
+
+  /// No description provided for @lineQidTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'ID numbers for your items'**
+  String get lineQidTitle;
+
+  /// No description provided for @lineQidMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'ID number needed'**
+  String get lineQidMissing;
+
+  /// No description provided for @addQid.
+  ///
+  /// In en, this message translates to:
+  /// **'Add ID number'**
+  String get addQid;
+
+  /// No description provided for @qidNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'ID number (QID)'**
+  String get qidNumber;
+
+  /// No description provided for @qidPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'ID photo'**
+  String get qidPhoto;
+
+  /// No description provided for @pickupFee.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup fee'**
+  String get pickupFee;
+
+  /// No description provided for @freeFee.
+  ///
+  /// In en, this message translates to:
+  /// **'Free'**
+  String get freeFee;
+
+  /// No description provided for @pickupPaidOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup orders are paid online.'**
+  String get pickupPaidOnline;
+
+  /// No description provided for @noticePickupPointCleared.
+  ///
+  /// In en, this message translates to:
+  /// **'Your pickup place can no longer take your order. Choose another one.'**
+  String get noticePickupPointCleared;
+
+  /// No description provided for @noticeTimeSlotChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Your pickup time changed to the next available one. Check it before you confirm.'**
+  String get noticeTimeSlotChanged;
+
+  /// No description provided for @errPickupNotOffered.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup isn\'t offered for this order.'**
+  String get errPickupNotOffered;
+
+  /// No description provided for @errDeliveryNotOffered.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery isn\'t offered for this order.'**
+  String get errDeliveryNotOffered;
+
+  /// No description provided for @errPickupNotConfigured.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup isn\'t ready yet. Please try again later.'**
+  String get errPickupNotConfigured;
+
+  /// No description provided for @errPickupPointNotEligible.
+  ///
+  /// In en, this message translates to:
+  /// **'This pickup place can\'t take your order. Choose another one.'**
+  String get errPickupPointNotEligible;
+
+  /// No description provided for @errPickupPointRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a pickup place first.'**
+  String get errPickupPointRequired;
+
+  /// No description provided for @errTimeSlotRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a pickup time.'**
+  String get errTimeSlotRequired;
+
+  /// No description provided for @errTimeSlotNotAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This time is no longer available. Choose another one.'**
+  String get errTimeSlotNotAvailable;
+
+  /// No description provided for @errCollectorTypeRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose who will collect the order.'**
+  String get errCollectorTypeRequired;
+
+  /// No description provided for @errCollectorDetailsRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the collector\'s name and ID number.'**
+  String get errCollectorDetailsRequired;
+
+  /// No description provided for @errInvalidCollectorQid.
+  ///
+  /// In en, this message translates to:
+  /// **'The collector\'s ID number must be a valid 11-digit number.'**
+  String get errInvalidCollectorQid;
+
+  /// No description provided for @errOnlinePaymentRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup orders are paid online. Choose an online payment method.'**
+  String get errOnlinePaymentRequired;
+
+  /// No description provided for @errPickupNotReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete your pickup details before you confirm.'**
+  String get errPickupNotReady;
+
+  /// No description provided for @errInsufficientStock.
+  ///
+  /// In en, this message translates to:
+  /// **'The stock at your pickup place is no longer enough. Choose another place.'**
+  String get errInsufficientStock;
+
+  /// No description provided for @errOrderRejectedAfterPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Your payment was received, but your pickup time or the stock at your pickup place is no longer available. Our team will refund you and contact you.'**
+  String get errOrderRejectedAfterPayment;
+
+  /// No description provided for @pickupDetailsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup details'**
+  String get pickupDetailsTitle;
+
+  /// No description provided for @pickupSlotLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get pickupSlotLabel;
+
+  /// No description provided for @collectorLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Collector'**
+  String get collectorLabel;
+
+  /// No description provided for @idNumberLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'ID number'**
+  String get idNumberLabel;
+
+  /// No description provided for @pickupConfirmNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The collector must show the original ID that matches the saved number, with the order number, at the pickup place.'**
+  String get pickupConfirmNote;
+
+  /// No description provided for @viewPickupQr.
+  ///
+  /// In en, this message translates to:
+  /// **'Show pickup QR code'**
+  String get viewPickupQr;
+
+  /// No description provided for @couponStatusActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get couponStatusActive;
+
+  /// No description provided for @couponStatusDelivered.
+  ///
+  /// In en, this message translates to:
+  /// **'Collected'**
+  String get couponStatusDelivered;
+
+  /// No description provided for @couponStatusInactive.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get couponStatusInactive;
+
+  /// No description provided for @couponStatusNoShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not collected'**
+  String get couponStatusNoShow;
+
+  /// No description provided for @pickupQrMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Show this code at the pickup place'**
+  String get pickupQrMsg;
+
+  /// No description provided for @qrUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The QR code shows only while the coupon is active.'**
+  String get qrUnavailable;
+
+  /// No description provided for @tryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get tryAgain;
 }
 
 class _AppLocalizationsDelegate

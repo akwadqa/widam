@@ -10,18 +10,18 @@ import '../utils/mubadara_block_dimensions.dart';
 /// Rounded blue card around the Mubadara items: header on top, [child]
 /// (the items list) in the middle and the booking deadline at the bottom.
 ///
-/// Uses the background image when there is one, otherwise a blue gradient.
+/// Shows the block's `background_image` (sent in the request language) over
+/// a blue gradient, which stays visible while the image loads, when it fails
+/// or when the block has none.
 class MubadaraBlockFrame extends StatelessWidget {
   const MubadaraBlockFrame({
     super.key,
     required this.block,
     required this.child,
-    this.backgroundImageUrl,
   });
 
   final Block block;
   final Widget child;
-  final String? backgroundImageUrl;
 
   static const double _radius = 28;
   static const double _verticalPadding = 20;
@@ -32,7 +32,9 @@ class MubadaraBlockFrame extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final backgroundImageUrl = this.backgroundImageUrl;
+    final backgroundImage = block.backgroundImage;
+    final hasBackgroundImage =
+        backgroundImage != null && backgroundImage.isNotEmpty;
     final title = block.showTitle == 1 ? block.title : null;
 
     return Padding(
@@ -46,12 +48,14 @@ class MubadaraBlockFrame extends StatelessWidget {
             end: Alignment.bottomCenter,
             colors: [AppColors.navyBlue, AppColors.royalBlue],
           ),
-          image: backgroundImageUrl == null
-              ? null
-              : DecorationImage(
-                  image: CachedNetworkImageProvider(backgroundImageUrl),
+          image: hasBackgroundImage
+              ? DecorationImage(
+                  image: CachedNetworkImageProvider(backgroundImage),
                   fit: BoxFit.cover,
-                ),
+                  // A failed image keeps the gradient under it.
+                  onError: (_, __) {},
+                )
+              : null,
         ),
         padding: const EdgeInsets.symmetric(vertical: _verticalPadding),
         child: Column(

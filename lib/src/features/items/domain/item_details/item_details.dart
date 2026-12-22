@@ -45,6 +45,7 @@ abstract class ItemDetails with _$ItemDetails {
       required double? priceModifier,
       required String? priceModifierTitle,
       required String? customerQid,
+      required String? qidAttachment,
       required PickupPointsDetails? pickupPoints,
       required int? isUdhiyaItem,
       required Warehouse warehouse,

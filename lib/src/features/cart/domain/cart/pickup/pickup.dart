@@ -8,30 +8,48 @@ import '../../../../time_slots/domain/geofence_details/time_slot.dart';
 part 'pickup.freezed.dart';
 part 'pickup.g.dart';
 
+/// A pickup group of the cart.
+///
+/// A Mubadara pickup cart has one group that lists every line even before a
+/// point or a slot is chosen, so the point, slot and date fields can be
+/// missing. Udhiyah pickup groups always have them.
 @freezed
 abstract class Pickup with _$Pickup {
   const Pickup._();
 
   factory Pickup({
-    required String pickupPointId,
-    required String pickupPointName,
-    required String warehouse,
-    required String timeSlotGroup,
-    required String deliveryMethod,
-    required TimeSlot timeSlot,
-    required String location,
-    required String description,
-    required String address,
+    required String? pickupPointId,
+    required String? pickupPointName,
+    required String? warehouse,
+    required String? timeSlotGroup,
+    required String? deliveryMethod,
+    @JsonKey(fromJson: timeSlotOrNullFromJson) required TimeSlot? timeSlot,
+    required String? location,
+    required String? description,
+    required String? address,
     required List<ItemDetails> websiteItems,
-    required DeliveryDate deliveryDate,
-    required double deliveryCharges,
-    required double subTotal,
-    required Coordinates coordinates,
+    @JsonKey(fromJson: deliveryDateOrNullFromJson)
+    required DeliveryDate? deliveryDate,
+    @Default(0) double deliveryCharges,
+    @Default(0) double subTotal,
+    @JsonKey(fromJson: _coordinatesFromJson) required Coordinates? coordinates,
   }) = _Pickup;
 
   factory Pickup.fromJson(Map<String, dynamic> json) => _$PickupFromJson(json);
 
-  DeliveryType toDeliveryType() {
+  /// The group as a [DeliveryType], or `null` while its point, slot or date
+  /// is not chosen yet.
+  DeliveryType? toDeliveryType() {
+    final pickupPointName = this.pickupPointName;
+    final deliveryMethod = this.deliveryMethod;
+    final deliveryDate = this.deliveryDate;
+    final timeSlot = this.timeSlot;
+    if (pickupPointName == null ||
+        deliveryMethod == null ||
+        deliveryDate == null ||
+        timeSlot == null) {
+      return null;
+    }
     return DeliveryType(
       deliveryMethodId: deliveryMethod,
       deliveryMethodTitle: pickupPointName,
@@ -41,8 +59,19 @@ abstract class Pickup with _$Pickup {
       deliveryCharges: deliveryCharges,
       subTotal: subTotal,
       coordinates: coordinates,
-          pickupPointId: pickupPointId, // Pass this too
-
+      pickupPointId: pickupPointId,
     );
   }
+}
+
+Coordinates? _coordinatesFromJson(Object? json) {
+  if (json is! Map<String, dynamic> ||
+      json['latitude'] == null ||
+      json['longitude'] == null) {
+    return null;
+  }
+  return Coordinates(
+    latitude: json['latitude'].toString(),
+    longitude: json['longitude'].toString(),
+  );
 }

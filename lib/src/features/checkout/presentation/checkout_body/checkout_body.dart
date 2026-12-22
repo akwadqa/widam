@@ -85,7 +85,7 @@ class _CheckoutBodyState extends ConsumerState<CheckoutBody> {
       context: context,
       builder: (_) => TimeSlotsSelector(
         deleiveryMethodId: deliveryType.deliveryMethodId,
-        initialDate: deliveryType.deliveryDate.date,
+        initialDate: deliveryType.deliveryDate?.date,
         initialTimeSlot: deliveryType.timeSlot,
       ),
     );

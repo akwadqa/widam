@@ -3,12 +3,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:map_launcher/map_launcher.dart';
 import 'package:widam/generated/l10n.dart';
-import 'package:widam/src/common_widgets/app_cached_network_image.dart';
 import 'package:widam/src/common_widgets/banner/app_banner.dart';
 import 'package:widam/src/common_widgets/fade_circle_loading_indicator.dart';
 import 'package:widam/src/theme/app_colors.dart';
 
+import '../../../cart/domain/cart/fulfilment/fulfilment_collector.dart';
 import '../../data/udhiya_coupons_repository.dart';
+import '../widgets/coupon_qr_image.dart';
+import '../widgets/coupon_status_label.dart';
 
 @RoutePage()
 class UdhiyaCouponDetailsScreen extends StatelessWidget {
@@ -29,6 +31,15 @@ class UdhiyaCouponDetailsScreen extends StatelessWidget {
                 ref.watch(udhiyaCouponDetailsProvider(couponId));
             return couponDetailsAsync.when(
               data: (coupon) {
+                final coordinates = coupon.pickupDetails.coordinates;
+                final latitude = double.tryParse(coordinates?.latitude ?? '');
+                final longitude =
+                    double.tryParse(coordinates?.longitude ?? '');
+                final hasQr =
+                    coupon.qrCodeDataUri != null || coupon.qrCode != null;
+                final collector = coupon.collector;
+                final collectorName = collector?.name;
+                final collectorQid = collector?.qid;
                 return SingleChildScrollView(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.center,
@@ -41,13 +52,28 @@ class UdhiyaCouponDetailsScreen extends StatelessWidget {
                             color: AppColors.darkBlue,
                             fontSize: 20),
                       ),
+                      const SizedBox(height: 6),
+                      CouponStatusLabel(status: coupon.status),
                       const SizedBox(height: 10),
-                      Text(
-                        S.of(context).scanCodeMsg,
-                        style: const TextStyle(fontSize: 12),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 16),
+                        child: Text(
+                          !hasQr
+                              ? S.of(context).qrUnavailable
+                              : coupon.isMubadaraPickup
+                                  ? S.of(context).pickupQrMsg
+                                  : S.of(context).scanCodeMsg,
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(fontSize: 12),
+                        ),
                       ),
                       const SizedBox(height: 10),
-                      AppCachedNetworkImage(imageUrl: coupon.qrCode),
+                      if (hasQr)
+                        CouponQrImage(
+                          qrCode: coupon.qrCode,
+                          qrCodeDataUri: coupon.qrCodeDataUri,
+                          size: 220,
+                        ),
                       const SizedBox(height: 10),
                       Padding(
                         padding: const EdgeInsetsDirectional.only(start: 10),
@@ -84,16 +110,36 @@ class UdhiyaCouponDetailsScreen extends StatelessWidget {
                               value: coupon
                                   .pickupDetails.pickupTimeSlot.timeFormatted,
                             ),
-                            const SizedBox(height: 10),
-                            Center(
-                              child: ElevatedButton(
-                                  onPressed: () => _launchMap(
-                                      coupon.pickupDetails.coordinates.latitude,
-                                      coupon
-                                          .pickupDetails.coordinates.longitude,
-                                      coupon.pickupDetails.pickupPoint),
-                                  child: Text(S.of(context).goToLocation)),
-                            ),
+                            if (collector?.collectorType case final type?) ...[
+                              const SizedBox(height: 10),
+                              _InfoRow(
+                                label: S.of(context).collectorLabel,
+                                value: switch (type) {
+                                  CollectorType.myself =>
+                                    S.of(context).collectorMe,
+                                  CollectorType.someoneElse => collectorName ??
+                                      S.of(context).collectorSomeoneElse,
+                                },
+                              ),
+                              if (type == CollectorType.someoneElse &&
+                                  collectorQid != null) ...[
+                                const SizedBox(height: 10),
+                                _InfoRow(
+                                  label: S.of(context).idNumberLabel,
+                                  value: collectorQid,
+                                ),
+                              ],
+                            ],
+                            if (latitude != null && longitude != null) ...[
+                              const SizedBox(height: 10),
+                              Center(
+                                child: ElevatedButton(
+                                    onPressed: () => _launchMap(latitude,
+                                        longitude,
+                                        coupon.pickupDetails.pickupPoint),
+                                    child: Text(S.of(context).goToLocation)),
+                              ),
+                            ],
                             const SizedBox(height: 10),
                             const Divider(color: Colors.black),
                             const SizedBox(height: 10),
@@ -103,7 +149,7 @@ class UdhiyaCouponDetailsScreen extends StatelessWidget {
                                     color: Colors.black,
                                     fontSize: 16)),
                             const SizedBox(height: 20),
-                            ...coupon.couponItems!.map((item) => Row(
+                            ...(coupon.couponItems ?? const []).map((item) => Row(
                                   children: [
                                     Flexible(
                                       flex:3,
@@ -141,11 +187,12 @@ class UdhiyaCouponDetailsScreen extends StatelessWidget {
   }
 
   Future<void> _launchMap(
-      String latitude, String longitude, String title) async {
+      double latitude, double longitude, String title) async {
     final availableMaps = await MapLauncher.installedMaps;
-
-    await availableMaps.first.showMarker(
-      coords: Coords(double.parse(latitude), double.parse(longitude)),
+    final map = availableMaps.firstOrNull;
+    if (map == null) return;
+    await map.showMarker(
+      coords: Coords(latitude, longitude),
       title: title,
     );
   }

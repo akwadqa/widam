@@ -81,35 +81,35 @@ class RemoteInterceptor extends Interceptor {
       case DioExceptionType.sendTimeout:
       case DioExceptionType.receiveTimeout:
       case DioExceptionType.transformTimeout:
-        throw DeadlineExceededException(err.requestOptions, message);
+        throw DeadlineExceededException(err.requestOptions, message, err.response);
       case DioExceptionType.badResponse:
         switch (err.response?.statusCode) {
           case 400:
-            throw BadRequestException(err.requestOptions, message);
+            throw BadRequestException(err.requestOptions, message, err.response);
           case 401:
-            throw UnauthorizedException(err.requestOptions, message);
+            throw UnauthorizedException(err.requestOptions, message, err.response);
           case 403:
             onUnauthorized();
-            throw AccessForbiddenException(err.requestOptions, message);
+            throw AccessForbiddenException(err.requestOptions, message, err.response);
           case 404:
-            throw NotFoundException(err.requestOptions, message);
+            throw NotFoundException(err.requestOptions, message, err.response);
           case 409:
-            throw ConflictException(err.requestOptions, message);
+            throw ConflictException(err.requestOptions, message, err.response);
           case 422:
-            throw UnprocessableEntityException(err.requestOptions, message);
+            throw UnprocessableEntityException(err.requestOptions, message, err.response);
           case 500:
-            throw InternalServerErrorException(err.requestOptions, message);
+            throw InternalServerErrorException(err.requestOptions, message, err.response);
           default:
-            throw BadResponseException(err.requestOptions, message);
+            throw BadResponseException(err.requestOptions, message, err.response);
         }
       case DioExceptionType.cancel:
         break;
       case DioExceptionType.unknown:
-        throw NoInternetConnectionException(err.requestOptions, message);
+        throw NoInternetConnectionException(err.requestOptions, message, err.response);
       case DioExceptionType.badCertificate:
-        throw BadCertificateException(err.requestOptions, message);
+        throw BadCertificateException(err.requestOptions, message, err.response);
       case DioExceptionType.connectionError:
-        throw ConnectionErrorException(err.requestOptions, message);
+        throw ConnectionErrorException(err.requestOptions, message, err.response);
     }
     return handler.next(err);
   }

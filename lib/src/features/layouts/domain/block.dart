@@ -1,3 +1,5 @@
+import 'block_types.dart';
+
 class Block<T> {
   Block(
       {required this.blockId,
@@ -13,7 +15,10 @@ class Block<T> {
       required this.fillingToShow,
       required this.showTitle,
       required this.showTitleBlock,
-      required this.attributionToken});
+      required this.attributionToken,
+      this.hasGradient = false,
+      this.bannerView = BannerViewType.horizontal,
+      this.backgroundImage});
 
   final String blockId;
   final String blockType;
@@ -29,6 +34,16 @@ class Block<T> {
   final int showTitle;
   final int showTitleBlock;
   final String? attributionToken;
+
+  /// `has_gradient`: show [background] as a gradient instead of a flat color.
+  final bool hasGradient;
+
+  /// `banner_view`, used by Banner blocks.
+  final BannerViewType bannerView;
+
+  /// `background_image`, used by Mubadara blocks. Already in the language of
+  /// the request (`Accept-Language`).
+  final String? backgroundImage;
 
   factory Block.fromJson(Map<String, dynamic> json, Function(dynamic) create) {
     return Block(
@@ -46,6 +61,9 @@ class Block<T> {
       isDynamic: json['is_dynamic'],
       fillingToShow: json['filling_to_show'],
       attributionToken: json['attribution_token'],
+      hasGradient: json['has_gradient'] == 1,
+      bannerView: BannerViewType.fromApi(json['banner_view']),
+      backgroundImage: json['background_image'],
     );
   }
 }

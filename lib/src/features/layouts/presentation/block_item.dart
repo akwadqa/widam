@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../common_widgets/app_cached_network_image.dart';
 import '../../layouts/domain/block.dart';
+import '../domain/block_types.dart';
 import '../../../theme/app_colors.dart';
 
 import 'block_data_item.dart';
@@ -8,6 +9,7 @@ import 'categories/categories_block_view.dart';
 import 'category_circles/category_circles_block_view.dart';
 import 'category_tiles/category_tiles_block_view.dart';
 import 'mubadara/mubadara_block_view.dart';
+import 'utils/block_background.dart';
 import 'widgets/block_section_header.dart';
 
 class BlockItem extends StatelessWidget {
@@ -15,8 +17,6 @@ class BlockItem extends StatelessWidget {
 
   final Block block;
 
-  static const String _mubadaraBlockType = 'Mubadara';
-  static const String _itemGroupBlockType = 'Item Group';
   static const String _squareViewType = 'Square';
   static const String _horizontalScrollViewType = 'Horizontal Scroll';
   static const EdgeInsets _sectionHeaderPadding = EdgeInsets.only(
@@ -28,7 +28,7 @@ class BlockItem extends StatelessWidget {
   /// Square category grids that show the category names use the new
   /// designs; the ones without names keep the old grid.
   bool get _isNamedSquareItemGroups =>
-      block.blockType == _itemGroupBlockType &&
+      block.blockType == BlockTypes.itemGroup &&
       block.viewType == _squareViewType &&
       block.showTitleBlock == 1;
 
@@ -42,21 +42,25 @@ class BlockItem extends StatelessWidget {
   /// Horizontal category image lists ("Within everyone's reach") keep their
   /// old content and only get the new section header.
   bool get _usesSectionHeader =>
-      block.blockType == _itemGroupBlockType &&
+      block.blockType == BlockTypes.itemGroup &&
       block.viewType == _horizontalScrollViewType &&
       block.showTitleBlock == 1;
 
   @override
   Widget build(BuildContext context) {
-    if (block.blockType == _mubadaraBlockType) {
+    if (block.blockType == BlockTypes.mubadara) {
       return MubadaraBlockView(block: block);
+    }
+    if (block.blockType == BlockTypes.featuredItemGroup) {
+      return CategoryCirclesBlockView(block: block);
     }
     if (_isNamedSquareItemGroups) {
       // TODO(category-tiles): the API has no field that tells these designs
       // apart, so they are picked from the data: "Meat corner" is the only
-      // one with a title icon, and "Latest products" the only one whose
-      // cards have no background color (white). Switch on dedicated view
-      // types once the backend adds them.
+      // one with a title icon. "Latest products" is sent as a "Featured Item
+      // Group" from now on; the white background check below keeps the
+      // servers that still send it as an "Item Group" working, remove it
+      // once they all moved.
       if (block.icon != null) return CategoryTilesBlockView(block: block);
       if (_hasWhiteItemBackground) {
         return CategoryCirclesBlockView(block: block);
@@ -64,12 +68,14 @@ class BlockItem extends StatelessWidget {
       return CategoriesBlockView(block: block);
     }
     final backgroundColor = AppColors.hexToColor(block.background);
-    final isBannerWithMultipleItems = block.blockType == 'Banner' &&
+    // The carousel adds its own side margins; stacked banners do not.
+    final isBannerCarousel = block.blockType == BlockTypes.banner &&
+        block.bannerView == BannerViewType.horizontal &&
         block.data is List &&
         block.data.length > 1;
     final withoutHorizontalPadding = block.viewType == 'Circle' ||
         block.viewType == 'Horizontal Scroll' ||
-        block.blockType == 'Item';
+        block.blockType == BlockTypes.item;
     const titlePadding = EdgeInsets.only(right: 10, left: 10, bottom: 10);
 
     Widget buildTitle() {
@@ -102,7 +108,8 @@ class BlockItem extends StatelessWidget {
     }
 
     return Container(
-      color: backgroundColor,
+      decoration:
+          blockBackground(backgroundColor, hasGradient: block.hasGradient),
       padding: EdgeInsets.symmetric(vertical: 5),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -113,7 +120,7 @@ class BlockItem extends StatelessWidget {
           else
             Row(children: [buildTitle()]),
           Padding(
-            padding: isBannerWithMultipleItems || withoutHorizontalPadding
+            padding: isBannerCarousel || withoutHorizontalPadding
                 ? EdgeInsets.zero
                 : const EdgeInsets.symmetric(horizontal: 10),
             child: BlockDataItem(block: block),

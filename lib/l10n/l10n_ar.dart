@@ -1247,4 +1247,262 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get homeSignOffThirdLine => 'على طريقة ودام!';
+
+  @override
+  String get mubadaraOrderBannerTitle => 'طلب مبادرة';
+
+  @override
+  String get mubadaraOrderBannerText =>
+      'اختر التوصيل أو الاستلام من المقصب أو نقطة استلام. خيارات خاصة بمنتجات المبادرة.';
+
+  @override
+  String get mubadaraTag => 'مبادرة';
+
+  @override
+  String get fulfilmentMethod => 'طريقة الاستلام';
+
+  @override
+  String get fulfilmentDelivery => 'توصيل';
+
+  @override
+  String get fulfilmentDeliverySubtitle => 'إلى عنوانك';
+
+  @override
+  String get fulfilmentPickup => 'استلام';
+
+  @override
+  String get fulfilmentPickupSubtitle => 'من المقصب أو نقطة استلام';
+
+  @override
+  String get deliverTo => 'التوصيل إلى';
+
+  @override
+  String get addDeliveryAddress => 'أضف عنوان التوصيل';
+
+  @override
+  String get deliveryTime => 'موعد التوصيل';
+
+  @override
+  String get pickupPlace => 'مكان الاستلام';
+
+  @override
+  String get pickupTimeTitle => 'موعد الاستلام';
+
+  @override
+  String pickupSlotsAt(Object name) {
+    return 'المواعيد المتاحة في $name';
+  }
+
+  @override
+  String get choosePickupPlaceFirst => 'اختر مكان الاستلام أولاً لعرض المواعيد';
+
+  @override
+  String get slotFull => 'مكتمل';
+
+  @override
+  String get noPickupSlots => 'لا توجد مواعيد استلام متاحة في هذا المكان.';
+
+  @override
+  String get noDeliverySlots => 'لا توجد مواعيد توصيل متاحة.';
+
+  @override
+  String get unavailablePickupPoints => 'غير متاحة لسلتك';
+
+  @override
+  String get reasonNotOfferedForItem => 'لا توفر كل منتجات سلتك';
+
+  @override
+  String get reasonNoSlotsConfigured => 'لا توجد مواعيد استلام بعد';
+
+  @override
+  String get reasonInsufficientStock => 'المخزون لا يكفي لسلتك';
+
+  @override
+  String get reasonNoCapacity => 'كل المواعيد محجوزة بالكامل';
+
+  @override
+  String get noEligiblePickupPoints =>
+      'لا يوجد مكان استلام يمكنه تجهيز طلبك حالياً.';
+
+  @override
+  String get switchToDelivery => 'التبديل إلى التوصيل';
+
+  @override
+  String nextAvailableSlot(Object value) {
+    return 'أقرب موعد: $value';
+  }
+
+  @override
+  String get openMap => 'الخريطة';
+
+  @override
+  String get whoCollects => 'من سيستلم الطلب؟';
+
+  @override
+  String get collectorMe => 'أنا';
+
+  @override
+  String get collectorSomeoneElse => 'شخص آخر';
+
+  @override
+  String get collectorName => 'اسم المستلم';
+
+  @override
+  String get collectorQid => 'رقم البطاقة الشخصية (QID) للمستلم';
+
+  @override
+  String get qidHint => '11 رقماً';
+
+  @override
+  String get collectorIdReminder =>
+      'يجب أن يُبرز المستلم بطاقته الشخصية الأصلية عند الاستلام.';
+
+  @override
+  String get saveCollector => 'حفظ بيانات المستلم';
+
+  @override
+  String get missingDeliverySlot => 'اختر موعد التوصيل للمتابعة';
+
+  @override
+  String get missingDeliveryAddress => 'أضف عنوان التوصيل للمتابعة';
+
+  @override
+  String get missingPickupPoint => 'اختر مكان الاستلام للمتابعة';
+
+  @override
+  String get missingPickupSlot => 'اختر موعد الاستلام للمتابعة';
+
+  @override
+  String get missingCollector => 'حدّد من سيستلم الطلب';
+
+  @override
+  String get missingCollectorDetails => 'أدخل اسم المستلم ورقم بطاقته الشخصية';
+
+  @override
+  String get missingLineQid => 'أضف رقم البطاقة الشخصية لكل منتج';
+
+  @override
+  String get missingPaymentMethod => 'اختر طريقة الدفع للمتابعة';
+
+  @override
+  String get lineQidTitle => 'أرقام البطاقات للمنتجات';
+
+  @override
+  String get lineQidMissing => 'رقم البطاقة مطلوب';
+
+  @override
+  String get addQid => 'أضف رقم البطاقة';
+
+  @override
+  String get qidNumber => 'رقم البطاقة الشخصية (QID)';
+
+  @override
+  String get qidPhoto => 'صورة البطاقة';
+
+  @override
+  String get pickupFee => 'رسوم الاستلام';
+
+  @override
+  String get freeFee => 'مجاناً';
+
+  @override
+  String get pickupPaidOnline => 'طلبات الاستلام تُدفع إلكترونياً.';
+
+  @override
+  String get noticePickupPointCleared =>
+      'لم يعد مكان الاستلام المختار متاحاً لطلبك. اختر مكاناً آخر.';
+
+  @override
+  String get noticeTimeSlotChanged =>
+      'تم تغيير موعد الاستلام إلى أقرب موعد متاح. راجعه قبل التأكيد.';
+
+  @override
+  String get errPickupNotOffered => 'الاستلام غير متاح لهذا الطلب.';
+
+  @override
+  String get errDeliveryNotOffered => 'التوصيل غير متاح لهذا الطلب.';
+
+  @override
+  String get errPickupNotConfigured =>
+      'الاستلام غير جاهز بعد. يرجى المحاولة لاحقاً.';
+
+  @override
+  String get errPickupPointNotEligible =>
+      'مكان الاستلام هذا لا يمكنه تجهيز طلبك. اختر مكاناً آخر.';
+
+  @override
+  String get errPickupPointRequired => 'اختر مكان الاستلام أولاً.';
+
+  @override
+  String get errTimeSlotRequired => 'اختر موعد الاستلام.';
+
+  @override
+  String get errTimeSlotNotAvailable =>
+      'هذا الموعد لم يعد متاحاً. اختر موعداً آخر.';
+
+  @override
+  String get errCollectorTypeRequired => 'حدّد من سيستلم الطلب.';
+
+  @override
+  String get errCollectorDetailsRequired =>
+      'أدخل اسم المستلم ورقم بطاقته الشخصية.';
+
+  @override
+  String get errInvalidCollectorQid =>
+      'يجب أن يكون رقم بطاقة المستلم صحيحاً ومكوّناً من 11 رقماً.';
+
+  @override
+  String get errOnlinePaymentRequired =>
+      'طلبات الاستلام تُدفع إلكترونياً. اختر طريقة دفع إلكترونية.';
+
+  @override
+  String get errPickupNotReady => 'أكمل تفاصيل الاستلام قبل تأكيد الطلب.';
+
+  @override
+  String get errInsufficientStock =>
+      'مخزون مكان الاستلام لم يعد كافياً. اختر مكاناً آخر.';
+
+  @override
+  String get errOrderRejectedAfterPayment =>
+      'تم استلام دفعتك، لكن موعد الاستلام أو المخزون في مكان الاستلام لم يعد متاحاً. سيعيد فريقنا المبلغ إليك ويتواصل معك.';
+
+  @override
+  String get pickupDetailsTitle => 'تفاصيل الاستلام';
+
+  @override
+  String get pickupSlotLabel => 'الموعد';
+
+  @override
+  String get collectorLabel => 'المستلم';
+
+  @override
+  String get idNumberLabel => 'رقم البطاقة الشخصية';
+
+  @override
+  String get pickupConfirmNote =>
+      'يُطلب من المستلم إبراز بطاقته الشخصية الأصلية المطابقة للرقم المسجّل، مع رقم الطلب، عند مكان الاستلام.';
+
+  @override
+  String get viewPickupQr => 'عرض رمز الاستلام';
+
+  @override
+  String get couponStatusActive => 'فعّالة';
+
+  @override
+  String get couponStatusDelivered => 'تم الاستلام';
+
+  @override
+  String get couponStatusInactive => 'ملغاة';
+
+  @override
+  String get couponStatusNoShow => 'لم يُستلم';
+
+  @override
+  String get pickupQrMsg => 'أظهر هذا الرمز عند مكان الاستلام';
+
+  @override
+  String get qrUnavailable => 'يظهر رمز QR فقط أثناء صلاحية القسيمة.';
+
+  @override
+  String get tryAgain => 'حاول مرة أخرى';
 }

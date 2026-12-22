@@ -62,6 +62,19 @@ abstract class AppColors {
   static const Color royalBlue = Color(0xFF1558BE);
   static const Color yellowGreen = Color(0xFF8CC63F);
   static const Color periwinkleGray = Color(0xFFC9D6E6);
+  static const Color lightRose = Color(0xFFFDECEC);
+  static const Color crimson = Color(0xFFB5161B);
+  static const Color forestGreen = Color(0xFF2E7D3A);
+  static const Color segmentBlue = Color(0xFFEEF4FA);
+  static const Color deepNavy = Color(0xFF02316B);
+  static const Color brightNavy = Color(0xFF0A5BB5);
+  static const Color apricot = Color(0xFFFBB161);
+  static const Color mistGray = Color(0xFFE4E9F0);
+  static const Color steelGray = Color(0xFF7C8796);
+  static const Color borderGray = Color(0xFFDCE3EA);
+  static const Color snowBlue = Color(0xFFF5FBFE);
+  static const Color amberTint = Color(0xFFFFF4E5);
+  static const Color burntOrange = Color(0xFFC2620A);
 
   static Color hexToColor(String hexColor) {
     hexColor = hexColor.replaceAll("#", "");

@@ -30,4 +30,18 @@ abstract final class AppTextStyles {
       TextStyle(fontSize: 22, fontWeight: FontWeight.w700);
   static const TextStyle heavy32 =
       TextStyle(fontSize: 32, fontWeight: FontWeight.w800);
+  static const TextStyle bold10 =
+      TextStyle(fontSize: 10, fontWeight: FontWeight.w700);
+  static const TextStyle bold13 =
+      TextStyle(fontSize: 13, fontWeight: FontWeight.w700);
+  static const TextStyle bold17 =
+      TextStyle(fontSize: 17, fontWeight: FontWeight.w700);
+  static const TextStyle heavy15 =
+      TextStyle(fontSize: 15, fontWeight: FontWeight.w900);
+  static const TextStyle heavy18 =
+      TextStyle(fontSize: 18, fontWeight: FontWeight.w900);
+  static const TextStyle heavy19 =
+      TextStyle(fontSize: 19, fontWeight: FontWeight.w900);
+  static const TextStyle heavy20 =
+      TextStyle(fontSize: 20, fontWeight: FontWeight.w900);
 }

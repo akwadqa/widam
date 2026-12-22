@@ -19,6 +19,9 @@ import '../../../../theme/app_colors.dart';
 import '../../../../utils/utils.dart';
 import '../../../cart/domain/cart/cart.dart';
 import '../../../cart/domain/cart/cart_content.dart';
+import '../../../../network/exception/dio_exceptions.dart';
+import '../../../mubadara_pickup/domain/mubadara_pickup_summary.dart';
+import '../../../mubadara_pickup/presentation/utils/mubadara_pickup_errors.dart';
 import 'place_order_controller.dart';
 import '../../../../routing/app_router.gr.dart';
 import '../../../../../generated/l10n.dart';
@@ -27,9 +30,18 @@ class CheckoutButton extends ConsumerStatefulWidget {
   const CheckoutButton({
     super.key,
     required this.cart,
+    this.canPlaceOrder,
+    this.onOrderError,
   });
 
   final Cart cart;
+
+  /// Whether the order can be placed. When `null`, it needs a payment method
+  /// and a shipping address.
+  final bool? canPlaceOrder;
+
+  /// Called after `place_order` failed, e.g. to reload the pickup choices.
+  final void Function(Object error)? onOrderError;
 
   @override
   ConsumerState<CheckoutButton> createState() => _CheckoutButtonState();
@@ -66,16 +78,16 @@ class _CheckoutButtonState extends ConsumerState<CheckoutButton> {
         if (next.asData!.value!.paymentSuccess) {
           _handleOrderPlaced(ref, context, next.asData!.value!.soDetails!);
         } else {
-          _handlePaymentFailed(context);
+          _handlePaymentFailed(context, next.asData?.value);
         }
       }
-      if (next is AsyncError) {
-        showAppBannerDialog(context, next.error.toString(), next.stackTrace);
+      if (next case AsyncError(:final error, :final stackTrace)) {
+        _handleOrderError(context, error, stackTrace);
       }
     });
     ref.listen(placeOrderControllerProvider, (previous, next) {
-      if (next is AsyncError) {
-        showAppBannerDialog(context, next.error.toString(), next.stackTrace);
+      if (next case AsyncError(:final error, :final stackTrace)) {
+        _handleOrderError(context, error, stackTrace);
       } else if (next is AsyncData) {
         switch (next.value!) {
           case Initial():
@@ -94,7 +106,7 @@ class _CheckoutButtonState extends ConsumerState<CheckoutButton> {
                       paymentProviderResponse.soDetails!,
                       paymentProviderResponse.pun);
                 } else {
-                  _handlePaymentFailed(context);
+                  _handlePaymentFailed(context, paymentProviderResponse);
                 }
               }
             });
@@ -120,6 +132,48 @@ class _CheckoutButtonState extends ConsumerState<CheckoutButton> {
     if (placeOrderAsync is AsyncLoading || paySavedCardAsync is AsyncLoading) {
       return const FadeCircleLoadingIndicator();
     }
+    final canPlaceOrder = widget.canPlaceOrder ??
+        (widget.cart.paymentMethod != null &&
+            widget.cart.shippingAddressDetails != null);
+    if (paymentType == 'Apple Pay' || paymentType == 'Google Pay') {
+      // Wallet buttons were never gated on the address: only an explicit
+      // [CheckoutButton.canPlaceOrder] disables them.
+      final canPayWithWallet = widget.canPlaceOrder ?? true;
+      return IgnorePointer(
+        ignoring: !canPayWithWallet,
+        child: Opacity(
+          opacity: canPayWithWallet ? 1 : 0.4,
+          child: _buildWalletButton(paymentType),
+        ),
+      );
+    }
+    return SubmitButton(
+        text: S.of(context).placeOrder,
+        onPressed: canPlaceOrder
+            ? () {
+                if (ref.read(canVibrateProvider).requireValue) {
+                  Vibrate.feedback(FeedbackType.heavy);
+                }
+                if (widget.cart.cartContent is CartContent) {
+                  final cartContent = widget.cart.cartContent as CartContent;
+                  if (hasUnavailableItems(cartContent)) {
+                    showUnAvailableItems(context);
+                  } else {
+                    ref
+                        .read(placeOrderControllerProvider.notifier)
+                        .placeOrder(widget.cart.quotationId);
+                  }
+                } else if (widget.cart.cartContent is List<Pickup>) {
+                  ref
+                      .read(placeOrderControllerProvider.notifier)
+                      .placeOrder(widget.cart.quotationId);
+                }
+              }
+            : null,
+        backgroundColor: AppColors.red);
+  }
+
+  Widget _buildWalletButton(String? paymentType) {
     if (paymentType == 'Apple Pay') {
       return FutureBuilder<bool>(
         future: _payClient.userCanPay(PayProvider.apple_pay),
@@ -171,37 +225,7 @@ class _CheckoutButtonState extends ConsumerState<CheckoutButton> {
         },
       );
     }
-    return SubmitButton(
-        text: S.of(context).placeOrder,
-        onPressed: widget.cart.paymentMethod != null &&
-                widget.cart.shippingAddressDetails != null
-            ? () {
-                if (ref.read(canVibrateProvider).requireValue) {
-                  Vibrate.feedback(FeedbackType.heavy);
-                }
-                if (widget.cart.cartContent is CartContent) {
-                  final cartContent = widget.cart.cartContent as CartContent;
-                  if (hasUnavailableItems(cartContent)) {
-                    showUnAvailableItems(context);
-                  } else {
-                    ref
-                        .read(placeOrderControllerProvider.notifier)
-                        .placeOrder(widget.cart.quotationId);
-                  }
-                }
-                else if(widget.cart.cartContent is List<Pickup>){
-                  final cartInfo=widget.cart.cartContent as List<Pickup>;
-                  final cartData=cartInfo.first;
-                  // if (hasUnavailableItems(cartData)) {
-                  //   showUnAvailableItems(context);
-                  // } else {
-                    ref
-                        .read(placeOrderControllerProvider.notifier)
-                        .placeOrder(widget.cart.quotationId);
-                }
-              }
-            : null,
-        backgroundColor: AppColors.red);
+    return const SizedBox.shrink();
   }
 
   Future<void> _payWithApple(BuildContext context, String url) async {
@@ -247,11 +271,29 @@ class _CheckoutButtonState extends ConsumerState<CheckoutButton> {
     ];
   }
 
-  void _handlePaymentFailed(BuildContext context) {
+  void _handleOrderError(
+      BuildContext context, Object error, StackTrace? stackTrace) {
+    final s = S.of(context);
+    final isRejectedAfterPayment = error is ApiException &&
+        error.errorData?['order_rejected'] == 1;
+    final message = isRejectedAfterPayment
+        ? s.errOrderRejectedAfterPayment
+        : localizedPickupErrorMessage(error, s);
+    showAppBannerDialog(context, message, stackTrace);
+    widget.onOrderError?.call(error);
+  }
+
+  void _handlePaymentFailed(BuildContext context, [PaymentResult? result]) {
+    // Paid, but the order could no longer be created (stock, slot, point):
+    // the server refunds the payment.
+    final isRejectedAfterPayment = result?.statusCode?.toString() == '409';
     showAdaptiveDialog(
       context: context,
       builder: (context) => AlertDialog.adaptive(
           title: Text(S.of(context).paymentFailed),
+          content: isRejectedAfterPayment
+              ? Text(S.of(context).errOrderRejectedAfterPayment)
+              : null,
           actions: [
             TextButton(
                 onPressed: () {
@@ -264,8 +306,10 @@ class _CheckoutButtonState extends ConsumerState<CheckoutButton> {
 
   void _handleOrderPlaced(WidgetRef ref, BuildContext context, Order order,
       [String? pun]) {
+    final pickupSummary = MubadaraPickupSummary.fromCart(widget.cart);
     ref.read(updateCartProvider.notifier).refreshCart();
-    context.router.replace(OrderedSuccessfullyScreen(order: order, pun: pun));
+    context.router.replace(OrderedSuccessfullyScreen(
+        order: order, pun: pun, pickupSummary: pickupSummary));
   }
 
   String get _defaultApplePayConfigurations => '''{

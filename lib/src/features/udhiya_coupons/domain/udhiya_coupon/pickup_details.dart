@@ -13,9 +13,22 @@ abstract class PickupDetails with _$PickupDetails {
     required String pickupPoint,
     required Date pickupDate,
     required TimeSlot pickupTimeSlot,
-    required Coordinates coordinates,
+    // Pickup points without a map pin send null latitude and longitude.
+    @JsonKey(fromJson: _coordinatesFromJson) required Coordinates? coordinates,
   }) = _PickupDetails;
 
   factory PickupDetails.fromJson(Map<String, dynamic> json) =>
       _$PickupDetailsFromJson(json);
+}
+
+Coordinates? _coordinatesFromJson(Object? json) {
+  if (json is! Map<String, dynamic> ||
+      json['latitude'] == null ||
+      json['longitude'] == null) {
+    return null;
+  }
+  return Coordinates(
+    latitude: json['latitude'].toString(),
+    longitude: json['longitude'].toString(),
+  );
 }
