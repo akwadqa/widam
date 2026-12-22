@@ -50,7 +50,12 @@ class HomeBody extends ConsumerWidget {
       }
     });
     ref.listen(processingOrderProvider, (previous, next) {
-      if (next is AsyncData && next.value?.reviewingOrders != null) {
+      // Not again when the orders are only refreshed, e.g. after checkout.
+      final isNewReview =
+          next.value?.reviewingOrders != previous?.value?.reviewingOrders;
+      if (next is AsyncData &&
+          isNewReview &&
+          next.value?.reviewingOrders != null) {
         showAdaptiveModalBottomSheet(
             context: context,
             builder: (context) {

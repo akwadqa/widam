@@ -17,9 +17,11 @@ import '../../application/cart_service.dart';
 
 class AddToCartButton extends ConsumerStatefulWidget {
   final int minQuantity;
-  final int maxQuantity;
+  
+  /// No limit when `null`.
+  final int? maxQuantity;
   final String itemId;
-  final String itemWarehouseId;
+  final String? itemWarehouseId;
   final String? row;
   final int? inStock;
   final String? attributionToken;
@@ -213,7 +215,8 @@ class _AddToCartButtonState extends ConsumerState<AddToCartButton> {
         onTap: _isLoading
             ? null
             : _isExpanded &&
-                    _quantityInCart < widget.maxQuantity &&
+                    (widget.maxQuantity == null ||
+                            _quantityInCart < widget.maxQuantity!) &&
                     widget.row == null
                 ? () => _handleAddButtonTap()
                 : !_isExpanded && !isInCart

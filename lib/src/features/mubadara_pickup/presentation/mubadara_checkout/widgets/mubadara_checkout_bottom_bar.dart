@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../../../generated/l10n.dart';
+import '../../../../../common_widgets/total_container.dart';
 import '../../../../../theme/app_colors.dart';
 import '../../../../../theme/app_text_styles.dart';
 import '../../../../cart/application/cart_service.dart';
@@ -50,6 +51,33 @@ class MubadaraCheckoutBottomBar extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final missingMessage = mubadaraCheckoutMissingMessage(cart, S.of(context));
+    return TotalContainer(
+      cart: cart,
+      orderTotal: cart.grandTotal,
+      missingMessage: missingMessage,
+      button: CheckoutButton(
+        cart: cart,
+        canPlaceOrder: missingMessage == null,
+        onOrderError: (_) => ref
+            .read(mubadaraCheckoutControllerProvider.notifier)
+            .refreshAfterOrderError(),
+      ),
+    );
+  }
+}
+
+/// The rounded white bar at the bottom of the Mubadara pages, with a hint above
+/// [child] while something is missing.
+class MubadaraBottomBarContainer extends StatelessWidget {
+  const MubadaraBottomBarContainer(
+      {super.key, required this.missingMessage, required this.child});
+
+  final String? missingMessage;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final missingMessage = this.missingMessage;
     return DecoratedBox(
       decoration: BoxDecoration(
         color: Colors.white,
@@ -73,35 +101,7 @@ class MubadaraCheckoutBottomBar extends ConsumerWidget {
                 _MissingHint(message: missingMessage),
                 const SizedBox(height: 10),
               ],
-              Row(
-                children: [
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        '${S.of(context).total} · ${cart.totalQty.toInt()} ${S.of(context).items}',
-                        style: AppTextStyles.medium11
-                            .copyWith(color: AppColors.slateGray),
-                      ),
-                      Text(
-                        '${cart.grandTotal.toStringAsFixed(2)} ${cart.currency}',
-                        style: AppTextStyles.heavy19
-                            .copyWith(color: AppColors.navyBlue),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(width: 14),
-                  Expanded(
-                    child: CheckoutButton(
-                      cart: cart,
-                      canPlaceOrder: missingMessage == null,
-                      onOrderError: (_) => ref
-                          .read(mubadaraCheckoutControllerProvider.notifier)
-                          .refreshAfterOrderError(),
-                    ),
-                  ),
-                ],
-              ),
+              child,
             ],
           ),
         ),

@@ -1,37 +1,36 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:widam/src/features/addresses/application/local_location_info.dart';
-import 'package:widam/src/features/cart/domain/cart/delivery_type.dart';
-import 'package:widam/src/features/cart/domain/cart/pickup/pickup.dart';
-import 'package:widam/src/features/checkout/presentation/checkout_body/saved_card_switch.dart';
-import 'package:widam/src/features/time_slots/domain/geofence_details/time_slot.dart';
-import '../../../../common_widgets/app_cached_network_image.dart';
-import '../../../../common_widgets/app_stacked_loading_indicator.dart';
-import '../../../../common_widgets/banner/app_banner.dart';
-import '../../../../common_widgets/banner/app_banner_dialog.dart';
-import '../../../../common_widgets/fade_circle_loading_indicator.dart';
-import '../../../../utils/utils.dart';
-import '../../../addresses/presentation/maps/address_selector_button/address_selector_button_controller.dart';
-import '../../../cart/presentation/cart_body/switch_container.dart';
-import '../../../coupons/presentaion/coupon_code_selector/coupon_code_selector.dart';
 
-import '../../../../../gen/assets.gen.dart';
 import '../../../../../generated/l10n.dart';
-import '../../../../common_widgets/change_button.dart';
+import '../../../../common_widgets/banner/app_banner.dart';
 import '../../../../common_widgets/total_container.dart';
 import '../../../../theme/app_colors.dart';
+import '../../../../theme/app_text_styles.dart';
+import '../../../../utils/utils.dart';
+import '../../../addresses/application/local_location_info.dart';
 import '../../../addresses/domain/address/address.dart';
-import '../../../addresses/presentation/addresses/address_card.dart';
 import '../../../addresses/presentation/addresses/addresses_selector/addresses_selector.dart';
+import '../../../addresses/presentation/maps/address_selector_button/address_selector_button_controller.dart';
 import '../../../cart/application/cart_service.dart';
 import '../../../cart/domain/cart/cart.dart';
 import '../../../cart/domain/cart/cart_content.dart';
+import '../../../cart/domain/cart/delivery_type.dart';
 import '../../../cart/presentation/cart_body/cart_controller.dart';
+import '../../../mubadara_pickup/presentation/mubadara_checkout/widgets/mubadara_checkout_address_card.dart';
+import '../../../mubadara_pickup/presentation/mubadara_checkout/widgets/mubadara_checkout_header.dart';
+import '../../../mubadara_pickup/presentation/mubadara_checkout/widgets/mubadara_checkout_page.dart';
+import '../../../mubadara_pickup/presentation/mubadara_checkout/widgets/mubadara_checkout_payment.dart';
+import '../../../mubadara_pickup/presentation/mubadara_checkout/widgets/mubadara_checkout_section.dart';
+import '../../../mubadara_pickup/presentation/mubadara_checkout/widgets/mubadara_checkout_summary.dart';
+import '../../../payment_methods/presentation/payment_method_selector/payment_method_selector.dart';
+import '../../../time_slots/domain/geofence_details/time_slot.dart';
 import '../../../time_slots/presentation/time_slots_selector/time_slots_selector.dart';
 import 'checkout_button.dart';
+import 'checkout_coupon.dart';
+import 'checkout_skeleton.dart';
+import 'checkout_slot_section.dart';
 import 'delivery_container.dart';
-import 'order_summary_container.dart';
-import '../../../payment_methods/presentation/payment_method_selector/payment_method_selector.dart';
+import 'delivery_type_x.dart';
 
 class CheckoutBody extends ConsumerStatefulWidget {
   const CheckoutBody({super.key});
@@ -47,9 +46,9 @@ class _CheckoutBodyState extends ConsumerState<CheckoutBody> {
     Future(() async {
       final cart = ref.read(cartControllerProvider).asData?.value;
       final deliveryTypes = getAllDeliveryTypes(cart?.cartContent);
-      final isExpress = deliveryTypes
-          .any((d) => d.deliveryMethodTitle.toLowerCase().contains('express'));
-      if (deliveryTypes != null && deliveryTypes.isNotEmpty && !isExpress) {
+      final isExpress = deliveryTypes.any((d) => d.isExpress);
+      // A single group picks its slot on the page itself.
+      if (deliveryTypes.length > 1 && !isExpress) {
         // Show time selector ONCE, based on the first deliveryType
         final result =
             await _showTimeSlotsSelector(context, deliveryTypes.first);
@@ -57,16 +56,8 @@ class _CheckoutBodyState extends ConsumerState<CheckoutBody> {
         if (result != null) {
           // Update cart for each deliveryType using the same timeSlot and deliveryDate
           for (final deliveryType in deliveryTypes) {
-            final isPickup = deliveryType.deliveryMethodTitle
-                .toLowerCase()
-                .contains('pickup');
-            // final isUdhiya = deliveryType.websiteItems.first.isUdhiyaItem == 1;
-            final isUdhiya = deliveryType.websiteItems.isNotEmpty &&
-                deliveryType.websiteItems.first.isUdhiyaItem == 1;
             await ref.read(updateCartProvider.notifier).updateCart(
-                  pickupPointId: (isPickup || isUdhiya)
-                      ? deliveryType.pickupPointId
-                      : null,
+                  pickupPointId: deliveryType.slotPickupPointId,
                   timeSlot: result.timeSlot.timeSlotId,
                   deliveryDate: result.deliveryDate,
                 );
@@ -117,246 +108,137 @@ class _CheckoutBodyState extends ConsumerState<CheckoutBody> {
     });
   }
 
+  void _changeAddress(Cart cart) {
+    showAdaptiveModalBottomSheet<Address?>(
+      context: context,
+      builder: (_) => const AddressesSelector(),
+    ).then((address) {
+      if (address != null) {
+        ref
+            .read(updateCartProvider.notifier)
+            .updateCart(
+              shippingAddressId: address.addressId,
+            )
+            .then((success) {
+          if (success && mounted) {
+            final warehouseId = ref.read(localLocationInfoProvider).warehouseId;
+            if (warehouseId != address.warehouse?.warehouseId) {
+              ref
+                  .read(addressSelectorButtonControllerProvider.notifier)
+                  .onAddressSelected(address);
+            }
+            final deliveryTypes = getAllDeliveryTypes(cart.cartContent);
+            // A single group picks its slot on the page itself.
+            if (deliveryTypes.length > 1) {
+              _showTimeSlotsSelector(context, deliveryTypes.first);
+            }
+          }
+        });
+      }
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     final cartAsync = ref.watch(cartControllerProvider);
 
     return cartAsync.when(
-      data: (cart) {
-        if (cart == null) {
-          return const Center(
-            child: Text('Cart is empty'),
-          );
-        }
-
-        final deliveryTypes = getAllDeliveryTypes(cart.cartContent);
-
-        return Stack(
-          children: [
-            Positioned.fill(
-              child: SingleChildScrollView(
-                child: Padding(
-                  padding: const EdgeInsets.all(10.0),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      if (cart.pickup != 1) _buildAddressSection(cart),
-                      const SizedBox(height: 20),
-                      _buildPaymentSection(cart),
-                      const SizedBox(height: 20),
-                      if (cart.mubadara != 1) _buildCouponSection(cart),
-                      const SizedBox(height: 20),
-                      Text(S.of(context).orderSummary, style: _textStyle()),
-                      const SizedBox(height: 8),
-                      OrderSummaryContainer(cart: cart),
-                      const SizedBox(height: 20),
-                      Text(S.of(context).reviewYourOrder, style: _textStyle()),
-                      const SizedBox(height: 10),
-                      if (deliveryTypes != null) ...[
-                        for (final deliveryType in deliveryTypes)
-                          DeliveryContainer(
-                            currency: cart.currency,
-                            deliveryType: deliveryType,
-                            isPickup: deliveryType.deliveryMethodTitle
-                                .toLowerCase()
-                                .contains('pickup'),
-                            isExpress: deliveryType.deliveryMethodTitle
-                                .toLowerCase()
-                                .contains('express'),
-                          ),
-                      ],
-                      const SizedBox(height: 150),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-            Positioned(
-              bottom: 0,
-              left: 0,
-              right: 0,
-              child: TotalContainer(
-                orderTotal: cart.grandTotal,
-                button: CheckoutButton(cart: cart),
-                cart: cart,
-              ),
-            ),
-          ],
-        );
-      },
-      error: (e, st) => AppBanner(message: e.toString(), stackTrace: st),
-      loading: () => const FadeCircleLoadingIndicator(),
-    );
-  }
-
-  Widget _buildAddressSection(Cart cart) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text(S.of(context).shipTo, style: _textStyle()),
-            ChangeButton(onPressed: () {
-              showAdaptiveModalBottomSheet<Address?>(
-                context: context,
-                builder: (_) => const AddressesSelector(),
-              ).then((address) {
-                if (address != null) {
-                  ref
-                      .read(updateCartProvider.notifier)
-                      .updateCart(
-                        shippingAddressId: address.addressId,
-                      )
-                      .then((success) {
-                    if (success) {
-                      final warehouseId =
-                          ref.read(localLocationInfoProvider).warehouseId;
-                      if (warehouseId != address.warehouse?.warehouseId) {
-                        ref
-                            .read(addressSelectorButtonControllerProvider
-                                .notifier)
-                            .onAddressSelected(address);
-                      }
-                      final dt = getAllDeliveryTypes(cart.cartContent);
-                      if (dt != null && dt.isNotEmpty) {
-                        _showTimeSlotsSelector(context, dt.first);
-                      }
-                    }
-                  });
-                }
-              });
-            })
-          ],
-        ),
-        const SizedBox(height: 5.0),
-        AddressCard(address: cart.shippingAddressDetails!),
-      ],
-    );
-  }
-
-  Widget _buildPaymentSection(Cart cart) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text(S.of(context).paymentMethod, style: _textStyle()),
-            if (cart.paymentMethod != null)
-              ChangeButton(
-                  onPressed: () => _showPaymentMethodSelector(context)),
-          ],
-        ),
-        const SizedBox(height: 5.0),
-        InkWell(
-          onTap: () => _showPaymentMethodSelector(context),
-          child: _PaymentMethodCard(cart: cart),
-        ),
-        if (cart.paymentMethod?.gatewaySettings ==
-                'CyberSource Secure Acceptance Settings' &&
-            cart.savedCard == null)
-          const SizedBox(height: 10),
-        if (cart.paymentMethod?.gatewaySettings ==
-                'CyberSource Secure Acceptance Settings' &&
-            cart.savedCard == null)
-          const SavedCardSwitch(),
-      ],
-    );
-  }
-
-  Widget _buildCouponSection(Cart cart) {
-    return InkWell(
-      onTap: cart.couponCode == null
-          ? () => showAdaptiveModalBottomSheet<String?>(
-                context: context,
-                builder: (_) => const CouponCodeSelector(),
-              ).then((couponCodeId) {
-                if (couponCodeId != null) {
-                  ref
-                      .read(updateCartProvider.notifier)
-                      .updateCart(couponCode: couponCodeId);
-                }
-              })
-          : null,
-      child: Container(
-        color: AppColors.cultured,
-        padding: const EdgeInsets.all(10.0),
-        child: Container(
-          color: Colors.white,
-          padding: const EdgeInsets.all(12.0),
-          child: Row(
-            children: [
-              Assets.icons.discountIcon.svg(),
-              const SizedBox(width: 10),
-              Text(
-                cart.couponCode ?? S.of(context).applyCoupon,
-                style: const TextStyle(
-                    fontSize: 13,
-                    color: Colors.black,
-                    fontWeight: FontWeight.w500),
-              ),
-              if (cart.couponCode != null) ...[
-                const Spacer(),
-                InkWell(
-                  onTap: () {
-                    ref
-                        .read(updateCartProvider.notifier)
-                        .updateCart(couponCode: '');
-                  },
-                  child: const CircleAvatar(
-                    radius: 12,
-                    backgroundColor: AppColors.red,
-                    child: Icon(Icons.close, color: Colors.white, size: 14),
-                  ),
-                ),
+      data: (cart) => cart == null
+          ? MubadaraCheckoutPage(
+              children: [
+                const SizedBox(height: 60),
+                Text(S.of(context).yourCartIsEmpty,
+                    textAlign: TextAlign.center,
+                    style: AppTextStyles.bold15
+                        .copyWith(color: AppColors.navyBlue)),
               ],
+            )
+          : _buildContent(cart),
+      error: (e, st) => MubadaraCheckoutPage(
+          children: [AppBanner(message: e.toString(), stackTrace: st)]),
+      loading: () => const MubadaraCheckoutPage(children: [CheckoutSkeleton()]),
+    );
+  }
+
+  Widget _buildContent(Cart cart) {
+    final deliveryTypes = getAllDeliveryTypes(cart.cartContent);
+    final address = cart.shippingAddressDetails;
+    final isMubadara = cart.mubadara == 1;
+    final isSlotMissing = isDeliverySlotMissing(cart);
+    const gap = SizedBox(height: 24);
+    return MubadaraCheckoutPage(
+      bottomBar: TotalContainer(
+        cart: cart,
+        orderTotal: cart.grandTotal,
+        missingMessage: _missingMessage(cart, isSlotMissing: isSlotMissing),
+        button: CheckoutButton(
+          cart: cart,
+          canPlaceOrder: isSlotMissing ? false : null,
+        ),
+      ),
+      children: [
+        if (isMubadara) ...[
+          const MubadaraCheckoutBanner(canChooseMethod: false),
+          gap,
+        ],
+        if (cart.pickup != 1 && address != null) ...[
+          MubadaraCheckoutSection(
+            title: S.of(context).deliverTo,
+            trailing: MubadaraCheckoutPillButton(
+              label: S.of(context).change,
+              onPressed: () => _changeAddress(cart),
+            ),
+            child: MubadaraCheckoutAddressCard(address: address),
+          ),
+          gap,
+        ],
+        for (final deliveryType in deliveryTypes)
+          if (!deliveryType.isExpress) ...[
+            CheckoutSlotSection(
+              key: ValueKey((
+                deliveryType.deliveryMethodId,
+                deliveryType.pickupPointId,
+                address?.addressId,
+              )),
+              deliveryType: deliveryType,
+              hasGroupTitle: deliveryTypes.length > 1,
+            ),
+            gap,
+          ],
+        MubadaraCheckoutPayment(
+          cart: cart,
+          onChangeMethod: () => _showPaymentMethodSelector(context),
+        ),
+        gap,
+        if (!isMubadara) ...[CheckoutCoupon(couponCode: cart.couponCode), gap],
+        MubadaraCheckoutSummary(cart: cart),
+        gap,
+        MubadaraCheckoutSection(
+          title: S.of(context).reviewYourOrder,
+          child: Column(
+            children: [
+              for (final (index, deliveryType) in deliveryTypes.indexed)
+                Padding(
+                  padding: EdgeInsets.only(top: index == 0 ? 0 : 20),
+                  child: DeliveryContainer(
+                    currency: cart.currency,
+                    deliveryType: deliveryType,
+                    isMubadara: isMubadara,
+                    isOnlyGroup: deliveryTypes.length == 1,
+                  ),
+                ),
             ],
           ),
         ),
-      ),
+      ],
     );
   }
 
-  TextStyle _textStyle() => const TextStyle(
-        fontWeight: FontWeight.bold,
-        color: Colors.black,
-        fontSize: 15,
-      );
-}
-
-class _PaymentMethodCard extends StatelessWidget {
-  const _PaymentMethodCard({required this.cart});
-  final Cart cart;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color: AppColors.lightBlue,
-        border: Border.all(color: AppColors.primary, width: 0.5),
-        borderRadius: BorderRadius.circular(2),
-      ),
-      padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 12.0),
-      child: Row(
-        children: [
-          cart.paymentMethod != null
-              ? AppCachedNetworkImage(
-                  imageUrl: cart.savedCard?.icon ?? cart.paymentMethod!.icon,
-                  height: 20.0,
-                )
-              : Assets.icons.cardIcon.svg(),
-          const SizedBox(width: 10.0),
-          Text(
-            cart.savedCard != null
-                ? '${S.of(context).cardEndingIn} ${cart.savedCard!.cardNumber.substring(cart.savedCard!.cardNumber.length - 4)}'
-                : cart.paymentMethod?.title ?? S.of(context).addAPaymentMethod,
-            style: const TextStyle(
-                fontSize: 13, fontWeight: FontWeight.bold, color: Colors.black),
-          ),
-        ],
-      ),
-    );
+  String? _missingMessage(Cart cart, {required bool isSlotMissing}) {
+    final s = S.of(context);
+    if (isSlotMissing) return s.missingDeliverySlot;
+    if (cart.paymentMethod == null) return s.missingPaymentMethod;
+    return null;
   }
 }
 

@@ -3001,6 +3001,192 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Try again'**
   String get tryAgain;
+
+  /// No description provided for @slaughterFee.
+  ///
+  /// In en, this message translates to:
+  /// **'Slaughter fee'**
+  String get slaughterFee;
+
+  /// No description provided for @slaughterFeeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Added per head and included in the total below'**
+  String get slaughterFeeHint;
+
+  /// No description provided for @includingFee.
+  ///
+  /// In en, this message translates to:
+  /// **'incl. {fee}'**
+  String includingFee(Object fee);
+
+  /// No description provided for @chooseOption.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose: {option}'**
+  String chooseOption(Object option);
+
+  /// No description provided for @readMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Read more'**
+  String get readMore;
+
+  /// No description provided for @readLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Show less'**
+  String get readLess;
+
+  /// No description provided for @qidDetailsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'ID card details'**
+  String get qidDetailsTitle;
+
+  /// No description provided for @qidDetailsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Needed to check that you are eligible for the initiative'**
+  String get qidDetailsSubtitle;
+
+  /// No description provided for @qidFrontSide.
+  ///
+  /// In en, this message translates to:
+  /// **'Front side'**
+  String get qidFrontSide;
+
+  /// No description provided for @qidBackSide.
+  ///
+  /// In en, this message translates to:
+  /// **'Back side'**
+  String get qidBackSide;
+
+  /// No description provided for @qidPhotoHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Take or upload a photo'**
+  String get qidPhotoHint;
+
+  /// No description provided for @qidPhotoAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Added · Change'**
+  String get qidPhotoAdded;
+
+  /// No description provided for @qidPrivacyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'A clear photo of the whole card. The details are only used to check eligibility.'**
+  String get qidPrivacyNote;
+
+  /// No description provided for @qidLengthError.
+  ///
+  /// In en, this message translates to:
+  /// **'The ID number must be 11 digits'**
+  String get qidLengthError;
+
+  /// No description provided for @missingQidNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the ID number'**
+  String get missingQidNumber;
+
+  /// No description provided for @missingQidPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Add photos of both sides of the ID'**
+  String get missingQidPhotos;
+
+  /// No description provided for @increaseQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Increase quantity'**
+  String get increaseQuantity;
+
+  /// No description provided for @decreaseQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Decrease quantity'**
+  String get decreaseQuantity;
+
+  /// No description provided for @continueToCheckout.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue to checkout'**
+  String get continueToCheckout;
+
+  /// No description provided for @productsTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Products total'**
+  String get productsTotal;
+
+  /// No description provided for @slaughterAndCuttingFees.
+  ///
+  /// In en, this message translates to:
+  /// **'Slaughter and cutting fees'**
+  String get slaughterAndCuttingFees;
+
+  /// No description provided for @deliveryOrPickup.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery / pickup'**
+  String get deliveryOrPickup;
+
+  /// No description provided for @decidedAtCheckout.
+  ///
+  /// In en, this message translates to:
+  /// **'Set at checkout'**
+  String get decidedAtCheckout;
+
+  /// No description provided for @removeFromCart.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from cart'**
+  String get removeFromCart;
+
+  /// No description provided for @orderConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your order is confirmed'**
+  String get orderConfirmed;
+
+  /// No description provided for @deliveryDetailsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery details'**
+  String get deliveryDetailsTitle;
+
+  /// No description provided for @deliveryAddressLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get deliveryAddressLabel;
+
+  /// No description provided for @orderConfirmedDeliveryNote.
+  ///
+  /// In en, this message translates to:
+  /// **'You will get a message when your order is out for delivery. You can follow it from “Track Order”.'**
+  String get orderConfirmedDeliveryNote;
+
+  /// No description provided for @backToHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to home'**
+  String get backToHome;
+
+  /// No description provided for @splitOrdersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your purchase was split into {count} orders'**
+  String splitOrdersTitle(Object count);
+
+  /// No description provided for @splitOrdersText.
+  ///
+  /// In en, this message translates to:
+  /// **'Each order is delivered separately.'**
+  String get splitOrdersText;
 }
 
 class _AppLocalizationsDelegate

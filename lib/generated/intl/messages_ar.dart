@@ -26,6 +26,9 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m_pickupSlotsAt(Object name) => "المواعيد المتاحة في ${name}";
   static String m_nextAvailableSlot(Object value) => "أقرب موعد: ${value}";
+  static String m_includingFee(Object fee) => "شامل ${fee}";
+  static String m_chooseOption(Object option) => "اختر ${option}";
+  static String m_splitOrdersTitle(Object count) => "تم تقسيم مشترياتك إلى ${count} طلبات";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -748,5 +751,36 @@ class MessageLookup extends MessageLookupByLibrary {
     "pickupQrMsg": MessageLookupByLibrary.simpleMessage("أظهر هذا الرمز عند مكان الاستلام"),
     "qrUnavailable": MessageLookupByLibrary.simpleMessage("يظهر رمز QR فقط أثناء صلاحية القسيمة."),
     "tryAgain": MessageLookupByLibrary.simpleMessage("حاول مرة أخرى"),
+    "slaughterFee": MessageLookupByLibrary.simpleMessage("رسوم الذبح"),
+    "slaughterFeeHint": MessageLookupByLibrary.simpleMessage("تُضاف لكل رأس وتظهر في الإجمالي أسفل الصفحة"),
+    "includingFee": m_includingFee,
+    "chooseOption": m_chooseOption,
+    "readMore": MessageLookupByLibrary.simpleMessage("اقرأ المزيد"),
+    "readLess": MessageLookupByLibrary.simpleMessage("عرض أقل"),
+    "qidDetailsTitle": MessageLookupByLibrary.simpleMessage("بيانات البطاقة الشخصية"),
+    "qidDetailsSubtitle": MessageLookupByLibrary.simpleMessage("مطلوبة للتحقق من أهليتك للمبادرة"),
+    "qidFrontSide": MessageLookupByLibrary.simpleMessage("الوجه الأمامي"),
+    "qidBackSide": MessageLookupByLibrary.simpleMessage("الوجه الخلفي"),
+    "qidPhotoHint": MessageLookupByLibrary.simpleMessage("تصوير أو رفع صورة"),
+    "qidPhotoAdded": MessageLookupByLibrary.simpleMessage("تم الرفع · تغيير"),
+    "qidPrivacyNote": MessageLookupByLibrary.simpleMessage("صورة واضحة لكامل البطاقة. تُستخدم البيانات للتحقق من الأهلية فقط."),
+    "qidLengthError": MessageLookupByLibrary.simpleMessage("رقم البطاقة الشخصية يجب أن يتكون من 11 رقماً"),
+    "missingQidNumber": MessageLookupByLibrary.simpleMessage("أدخل رقم البطاقة الشخصية"),
+    "missingQidPhotos": MessageLookupByLibrary.simpleMessage("ارفع صورة البطاقة من الجهتين"),
+    "increaseQuantity": MessageLookupByLibrary.simpleMessage("زيادة الكمية"),
+    "decreaseQuantity": MessageLookupByLibrary.simpleMessage("إنقاص الكمية"),
+    "continueToCheckout": MessageLookupByLibrary.simpleMessage("متابعة إلى الدفع"),
+    "productsTotal": MessageLookupByLibrary.simpleMessage("إجمالي المنتجات"),
+    "slaughterAndCuttingFees": MessageLookupByLibrary.simpleMessage("رسوم الذبح والتقطيع"),
+    "deliveryOrPickup": MessageLookupByLibrary.simpleMessage("التوصيل / الاستلام"),
+    "decidedAtCheckout": MessageLookupByLibrary.simpleMessage("يُحدد في الدفع"),
+    "removeFromCart": MessageLookupByLibrary.simpleMessage("حذف من السلة"),
+    "orderConfirmed": MessageLookupByLibrary.simpleMessage("تم تأكيد طلبك"),
+    "deliveryDetailsTitle": MessageLookupByLibrary.simpleMessage("تفاصيل التوصيل"),
+    "deliveryAddressLabel": MessageLookupByLibrary.simpleMessage("العنوان"),
+    "orderConfirmedDeliveryNote": MessageLookupByLibrary.simpleMessage("ستصلك رسالة عند خروج طلبك للتوصيل، ويمكنك متابعته من «تتبع الطلب»."),
+    "backToHome": MessageLookupByLibrary.simpleMessage("العودة للرئيسية"),
+    "splitOrdersTitle": m_splitOrdersTitle,
+    "splitOrdersText": MessageLookupByLibrary.simpleMessage("يصلك كل طلب على حدة."),
   };
 }

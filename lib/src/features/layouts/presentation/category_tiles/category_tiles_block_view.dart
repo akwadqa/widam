@@ -36,7 +36,7 @@ class CategoryTilesBlockView extends StatelessWidget {
         : AppColors.lightGrayishRed;
     // TODO(category-tiles): the API sends the title in English ("Meat Court")
     // for both languages; only the icon image is translated.
-    final title = block.showTitle == 1 ? block.title : null;
+    final title = block.showTitle != 0 ? block.title : null;
 
     return Padding(
       padding: const EdgeInsets.symmetric(

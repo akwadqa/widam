@@ -40,10 +40,10 @@ class ItemAddToCartButton extends StatelessWidget {
                     ],
                     child: AddToCartButton(
                       itemId: item.websiteItemId,
-                      maxQuantity: item.maxQty.toInt(),
-                      minQuantity: item.minQty.toInt(),
+                      maxQuantity: item.maxQty?.toInt(),
+                      minQuantity: item.minQty?.toInt() ?? 1,
                       attributionToken: attributionToken,
-                      itemWarehouseId: item.warehouse.warehouseId,
+                      itemWarehouseId: item.warehouse?.warehouseId,
                     ),
                   );
                 },

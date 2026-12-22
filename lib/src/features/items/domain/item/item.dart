@@ -14,19 +14,19 @@ abstract class Item with _$Item {
     required String websiteItemId,
     required String websiteItemName,
     required String? websiteItemShortName,
-    required String websiteItemType,
-    required num maxQty,
-    required num minQty,
-    required String stockUom,
+    required String? websiteItemType,
+    required num? maxQty,
+    required num? minQty,
+    required String? stockUom,
     required String? websiteItemImage,
     required String? itemGroup,
-    required int isExpressItem,
+    required int? isExpressItem,
     required Price price,
-    required List<Tag> tags,
+    @Default([]) List<Tag> tags,
     required int inStock,
     required int? isMubadara,
     required String? mubadaraId,
-    required Warehouse warehouse
+    required Warehouse? warehouse
   }) = _Item;
 
   factory Item.fromJson(Map<String, dynamic> json) => _$ItemFromJson(json);

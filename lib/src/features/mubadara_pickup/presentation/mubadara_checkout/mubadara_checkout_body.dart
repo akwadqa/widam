@@ -22,6 +22,7 @@ import 'widgets/mubadara_checkout_delivery_section.dart';
 import 'widgets/mubadara_checkout_header.dart';
 import 'widgets/mubadara_checkout_line_qids.dart';
 import 'widgets/mubadara_checkout_method_selector.dart';
+import 'widgets/mubadara_checkout_page.dart';
 import 'widgets/mubadara_checkout_payment.dart';
 import 'widgets/mubadara_checkout_pickup_points.dart';
 import 'widgets/mubadara_checkout_pickup_slots.dart';
@@ -99,57 +100,38 @@ class _CheckoutContent extends ConsumerWidget {
         if (rowsMissingQid.contains(item.row)) item,
     ];
     const gap = SizedBox(height: MubadaraCheckoutBody._sectionGap);
-    return Column(
+    return MubadaraCheckoutPage(
+      bottomBar: MubadaraCheckoutBottomBar(cart: cart),
       children: [
-        Expanded(
-          child: Stack(
-            children: [
-              const MubadaraCheckoutHeaderBackground(),
-              SafeArea(
-                bottom: false,
-                child: ListView(
-                  padding: MubadaraCheckoutBody._pagePadding,
-                  children: [
-                    const MubadaraCheckoutHeader(),
-                    const SizedBox(height: 16),
-                    const MubadaraCheckoutBanner(),
-                    gap,
-                    if (fulfilment != null) ...[
-                      MubadaraCheckoutMethodSelector(fulfilment: fulfilment),
-                      gap,
-                    ],
-                    if (isPickup && fulfilment != null) ...[
-                      MubadaraCheckoutPickupPoints(fulfilment: fulfilment),
-                      gap,
-                      MubadaraCheckoutPickupSlots(
-                        fulfilment: fulfilment,
-                        pickupPointName: _pickupPointName(ref, fulfilment),
-                      ),
-                      gap,
-                      MubadaraCheckoutCollector(
-                          collector: fulfilment.collector),
-                      gap,
-                    ] else ...[
-                      MubadaraCheckoutDeliverySection(cart: cart),
-                      gap,
-                    ],
-                    if (itemsMissingQid.isNotEmpty) ...[
-                      MubadaraCheckoutLineQids(items: itemsMissingQid),
-                      gap,
-                    ],
-                    MubadaraCheckoutPayment(cart: cart),
-                    gap,
-                    MubadaraCheckoutSummary(cart: cart),
-                    gap,
-                    MubadaraCheckoutReview(
-                        items: items, currency: cart.currency),
-                  ],
-                ),
-              ),
-            ],
+        const MubadaraCheckoutBanner(),
+        gap,
+        if (fulfilment != null) ...[
+          MubadaraCheckoutMethodSelector(fulfilment: fulfilment),
+          gap,
+        ],
+        if (isPickup && fulfilment != null) ...[
+          MubadaraCheckoutPickupPoints(fulfilment: fulfilment),
+          gap,
+          MubadaraCheckoutPickupSlots(
+            fulfilment: fulfilment,
+            pickupPointName: _pickupPointName(ref, fulfilment),
           ),
-        ),
-        MubadaraCheckoutBottomBar(cart: cart),
+          gap,
+          MubadaraCheckoutCollector(collector: fulfilment.collector),
+          gap,
+        ] else ...[
+          MubadaraCheckoutDeliverySection(cart: cart),
+          gap,
+        ],
+        if (itemsMissingQid.isNotEmpty) ...[
+          MubadaraCheckoutLineQids(items: itemsMissingQid),
+          gap,
+        ],
+        MubadaraCheckoutPayment(cart: cart),
+        gap,
+        MubadaraCheckoutSummary(cart: cart),
+        gap,
+        MubadaraCheckoutReview(items: items, currency: cart.currency),
       ],
     );
   }

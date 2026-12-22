@@ -23,7 +23,7 @@ class RecentlyViewdController extends _$RecentlyViewdController {
   }
 
   Future<void> addToCart(
-      String itemId, String itemWarehouseId, int quantity) async {
+      String itemId, String? itemWarehouseId, int quantity) async {
     final RecentlyViewdData recentlyViewdData = state.asData!.value;
     state = AsyncData(recentlyViewdData.copyWith(itemIdLoading: itemId));
     final result = await ref

@@ -14,14 +14,15 @@ import 'package:widam/src/features/checkout/presentation/checkout_body/custom_pa
 import 'package:widam/src/global_providers/global_providers.dart';
 import '../../../../common_widgets/banner/app_banner_dialog.dart';
 import '../../../../common_widgets/fade_circle_loading_indicator.dart';
-import '../../../../common_widgets/submit_button.dart';
-import '../../../../theme/app_colors.dart';
+import '../../../../common_widgets/forward_submit_button.dart';
 import '../../../../utils/utils.dart';
 import '../../../cart/domain/cart/cart.dart';
 import '../../../cart/domain/cart/cart_content.dart';
 import '../../../../network/exception/dio_exceptions.dart';
 import '../../../mubadara_pickup/domain/mubadara_pickup_summary.dart';
 import '../../../mubadara_pickup/presentation/utils/mubadara_pickup_errors.dart';
+import '../../../sales_orders/data/sales_orders_repository.dart';
+import '../../domain/order_delivery_summary.dart';
 import 'place_order_controller.dart';
 import '../../../../routing/app_router.gr.dart';
 import '../../../../../generated/l10n.dart';
@@ -147,8 +148,9 @@ class _CheckoutButtonState extends ConsumerState<CheckoutButton> {
         ),
       );
     }
-    return SubmitButton(
-        text: S.of(context).placeOrder,
+    return ForwardSubmitButton(
+        title: S.of(context).placeOrder,
+        hasArrow: false,
         onPressed: canPlaceOrder
             ? () {
                 if (ref.read(canVibrateProvider).requireValue) {
@@ -169,8 +171,7 @@ class _CheckoutButtonState extends ConsumerState<CheckoutButton> {
                       .placeOrder(widget.cart.quotationId);
                 }
               }
-            : null,
-        backgroundColor: AppColors.red);
+            : null);
   }
 
   Widget _buildWalletButton(String? paymentType) {
@@ -307,9 +308,16 @@ class _CheckoutButtonState extends ConsumerState<CheckoutButton> {
   void _handleOrderPlaced(WidgetRef ref, BuildContext context, Order order,
       [String? pun]) {
     final pickupSummary = MubadaraPickupSummary.fromCart(widget.cart);
+    final deliverySummary = OrderDeliverySummary.fromCart(widget.cart);
     ref.read(updateCartProvider.notifier).refreshCart();
+    // The tracking card on the homepage shows the new order.
+    ref.invalidate(processingOrderProvider);
+    ref.invalidate(openOrdersProvider);
     context.router.replace(OrderedSuccessfullyScreen(
-        order: order, pun: pun, pickupSummary: pickupSummary));
+        order: order,
+        pun: pun,
+        pickupSummary: pickupSummary,
+        deliverySummary: deliverySummary));
   }
 
   String get _defaultApplePayConfigurations => '''{

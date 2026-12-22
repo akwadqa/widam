@@ -48,7 +48,7 @@ abstract class ItemDetails with _$ItemDetails {
       required String? qidAttachment,
       required PickupPointsDetails? pickupPoints,
       required int? isUdhiyaItem,
-      required Warehouse warehouse,
+      required Warehouse? warehouse,
        @JsonKey(name: 'product_options')   required List<ProductOption>? productOptions,
 
       }) = _ItemDetails;

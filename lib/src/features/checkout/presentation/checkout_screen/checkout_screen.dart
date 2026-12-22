@@ -1,7 +1,6 @@
 import 'package:auto_route/annotations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../../../../generated/l10n.dart';
 
 import '../../../cart/presentation/cart_body/cart_controller.dart';
 import '../../../mubadara_pickup/presentation/mubadara_checkout/mubadara_checkout_body.dart';
@@ -22,11 +21,9 @@ class CheckoutScreen extends ConsumerWidget {
         body: MubadaraCheckoutBody(),
       );
     }
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(S.of(context).checkout),
-      ),
-      body: const CheckoutBody(),
+    return const Scaffold(
+      backgroundColor: Colors.white,
+      body: CheckoutBody(),
     );
   }
 }

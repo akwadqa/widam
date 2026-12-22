@@ -35,7 +35,7 @@ class MubadaraBlockFrame extends StatelessWidget {
     final backgroundImage = block.backgroundImage;
     final hasBackgroundImage =
         backgroundImage != null && backgroundImage.isNotEmpty;
-    final title = block.showTitle == 1 ? block.title : null;
+    final title = block.showTitle != 0 ? block.title : null;
 
     return Padding(
       padding: _margin,

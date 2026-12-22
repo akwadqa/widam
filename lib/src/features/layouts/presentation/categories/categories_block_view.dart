@@ -53,7 +53,7 @@ class CategoriesBlockView extends StatelessWidget {
             _CategoriesGrid(
               itemGroups: itemGroups,
               imageBackgroundColor: accentColor,
-              showTitles: block.showTitleBlock == 1,
+              showTitles: block.showTitleBlock != 0,
             ),
           ],
         ),

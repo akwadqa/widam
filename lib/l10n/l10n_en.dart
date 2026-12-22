@@ -1514,4 +1514,107 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tryAgain => 'Try again';
+
+  @override
+  String get slaughterFee => 'Slaughter fee';
+
+  @override
+  String get slaughterFeeHint =>
+      'Added per head and included in the total below';
+
+  @override
+  String includingFee(Object fee) {
+    return 'incl. $fee';
+  }
+
+  @override
+  String chooseOption(Object option) {
+    return 'Choose: $option';
+  }
+
+  @override
+  String get readMore => 'Read more';
+
+  @override
+  String get readLess => 'Show less';
+
+  @override
+  String get qidDetailsTitle => 'ID card details';
+
+  @override
+  String get qidDetailsSubtitle =>
+      'Needed to check that you are eligible for the initiative';
+
+  @override
+  String get qidFrontSide => 'Front side';
+
+  @override
+  String get qidBackSide => 'Back side';
+
+  @override
+  String get qidPhotoHint => 'Take or upload a photo';
+
+  @override
+  String get qidPhotoAdded => 'Added · Change';
+
+  @override
+  String get qidPrivacyNote =>
+      'A clear photo of the whole card. The details are only used to check eligibility.';
+
+  @override
+  String get qidLengthError => 'The ID number must be 11 digits';
+
+  @override
+  String get missingQidNumber => 'Enter the ID number';
+
+  @override
+  String get missingQidPhotos => 'Add photos of both sides of the ID';
+
+  @override
+  String get increaseQuantity => 'Increase quantity';
+
+  @override
+  String get decreaseQuantity => 'Decrease quantity';
+
+  @override
+  String get continueToCheckout => 'Continue to checkout';
+
+  @override
+  String get productsTotal => 'Products total';
+
+  @override
+  String get slaughterAndCuttingFees => 'Slaughter and cutting fees';
+
+  @override
+  String get deliveryOrPickup => 'Delivery / pickup';
+
+  @override
+  String get decidedAtCheckout => 'Set at checkout';
+
+  @override
+  String get removeFromCart => 'Remove from cart';
+
+  @override
+  String get orderConfirmed => 'Your order is confirmed';
+
+  @override
+  String get deliveryDetailsTitle => 'Delivery details';
+
+  @override
+  String get deliveryAddressLabel => 'Address';
+
+  @override
+  String get orderConfirmedDeliveryNote =>
+      'You will get a message when your order is out for delivery. You can follow it from “Track Order”.';
+
+  @override
+  String get backToHome => 'Back to home';
+
+  @override
+  String splitOrdersTitle(Object count) {
+    return 'Your purchase was split into $count orders';
+  }
+
+  @override
+  String get splitOrdersText => 'Each order is delivered separately.';
 }

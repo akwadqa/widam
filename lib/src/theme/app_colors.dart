@@ -75,6 +75,13 @@ abstract class AppColors {
   static const Color snowBlue = Color(0xFFF5FBFE);
   static const Color amberTint = Color(0xFFFFF4E5);
   static const Color burntOrange = Color(0xFFC2620A);
+  static const Color hazeBlue = Color(0xFFDDF0FB);
+  static const Color inkBlue = Color(0xFF26476E);
+  static const Color honeydew = Color(0xFFE8F5DC);
+  static const Color frostBlue = Color(0xFFEFF8FD);
+  static const Color powderBlue = Color(0xFFCFE6F7);
+  static const Color peach = Color(0xFFFDE3C3);
+  static const Color umber = Color(0xFF6B3A0A);
 
   static Color hexToColor(String hexColor) {
     hexColor = hexColor.replaceAll("#", "");

@@ -22,7 +22,7 @@ class PickupData extends StatelessWidget {
               width: 8.0,
               decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  border: Border.all(color: AppColors.darkBlue, width: 2)),
+                  border: Border.all(color: AppColors.navyBlue, width: 2)),
             ),
             const SizedBox(width: 4),
             Flexible(
@@ -39,15 +39,14 @@ class PickupData extends StatelessWidget {
         IntrinsicHeight(
           child: Row(
             children: [
-              const VerticalDivider(color: AppColors.darkBlue, thickness: 2),
+              const VerticalDivider(color: AppColors.navyBlue, thickness: 2),
               const SizedBox(width: 8),
               Flexible(
-                flex: 2,
-                    // fit: BoxFit.scaleDown,
-                    // alignment: Alignment.centerLeft,
-                    child: Text(description, 
-                    softWrap: true,
-                    style: const TextStyle(fontSize: 12)))
+                  flex: 2,
+                  // fit: BoxFit.scaleDown,
+                  // alignment: Alignment.centerLeft,
+                  child: Text(description,
+                      softWrap: true, style: const TextStyle(fontSize: 12)))
             ],
           ),
         ),
@@ -56,5 +55,5 @@ class PickupData extends StatelessWidget {
   }
 
   TextStyle get _textStyle => const TextStyle(
-      color: AppColors.darkBlue, fontSize: 12, fontWeight: FontWeight.bold);
+      color: AppColors.navyBlue, fontSize: 12, fontWeight: FontWeight.bold);
 }

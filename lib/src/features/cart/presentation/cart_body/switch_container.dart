@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
-import '../../../../theme/app_colors.dart';
 
+import '../../../../theme/app_colors.dart';
+import '../../../../theme/app_text_styles.dart';
+
+/// An offer to change how the order is delivered, with its action.
 class SwitchContainer extends StatelessWidget {
   const SwitchContainer(
       {super.key,
@@ -17,33 +20,27 @@ class SwitchContainer extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(2.0),
-        color: Colors.orange.shade50,
+        borderRadius: BorderRadius.circular(16),
+        color: AppColors.amberTint,
       ),
-      child: Row(children: [
-        Expanded(
-          child: Padding(
-            padding: const EdgeInsetsDirectional.only(start: 10, end: 5),
-            child: Text(
-              description,
-              style: const TextStyle(
-                  color: Colors.black,
-                  fontSize: 11.0,
-                  fontWeight: FontWeight.w500),
-              maxLines: 2,
-              softWrap: true,
+      padding: const EdgeInsetsDirectional.only(start: 14, end: 4),
+      child: Row(
+        children: [
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 10),
+              child: Text(description,
+                  style: AppTextStyles.medium12
+                      .copyWith(color: AppColors.navyBlue)),
             ),
           ),
-        ),
-        TextButton(
-          onPressed: onPressed,
-          style: TextButton.styleFrom(
-              foregroundColor: AppColors.carminePink,
-              textStyle:
-                  const TextStyle(fontSize: 12.0, fontWeight: FontWeight.bold)),
-          child: Text(title),
-        )
-      ]),
+          TextButton(
+            onPressed: onPressed,
+            style: TextButton.styleFrom(foregroundColor: AppColors.burntOrange),
+            child: Text(title, style: AppTextStyles.bold13),
+          ),
+        ],
+      ),
     );
   }
 }

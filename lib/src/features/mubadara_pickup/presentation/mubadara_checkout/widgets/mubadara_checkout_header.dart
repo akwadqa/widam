@@ -42,20 +42,26 @@ class MubadaraCheckoutHeaderBackground extends StatelessWidget {
   }
 }
 
-/// Back button and the "Checkout" title.
+/// Back button and the page title, "Checkout" unless [title] is given.
 class MubadaraCheckoutHeader extends StatelessWidget {
-  const MubadaraCheckoutHeader({super.key});
+  const MubadaraCheckoutHeader({super.key, this.title, this.onBack});
+
+  final String? title;
+
+  /// Closes the page when `null`.
+  final VoidCallback? onBack;
 
   static const double _buttonSize = 44;
 
   @override
   Widget build(BuildContext context) {
     return SizedBox(
+      width: double.infinity,
       height: _buttonSize,
       child: Stack(
         alignment: Alignment.center,
         children: [
-          Text(S.of(context).checkout,
+          Text(title ?? S.of(context).checkout,
               style: AppTextStyles.heavy20.copyWith(color: AppColors.navyBlue)),
           PositionedDirectional(
             start: 0,
@@ -66,7 +72,7 @@ class MubadaraCheckoutHeader extends StatelessWidget {
               shadowColor: AppColors.navyBlue.withValues(alpha: 0.25),
               child: InkWell(
                 customBorder: const CircleBorder(),
-                onTap: () => context.maybePop(),
+                onTap: onBack ?? () => context.maybePop(),
                 child: const SizedBox.square(
                   dimension: _buttonSize,
                   child: Icon(Icons.arrow_back_ios_new_rounded,
@@ -83,7 +89,10 @@ class MubadaraCheckoutHeader extends StatelessWidget {
 
 /// The campaign banner at the top of the Mubadara checkout.
 class MubadaraCheckoutBanner extends StatelessWidget {
-  const MubadaraCheckoutBanner({super.key});
+  const MubadaraCheckoutBanner({super.key, this.canChooseMethod = true});
+
+  /// Whether this order can choose delivery or pickup, which the text explains.
+  final bool canChooseMethod;
 
   static const double _iconSize = 38;
 
@@ -96,7 +105,11 @@ class MubadaraCheckoutBanner extends StatelessWidget {
         gradient: const LinearGradient(
           begin: AlignmentDirectional.topStart,
           end: AlignmentDirectional.bottomEnd,
-          colors: [AppColors.deepNavy, AppColors.navyBlue, AppColors.brightNavy],
+          colors: [
+            AppColors.deepNavy,
+            AppColors.navyBlue,
+            AppColors.brightNavy
+          ],
           stops: [0, 0.55, 1],
         ),
       ),
@@ -120,10 +133,12 @@ class MubadaraCheckoutBanner extends StatelessWidget {
               children: [
                 Text(S.of(context).mubadaraOrderBannerTitle,
                     style: AppTextStyles.bold15.copyWith(color: Colors.white)),
-                const SizedBox(height: 2),
-                Text(S.of(context).mubadaraOrderBannerText,
-                    style: AppTextStyles.medium12.copyWith(
-                        color: AppColors.paleSkyBlue, height: 1.5)),
+                if (canChooseMethod) ...[
+                  const SizedBox(height: 2),
+                  Text(S.of(context).mubadaraOrderBannerText,
+                      style: AppTextStyles.medium12
+                          .copyWith(color: AppColors.paleSkyBlue, height: 1.5)),
+                ],
               ],
             ),
           ),

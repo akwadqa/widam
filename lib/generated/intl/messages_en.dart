@@ -26,6 +26,9 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m_pickupSlotsAt(Object name) => "Available times at ${name}";
   static String m_nextAvailableSlot(Object value) => "Next: ${value}";
+  static String m_includingFee(Object fee) => "incl. ${fee}";
+  static String m_chooseOption(Object option) => "Choose: ${option}";
+  static String m_splitOrdersTitle(Object count) => "Your purchase was split into ${count} orders";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -795,5 +798,36 @@ class MessageLookup extends MessageLookupByLibrary {
     "pickupQrMsg": MessageLookupByLibrary.simpleMessage("Show this code at the pickup place"),
     "qrUnavailable": MessageLookupByLibrary.simpleMessage("The QR code shows only while the coupon is active."),
     "tryAgain": MessageLookupByLibrary.simpleMessage("Try again"),
+    "slaughterFee": MessageLookupByLibrary.simpleMessage("Slaughter fee"),
+    "slaughterFeeHint": MessageLookupByLibrary.simpleMessage("Added per head and included in the total below"),
+    "includingFee": m_includingFee,
+    "chooseOption": m_chooseOption,
+    "readMore": MessageLookupByLibrary.simpleMessage("Read more"),
+    "readLess": MessageLookupByLibrary.simpleMessage("Show less"),
+    "qidDetailsTitle": MessageLookupByLibrary.simpleMessage("ID card details"),
+    "qidDetailsSubtitle": MessageLookupByLibrary.simpleMessage("Needed to check that you are eligible for the initiative"),
+    "qidFrontSide": MessageLookupByLibrary.simpleMessage("Front side"),
+    "qidBackSide": MessageLookupByLibrary.simpleMessage("Back side"),
+    "qidPhotoHint": MessageLookupByLibrary.simpleMessage("Take or upload a photo"),
+    "qidPhotoAdded": MessageLookupByLibrary.simpleMessage("Added · Change"),
+    "qidPrivacyNote": MessageLookupByLibrary.simpleMessage("A clear photo of the whole card. The details are only used to check eligibility."),
+    "qidLengthError": MessageLookupByLibrary.simpleMessage("The ID number must be 11 digits"),
+    "missingQidNumber": MessageLookupByLibrary.simpleMessage("Enter the ID number"),
+    "missingQidPhotos": MessageLookupByLibrary.simpleMessage("Add photos of both sides of the ID"),
+    "increaseQuantity": MessageLookupByLibrary.simpleMessage("Increase quantity"),
+    "decreaseQuantity": MessageLookupByLibrary.simpleMessage("Decrease quantity"),
+    "continueToCheckout": MessageLookupByLibrary.simpleMessage("Continue to checkout"),
+    "productsTotal": MessageLookupByLibrary.simpleMessage("Products total"),
+    "slaughterAndCuttingFees": MessageLookupByLibrary.simpleMessage("Slaughter and cutting fees"),
+    "deliveryOrPickup": MessageLookupByLibrary.simpleMessage("Delivery / pickup"),
+    "decidedAtCheckout": MessageLookupByLibrary.simpleMessage("Set at checkout"),
+    "removeFromCart": MessageLookupByLibrary.simpleMessage("Remove from cart"),
+    "orderConfirmed": MessageLookupByLibrary.simpleMessage("Your order is confirmed"),
+    "deliveryDetailsTitle": MessageLookupByLibrary.simpleMessage("Delivery details"),
+    "deliveryAddressLabel": MessageLookupByLibrary.simpleMessage("Address"),
+    "orderConfirmedDeliveryNote": MessageLookupByLibrary.simpleMessage("You will get a message when your order is out for delivery. You can follow it from “Track Order”."),
+    "backToHome": MessageLookupByLibrary.simpleMessage("Back to home"),
+    "splitOrdersTitle": m_splitOrdersTitle,
+    "splitOrdersText": MessageLookupByLibrary.simpleMessage("Each order is delivered separately."),
   };
 }

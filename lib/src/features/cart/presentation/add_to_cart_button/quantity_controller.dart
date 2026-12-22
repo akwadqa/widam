@@ -9,7 +9,7 @@ part 'quantity_controller.g.dart';
 class QuantityController extends _$QuantityController {
   final _debouncer = Debouncer(delayMilliseconds: 1000);
   @override
-  int build(String itemId, String itemWarehouseId, int minQuantity,
+  int build(String itemId, String? itemWarehouseId, int minQuantity,
       [String? row]) {
     final quantityInCart = ref.watch(quantityInCartProvider(itemId, row));
     return quantityInCart == 0 ? minQuantity : quantityInCart;
@@ -31,6 +31,8 @@ class QuantityController extends _$QuantityController {
 
   Future<void> _updateCart([String? attributionToken]) async {
     _debouncer.call(() {
+      // The line may be gone, e.g. deleted right after a tap on +.
+      if (!ref.mounted) return;
       ref
           .read(updateCartProvider.notifier)
           .updateCart(

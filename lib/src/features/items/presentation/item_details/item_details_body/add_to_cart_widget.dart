@@ -45,7 +45,7 @@ class AddToCartWidget extends StatelessWidget {
       required this.onInvalidForm});
 
   final String itemId;
-  final String itemWarehouseId;
+  final String? itemWarehouseId;
   final String? attributionToken;
   final GlobalKey<FormState> attributesFormKey;
   final bool hasVariants;

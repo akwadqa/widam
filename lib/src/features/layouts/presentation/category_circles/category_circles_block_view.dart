@@ -34,7 +34,7 @@ class CategoryCirclesBlockView extends StatelessWidget {
     final itemGroups =
         data is List<BasicItemGroup> ? data : const <BasicItemGroup>[];
     if (itemGroups.isEmpty) return const SizedBox.shrink();
-    final title = block.showTitle == 1 ? block.title : null;
+    final title = block.showTitle != 0 ? block.title : null;
 
     return Padding(
       padding: _margin,

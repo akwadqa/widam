@@ -2,84 +2,65 @@ import 'package:flutter/material.dart';
 
 import '../../../../../generated/l10n.dart';
 import '../../../../theme/app_colors.dart';
-import '../../../cart/domain/cart/cart.dart';
+import '../../../../theme/app_text_styles.dart';
 
+/// One line of [OrderSummaryContainer].
+class OrderSummaryLine {
+  const OrderSummaryLine(
+      {required this.label, required this.value, this.valueColor});
+
+  final String label;
+  final String value;
+  final Color? valueColor;
+}
+
+/// The amounts of an order over a dashed line and the total.
 class OrderSummaryContainer extends StatelessWidget {
-  const OrderSummaryContainer({
-    super.key,
-    required this.cart,
-  });
+  const OrderSummaryContainer(
+      {super.key, required this.lines, required this.total});
 
-  final Cart cart;
+  final List<OrderSummaryLine> lines;
+  final String total;
 
   @override
   Widget build(BuildContext context) {
+    final totalStyle =
+        AppTextStyles.heavy17.copyWith(color: AppColors.navyBlue);
     return Container(
+      padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-          color: Colors.white,
-          border: Border.all(color: AppColors.brightGray, width: 0.5),
-          borderRadius: BorderRadius.circular(2)),
-      padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 10.0),
-      child: Column(children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            DefaultTextStyle.merge(
-              style: const TextStyle(
-                  fontSize: 13.0,
-                  color: AppColors.darkGray,
-                  fontWeight: FontWeight.w500),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(S.of(context).cartTotal),
-                  const SizedBox(height: 10.0),
-                  if (cart.pickup != 1) ...[
-                    Text(S.of(context).deliveryFee),
-                    const SizedBox(height: 10.0),
-                  ],
-                  Text(S.of(context).discount),
-                ],
-              ),
+        color: AppColors.snowBlue,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: AppColors.solitudeBlue),
+      ),
+      child: Column(
+        children: [
+          for (final line in lines) ...[
+            Row(
+              children: [
+                Expanded(
+                  child: Text(line.label,
+                      style: AppTextStyles.medium14
+                          .copyWith(color: AppColors.slateGray)),
+                ),
+                const SizedBox(width: 8),
+                Text(line.value,
+                    style: AppTextStyles.bold14.copyWith(
+                        color: line.valueColor ?? AppColors.navyBlue)),
+              ],
             ),
-            DefaultTextStyle.merge(
-              style: const TextStyle(
-                  fontSize: 13.0,
-                  color: Colors.black,
-                  fontWeight: FontWeight.w500),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  Text('${cart.total.toStringAsFixed(2)} ${cart.currency}'),
-                  const SizedBox(height: 10.0),
-                  if (cart.pickup != 1) ...[
-                    Text(
-                        '${cart.totalCharges.toStringAsFixed(2)} ${cart.currency}'),
-                    const SizedBox(height: 10.0),
-                  ],
-                  Text(
-                      '${cart.totalDiscountAmount?.toStringAsFixed(2)} ${cart.currency}'),
-                ],
-              ),
-            )
+            const SizedBox(height: 12),
           ],
-        ),
-        const SizedBox(height: 15.0),
-        const _DashedDivider(),
-        const SizedBox(height: 15.0),
-        Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-          Text(S.of(context).total,
-              style: const TextStyle(
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.darkGray,
-                  fontSize: 15)),
-          Text('${cart.grandTotal.toStringAsFixed(2)} ${cart.currency}',
-              style: const TextStyle(
-                  fontSize: 13.0,
-                  color: Colors.black,
-                  fontWeight: FontWeight.bold))
-        ])
-      ]),
+          const _DashedDivider(),
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              Expanded(child: Text(S.of(context).total, style: totalStyle)),
+              Text(total, style: totalStyle),
+            ],
+          ),
+        ],
+      ),
     );
   }
 }
@@ -87,26 +68,23 @@ class OrderSummaryContainer extends StatelessWidget {
 class _DashedDivider extends StatelessWidget {
   const _DashedDivider();
 
+  static const double _dashWidth = 4;
+
   @override
   Widget build(BuildContext context) {
     return LayoutBuilder(
-      builder: (BuildContext context, BoxConstraints constraints) {
-        final boxWidth = constraints.constrainWidth();
-        const dashWidth = 4.0;
-        const dashHeight = 1.0;
-        final dashCount = (boxWidth / (2 * dashWidth)).floor();
-        return Flex(
+      builder: (context, constraints) {
+        final dashCount = (constraints.maxWidth / (2 * _dashWidth)).floor();
+        return Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          direction: Axis.horizontal,
-          children: List.generate(dashCount, (_) {
-            return const SizedBox(
-              width: dashWidth,
-              height: dashHeight,
-              child: DecoratedBox(
-                decoration: BoxDecoration(color: AppColors.silver),
+          children: [
+            for (var i = 0; i < dashCount; i++)
+              const SizedBox(
+                width: _dashWidth,
+                height: 1.5,
+                child: ColoredBox(color: AppColors.periwinkleGray),
               ),
-            );
-          }),
+          ],
         );
       },
     );

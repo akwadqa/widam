@@ -10,15 +10,16 @@ class CartContainer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
+      clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
-        color: AppColors.veryLightcyan,
-        borderRadius: const BorderRadius.all(Radius.circular(2)),
-        border: Border.all(color: AppColors.mediumGray),
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: AppColors.solitudeBlue),
         boxShadow: [
           BoxShadow(
-              blurRadius: 8,
-              color: Colors.black.withOpacity(0.1),
-              offset: const Offset(0, 2))
+              blurRadius: 18,
+              color: AppColors.navyBlue.withValues(alpha: 0.05),
+              offset: const Offset(0, 6))
         ],
       ),
       padding: withoutPadding

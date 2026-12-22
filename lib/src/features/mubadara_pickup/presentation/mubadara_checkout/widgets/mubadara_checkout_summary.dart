@@ -4,14 +4,15 @@ import '../../../../../../generated/l10n.dart';
 import '../../../../../common_widgets/app_cached_network_image.dart';
 import '../../../../../theme/app_colors.dart';
 import '../../../../../theme/app_text_styles.dart';
+import '../../../../../utils/amount_format.dart';
 import '../../../../cart/domain/cart/cart.dart';
+import '../../../../cart/presentation/cart_body/widgets/mubadara_tag.dart';
+import '../../../../cart/presentation/utils/cart_amounts.dart';
+import '../../../../checkout/presentation/checkout_body/order_summary_container.dart';
 import '../../../../items/domain/item_details/item_details.dart';
 import 'mubadara_checkout_section.dart';
 
-String _amount(num value, String currency) =>
-    '${value.toStringAsFixed(2)} $currency';
-
-/// Cart total, delivery or pickup fee, discount and grand total.
+/// Products, slaughter fees, delivery or pickup fee, discount and grand total.
 class MubadaraCheckoutSummary extends StatelessWidget {
   const MubadaraCheckoutSummary({super.key, required this.cart});
 
@@ -19,81 +20,35 @@ class MubadaraCheckoutSummary extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isPickup = cart.fulfilment?.isPickup ?? false;
+    final s = S.of(context);
+    final fulfilment = cart.fulfilment;
+    final isPickup = fulfilment?.isPickup ?? false;
+    // Carts that are only collected (e.g. Udhiyah) have no delivery fee.
+    final hasFee = fulfilment != null || cart.pickup != 1;
+    final isFreePickup = isPickup && cart.totalCharges == 0;
     final discount = cart.totalDiscountAmount ?? 0;
-    final isFeeFree = cart.totalCharges == 0;
+    String price(num amount) => formatPrice(amount, cart.currency, s);
     return MubadaraCheckoutSection(
-      title: S.of(context).orderSummary,
-      child: Container(
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: AppColors.snowBlue,
-          borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: AppColors.solitudeBlue),
-        ),
-        child: Column(
-          children: [
-            _SummaryRow(
-              label: S.of(context).cartTotal,
-              value: _amount(cart.total, cart.currency),
+      title: s.orderSummary,
+      child: OrderSummaryContainer(
+        lines: [
+          OrderSummaryLine(
+              label: s.cartTotal, value: price(cart.productsTotal)),
+          if (cart.slaughterFees > 0)
+            OrderSummaryLine(
+                label: s.slaughterAndCuttingFees,
+                value: price(cart.slaughterFees)),
+          if (hasFee)
+            OrderSummaryLine(
+              label: isPickup ? s.pickupFee : s.deliveryFee,
+              value: isFreePickup ? s.freeFee : price(cart.totalCharges),
+              valueColor: isFreePickup ? AppColors.forestGreen : null,
             ),
-            const SizedBox(height: 12),
-            _SummaryRow(
-              label: isPickup ? S.of(context).pickupFee : S.of(context).deliveryFee,
-              value: isPickup && isFeeFree
-                  ? S.of(context).freeFee
-                  : _amount(cart.totalCharges, cart.currency),
-              valueColor:
-                  isPickup && isFeeFree ? AppColors.forestGreen : null,
-            ),
-            if (discount != 0) ...[
-              const SizedBox(height: 12),
-              _SummaryRow(
-                label: S.of(context).discount,
-                value: _amount(discount, cart.currency),
-              ),
-            ],
-            const SizedBox(height: 12),
-            const Divider(height: 1, color: AppColors.borderGray),
-            const SizedBox(height: 12),
-            Row(
-              children: [
-                Expanded(
-                  child: Text(S.of(context).total,
-                      style: AppTextStyles.heavy18
-                          .copyWith(color: AppColors.navyBlue)),
-                ),
-                Text(_amount(cart.grandTotal, cart.currency),
-                    style: AppTextStyles.heavy18
-                        .copyWith(color: AppColors.navyBlue)),
-              ],
-            ),
-          ],
-        ),
+          if (discount != 0)
+            OrderSummaryLine(label: s.discount, value: price(discount)),
+        ],
+        total: price(cart.grandTotal),
       ),
-    );
-  }
-}
-
-class _SummaryRow extends StatelessWidget {
-  const _SummaryRow({required this.label, required this.value, this.valueColor});
-
-  final String label;
-  final String value;
-  final Color? valueColor;
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      children: [
-        Expanded(
-          child: Text(label,
-              style: AppTextStyles.medium13.copyWith(color: AppColors.slateGray)),
-        ),
-        Text(value,
-            style: AppTextStyles.bold14
-                .copyWith(color: valueColor ?? AppColors.navyBlue)),
-      ],
     );
   }
 }
@@ -116,7 +71,7 @@ class MubadaraCheckoutReview extends StatelessWidget {
       child: Column(
         children: [
           for (final item in items) ...[
-            _ReviewItem(item: item, currency: currency),
+            MubadaraCheckoutReviewItem(item: item, currency: currency),
             const SizedBox(height: 8),
           ],
         ],
@@ -125,13 +80,19 @@ class MubadaraCheckoutReview extends StatelessWidget {
   }
 }
 
-class _ReviewItem extends StatelessWidget {
-  const _ReviewItem({required this.item, required this.currency});
+class MubadaraCheckoutReviewItem extends StatelessWidget {
+  const MubadaraCheckoutReviewItem({
+    super.key,
+    required this.item,
+    required this.currency,
+    this.isMubadara = true,
+    this.imageSize = 72,
+  });
 
   final ItemDetails item;
   final String currency;
-
-  static const double _imageSize = 72;
+  final bool isMubadara;
+  final double imageSize;
 
   @override
   Widget build(BuildContext context) {
@@ -145,43 +106,40 @@ class _ReviewItem extends StatelessWidget {
             borderRadius: BorderRadius.circular(14),
             child: image != null
                 ? AppCachedNetworkImage(
-                    imageUrl: image, width: _imageSize, height: _imageSize)
-                : const SizedBox.square(
-                    dimension: _imageSize,
-                    child: ColoredBox(color: AppColors.snowBlue)),
+                    imageUrl: image, width: imageSize, height: imageSize)
+                : SizedBox.square(
+                    dimension: imageSize,
+                    child: const ColoredBox(color: AppColors.snowBlue)),
           ),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Container(
-                  height: 20,
-                  padding: const EdgeInsets.symmetric(horizontal: 8),
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: AppColors.crimson,
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  child: Text(S.of(context).mubadaraTag,
-                      style:
-                          AppTextStyles.bold10.copyWith(color: Colors.white)),
-                ),
-                const SizedBox(height: 3),
+                if (isMubadara) ...[
+                  const MubadaraTag(),
+                  const SizedBox(height: 4),
+                ],
                 Text(item.websiteItemName,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: AppTextStyles.bold14
                         .copyWith(color: AppColors.navyBlue)),
                 const SizedBox(height: 3),
-                Text('${S.of(context).quantity} ${quantity.toInt()}',
+                Text(
+                    [
+                      for (final attribute
+                          in item.websiteItemAttributes ?? const [])
+                        '${attribute.attributeValue.valueTitle}',
+                      '${S.of(context).quantity} ${quantity.toInt()}',
+                    ].join(' · '),
                     style: AppTextStyles.medium12
                         .copyWith(color: AppColors.slateGray)),
               ],
             ),
           ),
           const SizedBox(width: 8),
-          Text(_amount(item.price.discountedPrice * quantity, currency),
+          Text(formatPrice(item.lineTotal(quantity), currency, S.of(context)),
               style: AppTextStyles.heavy15.copyWith(color: AppColors.navyBlue)),
         ],
       ),

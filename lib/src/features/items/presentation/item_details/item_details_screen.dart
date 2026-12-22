@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:status_bar_control/status_bar_control.dart';
 import 'package:widam/src/features/items/presentation/item_details/item_details_body/item_details_body.dart';
 
+import '../mubadara_item/mubadara_item_body.dart';
 import 'item_details_controller.dart';
 
 @RoutePage()
@@ -23,6 +24,9 @@ class ItemDetailsScreen extends ConsumerStatefulWidget {
 }
 
 class _ItemDetailsScreenState extends ConsumerState<ItemDetailsScreen> {
+  /// Mubadara items have their own page design, with the status bar visible.
+  bool get _isMubadara => widget.mubadaraId != null;
+
   @override
   void initState() {
     Future(() {
@@ -30,7 +34,7 @@ class _ItemDetailsScreenState extends ConsumerState<ItemDetailsScreen> {
           .read(itemDetailsControllerProvider.notifier)
           .getItemDetails(itemId: widget.itemId, mubadaraId: widget.mubadaraId);
     });
-    _setHiddenStatusBar(true);
+    if (!_isMubadara) _setHiddenStatusBar(true);
     super.initState();
   }
 
@@ -40,6 +44,12 @@ class _ItemDetailsScreenState extends ConsumerState<ItemDetailsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    if (_isMubadara) {
+      return Scaffold(
+        backgroundColor: Colors.white,
+        body: MubadaraItemBody(attributionToken: widget.attributionToken),
+      );
+    }
     return MediaQuery.removePadding(
       context: context,
       removeTop: true,
@@ -51,7 +61,7 @@ class _ItemDetailsScreenState extends ConsumerState<ItemDetailsScreen> {
 
   @override
   void dispose() {
-    _setHiddenStatusBar(false);
+    if (!_isMubadara) _setHiddenStatusBar(false);
     super.dispose();
   }
 }

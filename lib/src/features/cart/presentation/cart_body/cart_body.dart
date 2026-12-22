@@ -3,25 +3,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/legacy.dart';
 import 'package:flutter_vibrate/flutter_vibrate.dart';
-import 'package:widam/src/common_widgets/app_step_progress_indicator.dart';
 import 'package:widam/src/common_widgets/banner/app_banner_dialog.dart';
-import 'package:widam/src/features/app_data/presentation/splash_screen/splash_screen.dart';
 import 'package:widam/src/features/cart/application/cart_service.dart';
 import 'package:widam/src/features/cart/domain/cart/cart.dart';
 import 'package:widam/src/features/cart/domain/cart/pickup/pickup.dart';
 import 'package:widam/src/features/cart/presentation/cart_banner/cart_banner.dart';
 import 'package:widam/src/features/cart/presentation/cart_body/pickup_image.dart';
 import 'package:widam/src/features/cart/presentation/cart_body/switch_container.dart';
-import 'package:widam/src/features/checkout/presentation/checkout_body/checkout_body.dart';
 import 'package:widam/src/features/recommendations/presentation/recently_viewd/recently_viewd.dart';
 import 'package:widam/src/global_providers/global_providers.dart';
-import 'package:widam/src/theme/app_colors.dart';
 import '../../../../common_widgets/app_stacked_loading_indicator.dart';
 import '../../../../common_widgets/total_container.dart';
-import '../../../../../gen/assets.gen.dart';
 import '../../../../../generated/l10n.dart';
 import '../../../../common_widgets/banner/app_banner.dart';
-import '../../../../common_widgets/fade_circle_loading_indicator.dart';
 import '../../../../common_widgets/forward_submit_button.dart';
 import '../../../../utils/utils.dart';
 import '../../../addresses/application/local_location_info.dart';
@@ -32,6 +26,11 @@ import '../../../recommendations/presentation/similar_items/similar_items.dart';
 import '../../domain/cart/cart_content.dart';
 import 'custom_delivery_container.dart';
 import 'pickup_list.dart';
+import 'widgets/cart_minimum_order.dart';
+import 'widgets/cart_skeleton.dart';
+import 'widgets/cart_slot_line.dart';
+import 'widgets/cart_summary.dart';
+import '../../../mubadara_pickup/presentation/mubadara_checkout/widgets/mubadara_checkout_header.dart';
 import '../../../../routing/app_router.gr.dart';
 import '../../../auth/application/user_data_provider.dart';
 import 'cart_controller.dart';
@@ -42,7 +41,31 @@ class CartBody extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final isLoggedIn = ref.watch(userDataProvider) != null;
-    return isLoggedIn ? const AuthenticatedCart() : const UnAthenticatedCart();
+    return Stack(
+      children: [
+        const MubadaraCheckoutHeaderBackground(),
+        SafeArea(
+          bottom: false,
+          child: Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+                child: MubadaraCheckoutHeader(
+                  title: S.of(context).cart,
+                  onBack: () => context.tabsRouter.setActiveIndex(0),
+                ),
+              ),
+              const SizedBox(height: 10),
+              Expanded(
+                child: isLoggedIn
+                    ? const AuthenticatedCart()
+                    : const UnAthenticatedCart(),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
   }
 }
 
@@ -93,7 +116,7 @@ class AuthenticatedCart extends ConsumerWidget {
         child: Center(
             child: AppBanner(message: error.toString(), stackTrace: stack)),
       ),
-      loading: () => Center(child: const FadeCircleLoadingIndicator()),
+      loading: () => const CartSkeleton(),
     );
   }
 }
@@ -148,198 +171,178 @@ class _NonEmptyCart extends ConsumerWidget {
 // count items if you also want to require > 1:
     final normalItemCount =
         hasNormal ? (normalDelivery!.websiteItems as List).length : 0;
-        
+
     Future<void> refreshCart(WidgetRef ref) async {
       ref.invalidate(cartControllerProvider);
       await ref.read(cartControllerProvider.future);
     }
 
-    return Stack(
+    final isUpdating = ref.watch(updateCartProvider).isLoading;
+    final hasOneGroup = [hasNormal, hasPreOrder, hasExpress, hasPickup]
+            .where((e) => e)
+            .length ==
+        1;
+
+    return Column(
       children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 10.0),
+        Expanded(
           child: RefreshIndicator(
             onRefresh: () => refreshCart(ref),
             child: CustomScrollView(
               slivers: [
-                const SliverToBoxAdapter(child: SizedBox(height: 70.0)),
-                if (cart.mubadara != 1) ...[
-                  SliverToBoxAdapter(
-                    child: SimiliarItems(quotationId: cart.quotationId),
-                  ),
-                  const SliverToBoxAdapter(child: SizedBox(height: 20.0)),
-                ],
-            
-               if ((hasNormal ||hasPreOrder)&& isSplit) ...[
-                  SliverToBoxAdapter(
-                      child: AppStackedLoadingIndicator(
-                    isLoading: ref.watch(updateCartProvider).isLoading,
-                    child: SwitchContainer(
-                      description: S.of(context).mergeDescription,
-                      title: S.of(context).merge,
-                      onPressed: () async {
-                        final ok = await ref
-                            .read(updateCartProvider.notifier)
-                            .updateCart(express: false, expressPickup: false);
-                        if (ok) {
-                          // after merging (now normal-only), allow showing Split
-                          ref.read(mergedOnceProvider.notifier).state = true;
-                        }
-                      },
-                    ),
-                  )),
-                  const SliverToBoxAdapter(child: SizedBox(height: 12.0))
-                ] 
-                else
-                 if ((hasNormal ||hasPreOrder) && !isSplit && mergedOnce) ...[
-                  SliverToBoxAdapter(
-                      child: AppStackedLoadingIndicator(
-                    isLoading: ref.watch(updateCartProvider).isLoading,
-                    child: SwitchContainer(
-                        title: S.of(context).split,
-                        description: S.of(context).splitDescription,
-                        onPressed: () async {
-                          final ok = await ref
-                              .read(updateCartProvider.notifier)
-                              .updateCart(express: true, expressPickup: true);
-                          if (ok) {
-                            ref.invalidate(
-                                cartControllerProvider); // refresh cart data
-                          }
-                        }
-                        //  ref
-                        //     .read(updateCartProvider.notifier)
-                        //     .updateCart(express: true, expressPickup: true),
+                SliverPadding(
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+                  sliver: SliverMainAxisGroup(slivers: [
+                    if (cart.mubadara != 1) ...[
+                      SliverToBoxAdapter(
+                        child: SimiliarItems(quotationId: cart.quotationId),
+                      ),
+                      const SliverToBoxAdapter(child: SizedBox(height: 20.0)),
+                    ],
+                    if ((hasNormal || hasPreOrder) && isSplit) ...[
+                      SliverToBoxAdapter(
+                          child: AppStackedLoadingIndicator(
+                        isLoading: isUpdating,
+                        child: SwitchContainer(
+                          description: S.of(context).mergeDescription,
+                          title: S.of(context).merge,
+                          onPressed: () async {
+                            final ok = await ref
+                                .read(updateCartProvider.notifier)
+                                .updateCart(
+                                    express: false, expressPickup: false);
+                            if (ok) {
+                              // after merging (now normal-only), allow showing Split
+                              ref.read(mergedOnceProvider.notifier).state =
+                                  true;
+                            }
+                          },
                         ),
-                  )),
-                  const SliverToBoxAdapter(child: SizedBox(height: 12.0))
-                ],
-                SliverToBoxAdapter(
-                    child: Text(S.of(context).yourCartDetails,
-                        style: const TextStyle(
-                            fontWeight: FontWeight.bold, fontSize: 16.0))),
-                const SliverToBoxAdapter(child: SizedBox(height: 12.0)),
-                if (cart.pickup == 1)
-                  PickupList(cart: cart)
-                else
-                  SliverList(
-                      delegate: SliverChildListDelegate.fixed([
-                    if (normalDelivery != null)
-                      CustomDeliveryContainer(
-                          deliveryType: normalDelivery,
-                          currency: cart.currency,
-                          total: normalDelivery.subTotal),
-                    const SizedBox(height: 20.0),
-
-                    if (preOrderDelivery != null)
-                      CustomDeliveryContainer(
-                          deliveryType: preOrderDelivery,
-                          currency: cart.currency,
-                          total: preOrderDelivery.subTotal),
-                    const SizedBox(height: 20.0),
-                    if (hasExpress)
-                      CustomDeliveryContainer(
-                          header: AppStackedLoadingIndicator(
-                            isLoading: ref.watch(updateCartProvider).isLoading,
-                            child: SwitchContainer(
-                              title: S.of(context).pickup,
-                              description: S.of(context).pickupDescription,
-                              onPressed: () => ref
+                      )),
+                      const SliverToBoxAdapter(child: SizedBox(height: 16.0))
+                    ] else if ((hasNormal || hasPreOrder) &&
+                        !isSplit &&
+                        mergedOnce) ...[
+                      SliverToBoxAdapter(
+                          child: AppStackedLoadingIndicator(
+                        isLoading: isUpdating,
+                        child: SwitchContainer(
+                            title: S.of(context).split,
+                            description: S.of(context).splitDescription,
+                            onPressed: () async {
+                              final ok = await ref
                                   .read(updateCartProvider.notifier)
                                   .updateCart(
-                                      express: false, expressPickup: true),
+                                      express: true, expressPickup: true);
+                              if (ok) {
+                                ref.invalidate(
+                                    cartControllerProvider); // refresh cart data
+                              }
+                            }
+                            //  ref
+                            //     .read(updateCartProvider.notifier)
+                            //     .updateCart(express: true, expressPickup: true),
                             ),
-                          ),
-                          deliveryType: expressDelivery,
-                          total: expressDelivery.subTotal,
-                          timeSlotWidget: Row(
-                            children: [
-                              Assets.icons.truckTimeIcon.svg(),
-                              const SizedBox(width: 5.0),
-                              Text(S.of(context).asSoonAsPossible,
-                                  style: const TextStyle(
-                                      fontWeight: FontWeight.bold,
-                                      fontSize: 9.0,
-                                      color: Colors.black))
-                            ],
-                          ),
-                          currency: cart.currency),
-                    if (hasPickup)
-                      CustomDeliveryContainer(
-                          header: AppStackedLoadingIndicator(
-                            isLoading: ref.watch(updateCartProvider).isLoading,
-                            child: SwitchContainer(
-                              title: S.of(context).express,
-                              description: S.of(context).expressDescription,
-                              onPressed: () => ref
-                                  .read(updateCartProvider.notifier)
-                                  .updateCart(
-                                      express: true, expressPickup: false),
-                            ),
-                          ),
-                          title: pickupDelivery
-                              .websiteItems.first.warehouse.warehouseName,
-                          deliveryType: pickupDelivery,
-                          total: pickupDelivery.subTotal,
-                          currency: cart.currency,
-                          timeSlotWidget: PickupMapImage(
-                            latitude: pickupDelivery.coordinates.latitude,
-                            longitude: pickupDelivery.coordinates.longitude,
-                          )),
-                  ])),
-                if (cart.mubadara != 1) ...[
-                  const SliverToBoxAdapter(child: SizedBox(height: 20.0)),
-                  SliverToBoxAdapter(
-                      child: RecentlyViewd(quotationId: cart.quotationId)),
-                ],
-                const SliverToBoxAdapter(child: SizedBox(height: 180.0)),
+                      )),
+                      const SliverToBoxAdapter(child: SizedBox(height: 16.0))
+                    ],
+                    if (cart.pickup == 1)
+                      PickupList(cart: cart)
+                    else
+                      SliverList.list(children: [
+                        if (normalDelivery != null)
+                          CustomDeliveryContainer(
+                              deliveryType: normalDelivery,
+                              currency: cart.currency,
+                              isOnlyGroup: hasOneGroup,
+                              total: normalDelivery.subTotal),
+                        if (hasNormal && hasPreOrder)
+                          const SizedBox(height: 24),
+                        if (preOrderDelivery != null)
+                          CustomDeliveryContainer(
+                              deliveryType: preOrderDelivery,
+                              currency: cart.currency,
+                              total: preOrderDelivery.subTotal),
+                        if ((hasNormal || hasPreOrder) && isSplit)
+                          const SizedBox(height: 24),
+                        if (hasExpress)
+                          CustomDeliveryContainer(
+                              header: AppStackedLoadingIndicator(
+                                isLoading: isUpdating,
+                                child: SwitchContainer(
+                                  title: S.of(context).pickup,
+                                  description: S.of(context).pickupDescription,
+                                  onPressed: () => ref
+                                      .read(updateCartProvider.notifier)
+                                      .updateCart(
+                                          express: false, expressPickup: true),
+                                ),
+                              ),
+                              deliveryType: expressDelivery,
+                              total: expressDelivery.subTotal,
+                              timeSlotWidget: CartSlotLine(
+                                  text: S.of(context).asSoonAsPossible),
+                              currency: cart.currency),
+                        if (hasExpress && hasPickup) const SizedBox(height: 24),
+                        if (hasPickup)
+                          CustomDeliveryContainer(
+                              header: AppStackedLoadingIndicator(
+                                isLoading: isUpdating,
+                                child: SwitchContainer(
+                                  title: S.of(context).express,
+                                  description: S.of(context).expressDescription,
+                                  onPressed: () => ref
+                                      .read(updateCartProvider.notifier)
+                                      .updateCart(
+                                          express: true, expressPickup: false),
+                                ),
+                              ),
+                              title: pickupDelivery
+                                  .websiteItems.first.warehouse?.warehouseName ??
+                                  '',
+                              deliveryType: pickupDelivery,
+                              total: pickupDelivery.subTotal,
+                              currency: cart.currency,
+                              timeSlotWidget: Align(
+                                alignment: AlignmentDirectional.centerStart,
+                                child: PickupMapImage(
+                                  latitude: pickupDelivery.coordinates.latitude,
+                                  longitude:
+                                      pickupDelivery.coordinates.longitude,
+                                ),
+                              )),
+                      ]),
+                    const SliverToBoxAdapter(child: SizedBox(height: 20)),
+                    SliverToBoxAdapter(child: CartSummary(cart: cart)),
+                    if (cart.mubadara != 1) ...[
+                      const SliverToBoxAdapter(child: SizedBox(height: 20.0)),
+                      SliverToBoxAdapter(
+                          child: RecentlyViewd(quotationId: cart.quotationId)),
+                    ],
+                  ]),
+                ),
               ],
             ),
           ),
         ),
-        Positioned(
-            bottom: 0,
-            left: 0,
-            right: 0,
-            child: TotalContainer(
-                orderTotal: cart.total,
-                button: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    if (cart.orderTotal.remainderAmount > 0) ...[
-                      AppStepProgressIndicator(
-                        size: 4,
-                        totalSteps: cart.orderTotal.minimumOrderAmount.toInt(),
-                        currentStep: cart.orderTotal.remainderAmount > 0
-                            ? (cart.orderTotal.minimumOrderAmount -
-                                    cart.orderTotal.remainderAmount)
-                                .toInt()
-                            : cart.orderTotal.minimumOrderAmount.toInt(),
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                          '${S.of(context).minimumOrderAmount} ${cart.orderTotal.minimumOrderAmount} ${S.of(context).qar}',
-                          style: const TextStyle(
-                              fontSize: 12,
-                              color: AppColors.red,
-                              fontWeight: FontWeight.w500)),
-                      const SizedBox(height: 16),
-                    ],
-                    ForwardSubmitButton(
-                        onPressed: cart.orderTotal.remainderAmount > 0
-                            ? null
-                            : () {
-                                // Navigator.of(context).push(MaterialPageRoute(builder: (context)=>SplashScreen()));
-
-                                if (ref.read(canVibrateProvider).requireValue) {
-                                  Vibrate.feedback(FeedbackType.light);
-                                }
-                                _handleCartLogic(cart, context, ref);
-                              },
-                        title: S.of(context).proceedToCheckout),
-                  ],
-                ),
-                cart: cart))
+        TotalContainer(
+          cart: cart,
+          orderTotal: cart.total,
+          header: cart.orderTotal.remainderAmount > 0
+              ? CartMinimumOrder(cart: cart)
+              : null,
+          button: ForwardSubmitButton(
+            title: S.of(context).continueToCheckout,
+            onPressed: cart.orderTotal.remainderAmount > 0
+                ? null
+                : () {
+                    if (ref.read(canVibrateProvider).requireValue) {
+                      Vibrate.feedback(FeedbackType.light);
+                    }
+                    _handleCartLogic(cart, context, ref);
+                  },
+          ),
+        ),
       ],
     );
   }

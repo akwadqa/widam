@@ -15,9 +15,13 @@ import 'mubadara_checkout_section.dart';
 /// The payment method of the cart. Pickup orders are paid online, so the
 /// selector only lists online methods for Mubadara carts.
 class MubadaraCheckoutPayment extends ConsumerWidget {
-  const MubadaraCheckoutPayment({super.key, required this.cart});
+  const MubadaraCheckoutPayment(
+      {super.key, required this.cart, this.onChangeMethod});
 
   final Cart cart;
+
+  /// Replaces the Mubadara method selector, e.g. on the ordinary checkout.
+  final VoidCallback? onChangeMethod;
 
   static const String _cyberSourceSettings =
       'CyberSource Secure Acceptance Settings';
@@ -46,6 +50,7 @@ class MubadaraCheckoutPayment extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final changeMethod = onChangeMethod ?? () => _showSelector(context, ref);
     final paymentMethod = cart.paymentMethod;
     final savedCard = cart.savedCard;
     final icon = savedCard?.icon ?? paymentMethod?.icon;
@@ -61,7 +66,7 @@ class MubadaraCheckoutPayment extends ConsumerWidget {
       trailing: paymentMethod != null
           ? MubadaraCheckoutPillButton(
               label: S.of(context).change,
-              onPressed: () => _showSelector(context, ref),
+              onPressed: changeMethod,
             )
           : null,
       child: Column(
@@ -80,7 +85,7 @@ class MubadaraCheckoutPayment extends ConsumerWidget {
             ),
             child: InkWell(
               borderRadius: BorderRadius.circular(18),
-              onTap: () => _showSelector(context, ref),
+              onTap: changeMethod,
               child: SizedBox(
                 height: 64,
                 child: Padding(

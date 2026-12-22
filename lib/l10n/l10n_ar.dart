@@ -1505,4 +1505,105 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get tryAgain => 'حاول مرة أخرى';
+
+  @override
+  String get slaughterFee => 'رسوم الذبح';
+
+  @override
+  String get slaughterFeeHint => 'تُضاف لكل رأس وتظهر في الإجمالي أسفل الصفحة';
+
+  @override
+  String includingFee(Object fee) {
+    return 'شامل $fee';
+  }
+
+  @override
+  String chooseOption(Object option) {
+    return 'اختر $option';
+  }
+
+  @override
+  String get readMore => 'اقرأ المزيد';
+
+  @override
+  String get readLess => 'عرض أقل';
+
+  @override
+  String get qidDetailsTitle => 'بيانات البطاقة الشخصية';
+
+  @override
+  String get qidDetailsSubtitle => 'مطلوبة للتحقق من أهليتك للمبادرة';
+
+  @override
+  String get qidFrontSide => 'الوجه الأمامي';
+
+  @override
+  String get qidBackSide => 'الوجه الخلفي';
+
+  @override
+  String get qidPhotoHint => 'تصوير أو رفع صورة';
+
+  @override
+  String get qidPhotoAdded => 'تم الرفع · تغيير';
+
+  @override
+  String get qidPrivacyNote =>
+      'صورة واضحة لكامل البطاقة. تُستخدم البيانات للتحقق من الأهلية فقط.';
+
+  @override
+  String get qidLengthError => 'رقم البطاقة الشخصية يجب أن يتكون من 11 رقماً';
+
+  @override
+  String get missingQidNumber => 'أدخل رقم البطاقة الشخصية';
+
+  @override
+  String get missingQidPhotos => 'ارفع صورة البطاقة من الجهتين';
+
+  @override
+  String get increaseQuantity => 'زيادة الكمية';
+
+  @override
+  String get decreaseQuantity => 'إنقاص الكمية';
+
+  @override
+  String get continueToCheckout => 'متابعة إلى الدفع';
+
+  @override
+  String get productsTotal => 'إجمالي المنتجات';
+
+  @override
+  String get slaughterAndCuttingFees => 'رسوم الذبح والتقطيع';
+
+  @override
+  String get deliveryOrPickup => 'التوصيل / الاستلام';
+
+  @override
+  String get decidedAtCheckout => 'يُحدد في الدفع';
+
+  @override
+  String get removeFromCart => 'حذف من السلة';
+
+  @override
+  String get orderConfirmed => 'تم تأكيد طلبك';
+
+  @override
+  String get deliveryDetailsTitle => 'تفاصيل التوصيل';
+
+  @override
+  String get deliveryAddressLabel => 'العنوان';
+
+  @override
+  String get orderConfirmedDeliveryNote =>
+      'ستصلك رسالة عند خروج طلبك للتوصيل، ويمكنك متابعته من «تتبع الطلب».';
+
+  @override
+  String get backToHome => 'العودة للرئيسية';
+
+  @override
+  String splitOrdersTitle(Object count) {
+    return 'تم تقسيم مشترياتك إلى $count طلبات';
+  }
+
+  @override
+  String get splitOrdersText => 'يصلك كل طلب على حدة.';
 }

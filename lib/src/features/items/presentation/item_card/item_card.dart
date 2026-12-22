@@ -97,13 +97,20 @@ class ItemCard extends StatelessWidget {
                         maxLines: isFrequencyItem ? 1 : null),
                   ],
                   const SizedBox(height: 5),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      ItemUnit(stockUom: item.stockUom),
-                      ItemAddToCartButton(
-                          item: item, attributionToken: attributionToken)
-                    ],
+                  // The expanded button can be wider than the card: it takes
+                  // at most the whole row, and the unit takes what is left.
+                  LayoutBuilder(
+                    builder: (context, constraints) => Row(
+                      children: [
+                        Expanded(child: ItemUnit(stockUom: item.stockUom)),
+                        ConstrainedBox(
+                          constraints:
+                              BoxConstraints(maxWidth: constraints.maxWidth),
+                          child: ItemAddToCartButton(
+                              item: item, attributionToken: attributionToken),
+                        ),
+                      ],
+                    ),
                   ),
                   const SizedBox(height: 2),
                 ],

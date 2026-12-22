@@ -40,7 +40,7 @@ class ItemView extends StatelessWidget {
         return GridItemsView(
           items: block.data,
           backgroundColor: block.background,
-          showTitleBlock: block.showTitleBlock == 1,
+          showTitleBlock: block.showTitleBlock != 0,
         );
 
       case 'Circle':

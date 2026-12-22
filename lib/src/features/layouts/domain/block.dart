@@ -31,8 +31,11 @@ class Block<T> {
   final T data;
   final int isDynamic;
   final String? fillingToShow;
-  final int showTitle;
-  final int showTitleBlock;
+
+  /// `show_title` and `show_title_block`: 0 hides the title of the block or
+  /// of its items. The title stays visible when the API doesn't send them.
+  final int? showTitle;
+  final int? showTitleBlock;
   final String? attributionToken;
 
   /// `has_gradient`: show [background] as a gradient instead of a flat color.

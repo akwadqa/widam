@@ -30,7 +30,7 @@ class BlockItem extends StatelessWidget {
   bool get _isNamedSquareItemGroups =>
       block.blockType == BlockTypes.itemGroup &&
       block.viewType == _squareViewType &&
-      block.showTitleBlock == 1;
+      block.showTitleBlock != 0;
 
   bool get _hasWhiteItemBackground {
     final itemBackground = block.itemGroupBackground;
@@ -44,7 +44,7 @@ class BlockItem extends StatelessWidget {
   bool get _usesSectionHeader =>
       block.blockType == BlockTypes.itemGroup &&
       block.viewType == _horizontalScrollViewType &&
-      block.showTitleBlock == 1;
+      block.showTitleBlock != 0;
 
   @override
   Widget build(BuildContext context) {

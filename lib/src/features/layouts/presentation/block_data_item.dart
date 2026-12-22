@@ -16,7 +16,7 @@ class BlockDataItem extends StatelessWidget {
       BlockTypes.banner =>
         BannerView(banners: block.data, viewType: block.bannerView),
       BlockTypes.itemGroup => ItemGroupsView(
-          showTitleBlock: block.showTitleBlock == 1,
+          showTitleBlock: block.showTitleBlock != 0,
           itemGroups: block.data,
           viewType: block.viewType!,
           backgroundColor: block.itemGroupBackground),

@@ -7,7 +7,7 @@ import '../../../../../theme/app_text_styles.dart';
 import '../../../../cart/domain/cart/fulfilment/fulfilment.dart';
 import '../../utils/mubadara_pickup_errors.dart';
 import '../mubadara_checkout_controller.dart';
-import 'mubadara_checkout_delivery_section.dart';
+import 'mubadara_checkout_delivery_slots.dart';
 import 'mubadara_checkout_section.dart';
 import 'mubadara_checkout_slot_picker.dart';
 
@@ -25,8 +25,8 @@ class MubadaraCheckoutPickupSlots extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final slotsAsync = ref.watch(
-        mubadaraCheckoutControllerProvider.select((state) => state.pickupSlots));
+    final slotsAsync = ref.watch(mubadaraCheckoutControllerProvider
+        .select((state) => state.pickupSlots));
     final shownDate = ref.watch(
         mubadaraCheckoutControllerProvider.select((state) => state.pickupDate));
     final controller = ref.read(mubadaraCheckoutControllerProvider.notifier);

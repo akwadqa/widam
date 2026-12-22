@@ -3683,6 +3683,161 @@ class S {
   String get tryAgain {
     return Intl.message('Try again', name: 'tryAgain', desc: '', args: []);
   }
+
+  /// `Slaughter fee`
+  String get slaughterFee {
+    return Intl.message('Slaughter fee', name: 'slaughterFee', desc: '', args: []);
+  }
+
+  /// `Added per head and included in the total below`
+  String get slaughterFeeHint {
+    return Intl.message('Added per head and included in the total below', name: 'slaughterFeeHint', desc: '', args: []);
+  }
+
+  /// `incl. {fee}`
+  String includingFee(Object fee) {
+    return Intl.message('incl. $fee', name: 'includingFee', desc: '', args: [fee]);
+  }
+
+  /// `Choose: {option}`
+  String chooseOption(Object option) {
+    return Intl.message('Choose: $option', name: 'chooseOption', desc: '', args: [option]);
+  }
+
+  /// `Read more`
+  String get readMore {
+    return Intl.message('Read more', name: 'readMore', desc: '', args: []);
+  }
+
+  /// `Show less`
+  String get readLess {
+    return Intl.message('Show less', name: 'readLess', desc: '', args: []);
+  }
+
+  /// `ID card details`
+  String get qidDetailsTitle {
+    return Intl.message('ID card details', name: 'qidDetailsTitle', desc: '', args: []);
+  }
+
+  /// `Needed to check that you are eligible for the initiative`
+  String get qidDetailsSubtitle {
+    return Intl.message('Needed to check that you are eligible for the initiative', name: 'qidDetailsSubtitle', desc: '', args: []);
+  }
+
+  /// `Front side`
+  String get qidFrontSide {
+    return Intl.message('Front side', name: 'qidFrontSide', desc: '', args: []);
+  }
+
+  /// `Back side`
+  String get qidBackSide {
+    return Intl.message('Back side', name: 'qidBackSide', desc: '', args: []);
+  }
+
+  /// `Take or upload a photo`
+  String get qidPhotoHint {
+    return Intl.message('Take or upload a photo', name: 'qidPhotoHint', desc: '', args: []);
+  }
+
+  /// `Added · Change`
+  String get qidPhotoAdded {
+    return Intl.message('Added · Change', name: 'qidPhotoAdded', desc: '', args: []);
+  }
+
+  /// `A clear photo of the whole card. The details are only used to check eligibility.`
+  String get qidPrivacyNote {
+    return Intl.message('A clear photo of the whole card. The details are only used to check eligibility.', name: 'qidPrivacyNote', desc: '', args: []);
+  }
+
+  /// `The ID number must be 11 digits`
+  String get qidLengthError {
+    return Intl.message('The ID number must be 11 digits', name: 'qidLengthError', desc: '', args: []);
+  }
+
+  /// `Enter the ID number`
+  String get missingQidNumber {
+    return Intl.message('Enter the ID number', name: 'missingQidNumber', desc: '', args: []);
+  }
+
+  /// `Add photos of both sides of the ID`
+  String get missingQidPhotos {
+    return Intl.message('Add photos of both sides of the ID', name: 'missingQidPhotos', desc: '', args: []);
+  }
+
+  /// `Increase quantity`
+  String get increaseQuantity {
+    return Intl.message('Increase quantity', name: 'increaseQuantity', desc: '', args: []);
+  }
+
+  /// `Decrease quantity`
+  String get decreaseQuantity {
+    return Intl.message('Decrease quantity', name: 'decreaseQuantity', desc: '', args: []);
+  }
+
+  /// `Continue to checkout`
+  String get continueToCheckout {
+    return Intl.message('Continue to checkout', name: 'continueToCheckout', desc: '', args: []);
+  }
+
+  /// `Products total`
+  String get productsTotal {
+    return Intl.message('Products total', name: 'productsTotal', desc: '', args: []);
+  }
+
+  /// `Slaughter and cutting fees`
+  String get slaughterAndCuttingFees {
+    return Intl.message('Slaughter and cutting fees', name: 'slaughterAndCuttingFees', desc: '', args: []);
+  }
+
+  /// `Delivery / pickup`
+  String get deliveryOrPickup {
+    return Intl.message('Delivery / pickup', name: 'deliveryOrPickup', desc: '', args: []);
+  }
+
+  /// `Set at checkout`
+  String get decidedAtCheckout {
+    return Intl.message('Set at checkout', name: 'decidedAtCheckout', desc: '', args: []);
+  }
+
+  /// `Remove from cart`
+  String get removeFromCart {
+    return Intl.message('Remove from cart', name: 'removeFromCart', desc: '', args: []);
+  }
+
+  /// `Your order is confirmed`
+  String get orderConfirmed {
+    return Intl.message('Your order is confirmed', name: 'orderConfirmed', desc: '', args: []);
+  }
+
+  /// `Delivery details`
+  String get deliveryDetailsTitle {
+    return Intl.message('Delivery details', name: 'deliveryDetailsTitle', desc: '', args: []);
+  }
+
+  /// `Address`
+  String get deliveryAddressLabel {
+    return Intl.message('Address', name: 'deliveryAddressLabel', desc: '', args: []);
+  }
+
+  /// `You will get a message when your order is out for delivery. You can follow it from “Track Order”.`
+  String get orderConfirmedDeliveryNote {
+    return Intl.message('You will get a message when your order is out for delivery. You can follow it from “Track Order”.', name: 'orderConfirmedDeliveryNote', desc: '', args: []);
+  }
+
+  /// `Back to home`
+  String get backToHome {
+    return Intl.message('Back to home', name: 'backToHome', desc: '', args: []);
+  }
+
+  /// `Your purchase was split into {count} orders`
+  String splitOrdersTitle(Object count) {
+    return Intl.message('Your purchase was split into $count orders', name: 'splitOrdersTitle', desc: '', args: [count]);
+  }
+
+  /// `Each order is delivered separately.`
+  String get splitOrdersText {
+    return Intl.message('Each order is delivered separately.', name: 'splitOrdersText', desc: '', args: []);
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {
