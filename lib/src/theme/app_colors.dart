@@ -82,6 +82,15 @@ abstract class AppColors {
   static const Color powderBlue = Color(0xFFCFE6F7);
   static const Color peach = Color(0xFFFDE3C3);
   static const Color umber = Color(0xFF6B3A0A);
+  static const Color porcelainBlue = Color(0xFFF7FAFD);
+  static const Color polarBlue = Color(0xFFF2F8FC);
+  static const Color seashell = Color(0xFFFFF4E8);
+  static const Color linen = Color(0xFFFBF1E6);
+  static const Color russet = Color(0xFF8A4A0E);
+  static const Color cloudGray = Color(0xFFF4F5F6);
+  static const Color fernGreen = Color(0xFF2E6B1F);
+  static const Color stoneGray = Color(0xFF807F83);
+  static const Color teaGreen = Color(0xFFE1F1D3);
 
   static Color hexToColor(String hexColor) {
     hexColor = hexColor.replaceAll("#", "");

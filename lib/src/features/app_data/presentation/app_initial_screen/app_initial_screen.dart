@@ -6,6 +6,7 @@ import 'package:widam/src/features/layouts/domain/block.dart';
 import '../../../../utils/utils.dart';
 import '../../../layouts/domain/banner/banner.dart';
 import '../update_screen/update_screen.dart';
+import '../splash_screen/splash_error.dart';
 import 'app_initial_controller.dart';
 import '../../../../routing/app_router.gr.dart';
 import '../../../addresses/domain/location/location.dart';
@@ -27,30 +28,48 @@ class AppInitialScreen extends ConsumerWidget {
                   as Block<List<Banner>>;
           context.replaceRoute(HomeScreen(bannerBlock: bannerBlock));
         } else if (next.asData!.value is GoLocationSelector) {
-          showAdaptiveModalBottomSheet<Location?>(
-                  context: context,
-                  builder: (context) =>
-                      const LocationPicker(withDefaultLocation: true),
-                  enableDrag: false,
-                  isDismissible: false)
-              .then((Location? location) {
-            if (location != null) {
-              ref.read(appInitialControllerProvider.notifier).setDefaultAddress(
-                  ref,
-                  location.defaultAddress!.geofence.geofenceId,
-                  location.defaultAddress!.latitude,
-                  location.defaultAddress!.longitude,
-                  location.defaultAddress?.deliveryCenter.warehouseId);
-            }
-          });
+          _showLocationPicker(context, ref);
         }
       }
     });
     final state = ref.watch(appInitialControllerProvider);
-    if (ref.watch(appInitialControllerProvider) is AsyncData &&
-        state.asData!.value is GoUpdate) {
+    if (state.asData?.value is GoUpdate) {
       return const UpdateScreen();
     }
-    return const SplashScreen();
+    final error = state.error;
+    return Stack(
+      children: [
+        const SplashScreen(),
+        if (error != null && !state.isLoading)
+          Align(
+            alignment: Alignment.bottomCenter,
+            child: SplashError(
+              error: error,
+              onRetry: ref.read(appInitialControllerProvider.notifier).retry,
+            ),
+          ),
+      ],
+    );
+  }
+
+  Future<void> _showLocationPicker(BuildContext context, WidgetRef ref) async {
+    final location = await showAdaptiveModalBottomSheet<Location?>(
+        context: context,
+        builder: (context) => const LocationPicker(withDefaultLocation: true),
+        enableDrag: false,
+        isDismissible: false);
+    if (!context.mounted) return;
+    final address = location?.defaultAddress;
+    if (address == null) {
+      // The app can't start without a location, so ask for it again when the
+      // sheet is closed with the back button.
+      return _showLocationPicker(context, ref);
+    }
+    await ref.read(appInitialControllerProvider.notifier).setDefaultAddress(
+        ref,
+        address.geofence.geofenceId,
+        address.latitude,
+        address.longitude,
+        address.deliveryCenter.warehouseId);
   }
 }

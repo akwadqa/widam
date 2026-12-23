@@ -9,6 +9,7 @@ import '../../../../cart/domain/cart/cart.dart';
 import '../../../../cart/presentation/cart_body/widgets/mubadara_tag.dart';
 import '../../../../cart/presentation/utils/cart_amounts.dart';
 import '../../../../checkout/presentation/checkout_body/order_summary_container.dart';
+import '../../../../feast/presentation/widgets/feast_line_details.dart';
 import '../../../../items/domain/item_details/item_details.dart';
 import 'mubadara_checkout_section.dart';
 
@@ -38,6 +39,9 @@ class MubadaraCheckoutSummary extends StatelessWidget {
             OrderSummaryLine(
                 label: s.slaughterAndCuttingFees,
                 value: price(cart.slaughterFees)),
+          if (cart.totalFeastCharges case final charges? when charges > 0)
+            OrderSummaryLine(
+                label: s.feastOptionsTotal, value: price(charges)),
           if (hasFee)
             OrderSummaryLine(
               label: isPickup ? s.pickupFee : s.deliveryFee,
@@ -98,6 +102,7 @@ class MubadaraCheckoutReviewItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final image = item.additionalImages.firstOrNull?.image;
     final quantity = item.qtyInCart ?? 0;
+    final feast = item.feast;
     return MubadaraCheckoutCard(
       padding: const EdgeInsets.all(10),
       child: Row(
@@ -120,12 +125,16 @@ class MubadaraCheckoutReviewItem extends StatelessWidget {
                   const MubadaraTag(),
                   const SizedBox(height: 4),
                 ],
-                Text(item.websiteItemName,
+                Text(
+                    feast != null
+                        ? S.of(context).feastItemName(item.websiteItemName)
+                        : item.websiteItemName,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: AppTextStyles.bold14
                         .copyWith(color: AppColors.navyBlue)),
                 const SizedBox(height: 3),
+                if (feast != null) FeastLineDetails(feast: feast),
                 Text(
                     [
                       for (final attribute

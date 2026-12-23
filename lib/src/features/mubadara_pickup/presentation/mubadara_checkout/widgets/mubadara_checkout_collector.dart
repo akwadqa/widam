@@ -105,6 +105,7 @@ class _CollectorSegments extends StatelessWidget {
         borderRadius: BorderRadius.circular(_height / 2),
       ),
       child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Expanded(
             child: _Segment(

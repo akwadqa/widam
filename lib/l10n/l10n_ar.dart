@@ -1535,12 +1535,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get qidDetailsSubtitle => 'مطلوبة للتحقق من أهليتك للمبادرة';
 
   @override
-  String get qidFrontSide => 'الوجه الأمامي';
-
-  @override
-  String get qidBackSide => 'الوجه الخلفي';
-
-  @override
   String get qidPhotoHint => 'تصوير أو رفع صورة';
 
   @override
@@ -1557,7 +1551,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get missingQidNumber => 'أدخل رقم البطاقة الشخصية';
 
   @override
-  String get missingQidPhotos => 'ارفع صورة البطاقة من الجهتين';
+  String get missingQidPhoto => 'ارفع صورة البطاقة';
 
   @override
   String get increaseQuantity => 'زيادة الكمية';
@@ -1606,4 +1600,110 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get splitOrdersText => 'يصلك كل طلب على حدة.';
+
+  @override
+  String get feastTag => 'وليمة';
+
+  @override
+  String get feastsTitle => 'الولائم';
+
+  @override
+  String get feastsSubtitle => 'اختر الخروف، ثم المطبخ';
+
+  @override
+  String get priceFrom => 'من';
+
+  @override
+  String get chooseKitchen => 'اختر المطبخ';
+
+  @override
+  String get chooseKitchenHint => 'اختر مطبخاً لعرض خياراته وأسعاره';
+
+  @override
+  String get noFeastKitchens => 'لا يوجد مطبخ متاح لهذا الخروف حالياً';
+
+  @override
+  String get feastBasePrice => 'السعر الأساسي';
+
+  @override
+  String get feastOptionsHint =>
+      'اختر كل الخيارات المطلوبة. أي خيار عليه سعر يُضاف للسعر الأساسي.';
+
+  @override
+  String feastTotalBreakdown(Object base, Object options, Object quantity) {
+    return '(الأساسي $base + الخيارات $options) × $quantity';
+  }
+
+  @override
+  String chooseRequiredOptions(Object selected, Object total) {
+    return 'اختر الخيارات المطلوبة ($selected من $total)';
+  }
+
+  @override
+  String get wholeLambOneTray =>
+      '«بدون تقطيع» يُطبخ الخروف كاملاً في صينية واحدة';
+
+  @override
+  String feastItemName(Object name) {
+    return 'وليمة $name';
+  }
+
+  @override
+  String get feastKitchen => 'المطبخ';
+
+  @override
+  String get editFeastOptions => 'تعديل الخيارات';
+
+  @override
+  String get saveFeastOptions => 'حفظ التعديلات';
+
+  @override
+  String get feastOptionsTotal => 'خيارات الوليمة';
+
+  @override
+  String get feastInCartTitle => 'سلتك فيها وليمة';
+
+  @override
+  String get feastInCartText =>
+      'الوليمة تُطلب وحدها. أكمل طلب الوليمة أولاً، أو أفرغ السلة لإضافة هذا المنتج.';
+
+  @override
+  String get otherItemsInCartTitle => 'سلتك فيها منتجات أخرى';
+
+  @override
+  String get otherItemsInCartText =>
+      'الوليمة تُطلب وحدها. أكمل طلبك الحالي أولاً، أو أفرغ السلة لإضافة الوليمة.';
+
+  @override
+  String get goToTheCart => 'الذهاب إلى السلة';
+
+  @override
+  String get clearCartAndAdd => 'إفراغ السلة وإضافة المنتج';
+
+  @override
+  String get feastUnavailable =>
+      'خيارات الوليمة لم تعد متاحة. عدّلها أو احذف الوليمة.';
+
+  @override
+  String get feastOnlinePaymentOnly =>
+      'الوليمة تُدفع إلكترونياً فقط. غيّر طريقة الدفع.';
+
+  @override
+  String get feastPriceChangedTitle => 'تغيّر سعر الوليمة';
+
+  @override
+  String feastPriceChangedText(Object total) {
+    return 'الإجمالي الجديد $total. هل تريد المتابعة بالسعر الجديد؟';
+  }
+
+  @override
+  String get continueAtNewPrice => 'متابعة';
+
+  @override
+  String get feastReorderHint => 'بنفس المطبخ والخيارات، وبأسعار اليوم';
+
+  @override
+  String feastOrderNumber(Object id) {
+    return 'طلب $id';
+  }
 }

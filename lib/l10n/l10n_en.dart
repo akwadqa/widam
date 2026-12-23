@@ -1546,12 +1546,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Needed to check that you are eligible for the initiative';
 
   @override
-  String get qidFrontSide => 'Front side';
-
-  @override
-  String get qidBackSide => 'Back side';
-
-  @override
   String get qidPhotoHint => 'Take or upload a photo';
 
   @override
@@ -1568,7 +1562,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get missingQidNumber => 'Enter the ID number';
 
   @override
-  String get missingQidPhotos => 'Add photos of both sides of the ID';
+  String get missingQidPhoto => 'Add a photo of the ID';
 
   @override
   String get increaseQuantity => 'Increase quantity';
@@ -1617,4 +1611,112 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get splitOrdersText => 'Each order is delivered separately.';
+
+  @override
+  String get feastTag => 'Feast';
+
+  @override
+  String get feastsTitle => 'Feasts';
+
+  @override
+  String get feastsSubtitle => 'Choose the lamb, then the kitchen';
+
+  @override
+  String get priceFrom => 'From';
+
+  @override
+  String get chooseKitchen => 'Choose the kitchen';
+
+  @override
+  String get chooseKitchenHint =>
+      'Choose a kitchen to see its options and prices';
+
+  @override
+  String get noFeastKitchens =>
+      'No kitchen is available for this lamb right now';
+
+  @override
+  String get feastBasePrice => 'Base price';
+
+  @override
+  String get feastOptionsHint =>
+      'Choose every required option. Any option with a price is added to the base price.';
+
+  @override
+  String feastTotalBreakdown(Object base, Object options, Object quantity) {
+    return '(Base $base + options $options) × $quantity';
+  }
+
+  @override
+  String chooseRequiredOptions(Object selected, Object total) {
+    return 'Choose the required options ($selected of $total)';
+  }
+
+  @override
+  String get wholeLambOneTray =>
+      '“No cutting” cooks the whole lamb on one tray';
+
+  @override
+  String feastItemName(Object name) {
+    return '$name feast';
+  }
+
+  @override
+  String get feastKitchen => 'Kitchen';
+
+  @override
+  String get editFeastOptions => 'Edit options';
+
+  @override
+  String get saveFeastOptions => 'Save changes';
+
+  @override
+  String get feastOptionsTotal => 'Feast options';
+
+  @override
+  String get feastInCartTitle => 'Your cart has a feast';
+
+  @override
+  String get feastInCartText =>
+      'A feast is ordered on its own. Complete the feast order first, or empty the cart to add this product.';
+
+  @override
+  String get otherItemsInCartTitle => 'Your cart has other products';
+
+  @override
+  String get otherItemsInCartText =>
+      'A feast is ordered on its own. Complete your current order first, or empty the cart to add the feast.';
+
+  @override
+  String get goToTheCart => 'Go to the cart';
+
+  @override
+  String get clearCartAndAdd => 'Empty the cart and add the product';
+
+  @override
+  String get feastUnavailable =>
+      'These feast options are no longer available. Edit them or remove the feast.';
+
+  @override
+  String get feastOnlinePaymentOnly =>
+      'A feast is paid online only. Change the payment method.';
+
+  @override
+  String get feastPriceChangedTitle => 'The feast price has changed';
+
+  @override
+  String feastPriceChangedText(Object total) {
+    return 'The new total is $total. Do you want to continue at the new price?';
+  }
+
+  @override
+  String get continueAtNewPrice => 'Continue';
+
+  @override
+  String get feastReorderHint => 'Same kitchen and options, at today\'s prices';
+
+  @override
+  String feastOrderNumber(Object id) {
+    return 'Order $id';
+  }
 }

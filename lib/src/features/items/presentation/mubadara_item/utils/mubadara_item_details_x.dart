@@ -7,7 +7,8 @@ import '../../../domain/item_details/item_details.dart';
 extension MubadaraItemDetailsX on ItemDetails {
   bool get requiresQid => (mubadaraDetails?.qtyPerQid ?? 0) >= 1;
 
-  bool get hasSlaughterFee => isPriceModifier == 1;
+  /// A feast is priced by its options instead.
+  bool get hasSlaughterFee => isPriceModifier == 1 && isFeastItem != 1;
 
   double get slaughterFee => hasSlaughterFee ? priceModifier ?? 0 : 0;
 

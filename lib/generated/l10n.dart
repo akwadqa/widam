@@ -3724,16 +3724,6 @@ class S {
     return Intl.message('Needed to check that you are eligible for the initiative', name: 'qidDetailsSubtitle', desc: '', args: []);
   }
 
-  /// `Front side`
-  String get qidFrontSide {
-    return Intl.message('Front side', name: 'qidFrontSide', desc: '', args: []);
-  }
-
-  /// `Back side`
-  String get qidBackSide {
-    return Intl.message('Back side', name: 'qidBackSide', desc: '', args: []);
-  }
-
   /// `Take or upload a photo`
   String get qidPhotoHint {
     return Intl.message('Take or upload a photo', name: 'qidPhotoHint', desc: '', args: []);
@@ -3759,9 +3749,9 @@ class S {
     return Intl.message('Enter the ID number', name: 'missingQidNumber', desc: '', args: []);
   }
 
-  /// `Add photos of both sides of the ID`
-  String get missingQidPhotos {
-    return Intl.message('Add photos of both sides of the ID', name: 'missingQidPhotos', desc: '', args: []);
+  /// `Add a photo of the ID`
+  String get missingQidPhoto {
+    return Intl.message('Add a photo of the ID', name: 'missingQidPhoto', desc: '', args: []);
   }
 
   /// `Increase quantity`
@@ -3837,6 +3827,156 @@ class S {
   /// `Each order is delivered separately.`
   String get splitOrdersText {
     return Intl.message('Each order is delivered separately.', name: 'splitOrdersText', desc: '', args: []);
+  }
+
+  /// `Feast`
+  String get feastTag {
+    return Intl.message('Feast', name: 'feastTag', desc: '', args: []);
+  }
+
+  /// `Feasts`
+  String get feastsTitle {
+    return Intl.message('Feasts', name: 'feastsTitle', desc: '', args: []);
+  }
+
+  /// `Choose the lamb, then the kitchen`
+  String get feastsSubtitle {
+    return Intl.message('Choose the lamb, then the kitchen', name: 'feastsSubtitle', desc: '', args: []);
+  }
+
+  /// `From`
+  String get priceFrom {
+    return Intl.message('From', name: 'priceFrom', desc: '', args: []);
+  }
+
+  /// `Choose the kitchen`
+  String get chooseKitchen {
+    return Intl.message('Choose the kitchen', name: 'chooseKitchen', desc: '', args: []);
+  }
+
+  /// `Choose a kitchen to see its options and prices`
+  String get chooseKitchenHint {
+    return Intl.message('Choose a kitchen to see its options and prices', name: 'chooseKitchenHint', desc: '', args: []);
+  }
+
+  /// `No kitchen is available for this lamb right now`
+  String get noFeastKitchens {
+    return Intl.message('No kitchen is available for this lamb right now', name: 'noFeastKitchens', desc: '', args: []);
+  }
+
+  /// `Base price`
+  String get feastBasePrice {
+    return Intl.message('Base price', name: 'feastBasePrice', desc: '', args: []);
+  }
+
+  /// `Choose every required option. Any option with a price is added to the base price.`
+  String get feastOptionsHint {
+    return Intl.message('Choose every required option. Any option with a price is added to the base price.', name: 'feastOptionsHint', desc: '', args: []);
+  }
+
+  /// `(Base {base} + options {options}) × {quantity}`
+  String feastTotalBreakdown(Object base, Object options, Object quantity) {
+    return Intl.message('(Base $base + options $options) × $quantity', name: 'feastTotalBreakdown', desc: '', args: [base, options, quantity]);
+  }
+
+  /// `Choose the required options ({selected} of {total})`
+  String chooseRequiredOptions(Object selected, Object total) {
+    return Intl.message('Choose the required options ($selected of $total)', name: 'chooseRequiredOptions', desc: '', args: [selected, total]);
+  }
+
+  /// `“No cutting” cooks the whole lamb on one tray`
+  String get wholeLambOneTray {
+    return Intl.message('“No cutting” cooks the whole lamb on one tray', name: 'wholeLambOneTray', desc: '', args: []);
+  }
+
+  /// `{name} feast`
+  String feastItemName(Object name) {
+    return Intl.message('$name feast', name: 'feastItemName', desc: '', args: [name]);
+  }
+
+  /// `Kitchen`
+  String get feastKitchen {
+    return Intl.message('Kitchen', name: 'feastKitchen', desc: '', args: []);
+  }
+
+  /// `Edit options`
+  String get editFeastOptions {
+    return Intl.message('Edit options', name: 'editFeastOptions', desc: '', args: []);
+  }
+
+  /// `Save changes`
+  String get saveFeastOptions {
+    return Intl.message('Save changes', name: 'saveFeastOptions', desc: '', args: []);
+  }
+
+  /// `Feast options`
+  String get feastOptionsTotal {
+    return Intl.message('Feast options', name: 'feastOptionsTotal', desc: '', args: []);
+  }
+
+  /// `Your cart has a feast`
+  String get feastInCartTitle {
+    return Intl.message('Your cart has a feast', name: 'feastInCartTitle', desc: '', args: []);
+  }
+
+  /// `A feast is ordered on its own. Complete the feast order first, or empty the cart to add this product.`
+  String get feastInCartText {
+    return Intl.message('A feast is ordered on its own. Complete the feast order first, or empty the cart to add this product.', name: 'feastInCartText', desc: '', args: []);
+  }
+
+  /// `Your cart has other products`
+  String get otherItemsInCartTitle {
+    return Intl.message('Your cart has other products', name: 'otherItemsInCartTitle', desc: '', args: []);
+  }
+
+  /// `A feast is ordered on its own. Complete your current order first, or empty the cart to add the feast.`
+  String get otherItemsInCartText {
+    return Intl.message('A feast is ordered on its own. Complete your current order first, or empty the cart to add the feast.', name: 'otherItemsInCartText', desc: '', args: []);
+  }
+
+  /// `Go to the cart`
+  String get goToTheCart {
+    return Intl.message('Go to the cart', name: 'goToTheCart', desc: '', args: []);
+  }
+
+  /// `Empty the cart and add the product`
+  String get clearCartAndAdd {
+    return Intl.message('Empty the cart and add the product', name: 'clearCartAndAdd', desc: '', args: []);
+  }
+
+  /// `These feast options are no longer available. Edit them or remove the feast.`
+  String get feastUnavailable {
+    return Intl.message('These feast options are no longer available. Edit them or remove the feast.', name: 'feastUnavailable', desc: '', args: []);
+  }
+
+  /// `A feast is paid online only. Change the payment method.`
+  String get feastOnlinePaymentOnly {
+    return Intl.message('A feast is paid online only. Change the payment method.', name: 'feastOnlinePaymentOnly', desc: '', args: []);
+  }
+
+  /// `The feast price has changed`
+  String get feastPriceChangedTitle {
+    return Intl.message('The feast price has changed', name: 'feastPriceChangedTitle', desc: '', args: []);
+  }
+
+  /// `The new total is {total}. Do you want to continue at the new price?`
+  String feastPriceChangedText(Object total) {
+    return Intl.message('The new total is $total. Do you want to continue at the new price?', name: 'feastPriceChangedText', desc: '', args: [total]);
+  }
+
+  /// `Continue`
+  String get continueAtNewPrice {
+    return Intl.message('Continue', name: 'continueAtNewPrice', desc: '', args: []);
+  }
+
+  /// `Same kitchen and options, at today's prices`
+  String get feastReorderHint {
+    return Intl.message('Same kitchen and options, at today\'s prices', name: 'feastReorderHint', desc: '', args: []);
+  }
+
+  /// `Order {id}`
+  String feastOrderNumber(Object id) {
+    return Intl.message('Order $id', name: 'feastOrderNumber', desc: '', args: [id]);
   }
 }
 

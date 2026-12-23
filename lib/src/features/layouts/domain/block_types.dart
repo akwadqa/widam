@@ -20,12 +20,13 @@ abstract final class BlockTypes {
   };
 }
 
-/// How a Banner block lays out its banners (`banner_view`).
+/// Shape of the banners of a Banner block (`banner_view`). Both scroll
+/// horizontally.
 enum BannerViewType {
-  /// Auto playing carousel, one banner at a time.
+  /// Wide banners in an auto playing carousel.
   horizontal('Horizontal'),
 
-  /// Banners one under another.
+  /// Tall banners in an auto playing carousel, the next one peeking in.
   vertical('Vertical');
 
   const BannerViewType(this.apiValue);

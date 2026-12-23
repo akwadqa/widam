@@ -6,6 +6,7 @@ import 'package:widam/src/routing/app_router.gr.dart';
 import 'package:widam/src/utils/utils.dart';
 import '../../../../common_widgets/banner/app_banner_dialog.dart';
 import '../../../../common_widgets/fade_circle_loading_indicator.dart';
+import '../../../auth/presentation/auth_navigation.dart';
 import '../form_fields/email_form_field.dart';
 import '../form_fields/first_name_form_field.dart';
 import '../form_fields/last_name_form_field.dart';
@@ -35,7 +36,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
   String? _email;
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return AuthPopScope(
+        child: Scaffold(
       body: SafeArea(
         left: false,
         right: false,
@@ -113,7 +115,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         showAppBannerDialog(
                             context, next.error.toString(), next.stackTrace);
                       } else if (next is AsyncData && next.value != null) {
-                        context.router.popUntilRoot();
+                        finishAuth(context, ref);
                       }
                     });
                     final asyncValue = ref.watch(registerControllerProvider);
@@ -142,7 +144,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
           ),
         ),
       ),
-    );
+    ));
   }
 }
 

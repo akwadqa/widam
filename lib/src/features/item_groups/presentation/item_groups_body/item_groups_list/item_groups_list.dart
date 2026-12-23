@@ -37,21 +37,20 @@ class _ItemGroup extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final selectedId = ref.watch(selectedItemGroupControllerProvider);
-    final itemCategory = ref.watch(itemGroupItemsControllerProvider);
+    ref.watch(itemGroupItemsControllerProvider);
     final isSelected = selectedId == itemGroup.itemGroupId;
     return InkWell(
       onTap: () {
-               if (selectedId == itemGroup.itemGroupId) return; 
-        // if(!itemCategory.isLoading){
+        if (selectedId == itemGroup.itemGroupId) return;
         // 1. Reset any previous sub-item selection
         ref.read(subItemGroupsControllerProvider.notifier).set([]);
-        ref.read(selectedSubItemGroupControllerProvider.notifier).reset(); // or null
+        ref.read(selectedSubItemGroupControllerProvider.notifier).reset();
 
         // 2. Select the new Category
-                 ref
-          .read(selectedItemGroupControllerProvider.notifier)
-          .onCategorySelected(itemGroup.itemGroupId);},
-          // },
+        ref
+            .read(selectedItemGroupControllerProvider.notifier)
+            .onCategorySelected(itemGroup.itemGroupId);
+      },
       child: Focus(
         focusNode: focusNode,
         child: Stack(

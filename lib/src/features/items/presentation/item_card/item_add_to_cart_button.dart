@@ -19,7 +19,9 @@ class ItemAddToCartButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return Align(
         alignment: AlignmentDirectional.centerEnd,
-        child: item.websiteItemType == 'V' || item.isMubadara == 1
+        child: item.websiteItemType == 'V' ||
+                item.isMubadara == 1 ||
+                item.isFeastItem == 1
             ? ItemOprionsButton(item: item)
             : Consumer(
                 builder: (context, ref, child) {

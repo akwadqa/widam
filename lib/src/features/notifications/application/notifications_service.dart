@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'package:fcm_config/fcm_config.dart';
+import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -23,7 +24,17 @@ class NotificationsService {
   SharedPreferences get _sharedPreferences =>
       _ref.read(sharedPreferencesProvider).requireValue;
 
-  Future<void> init() async {
+  /// Completes when the notifications setup is over, with or without success.
+  Future<void> get ready => _ready;
+  Future<void> _ready = Future.value();
+
+  void start() {
+    _ready = _init().catchError((Object error, StackTrace stackTrace) {
+      FirebaseCrashlytics.instance.recordError(error, stackTrace);
+    });
+  }
+
+  Future<void> _init() async {
     await FCMConfig.instance.init(
       options: DefaultFirebaseOptions.currentPlatform,
       defaultAndroidChannel: const AndroidNotificationChannel(

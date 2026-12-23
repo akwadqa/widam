@@ -1,3 +1,4 @@
+import '../../../utils/date_label.dart';
 import '../../cart/domain/cart/cart.dart';
 import '../../cart/domain/cart/cart_content.dart';
 
@@ -28,6 +29,7 @@ class OrderDeliverySummary {
       content.normalDelivery,
       content.expressDelivery,
       content.preOrderDelivery,
+      content.feastDelivery,
     ].nonNulls;
     if (groups.isEmpty) return null;
     final address = cart.shippingAddressDetails;
@@ -48,7 +50,8 @@ class OrderDeliverySummary {
       slots: [
         for (final group in groups)
           if ([
-            group.deliveryDate?.dateFormatted,
+            if (group.deliveryDate case final date?)
+              shortMonthLabel(date.dateFormatted),
             group.timeSlot?.timeFormatted,
           ].nonNulls.join(' · ')
               case final slot when slot.isNotEmpty)

@@ -20,12 +20,13 @@ class CheckoutRepository {
 
   Future<dynamic> palceOrder(
       String quatationId, String languageCode, int createToken,
-      [String? warehouseId]) async {
+      [String? warehouseId, bool confirmPriceChange = false]) async {
     final response = await _networkService.post(EndPoints.checkoutPlaceOrder,data:  {
       'quotation_id': quatationId,
       '_lang': languageCode,
       'create_token': createToken,
       if (warehouseId != null) 'warehouse': warehouseId,
+      if (confirmPriceChange) 'confirm_price_change': 1,
     });
     final data = response.data;
     AppResponse appResponse;

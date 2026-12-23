@@ -154,6 +154,11 @@ class _NonEmptyCart extends ConsumerWidget {
     final expressDelivery =
         (cart.pickup != 1) ? cart.cartContent.expressDelivery : null;
 
+    final feastDelivery =
+        (cart.pickup != 1) ? cart.cartContent.feastDelivery : null;
+    // Neither kind of cart takes other products.
+    final canSuggestItems = cart.mubadara != 1 && cart.feast != 1;
+
     final hasNormal = normalDelivery != null;
     final hasPreOrder = preOrderDelivery != null;
     final hasExpress = expressDelivery != null;
@@ -178,8 +183,13 @@ class _NonEmptyCart extends ConsumerWidget {
     }
 
     final isUpdating = ref.watch(updateCartProvider).isLoading;
-    final hasOneGroup = [hasNormal, hasPreOrder, hasExpress, hasPickup]
-            .where((e) => e)
+    final hasOneGroup = [
+          hasNormal,
+          hasPreOrder,
+          hasExpress,
+          hasPickup,
+          feastDelivery != null
+        ].where((e) => e)
             .length ==
         1;
 
@@ -193,7 +203,7 @@ class _NonEmptyCart extends ConsumerWidget {
                 SliverPadding(
                   padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
                   sliver: SliverMainAxisGroup(slivers: [
-                    if (cart.mubadara != 1) ...[
+                    if (canSuggestItems) ...[
                       SliverToBoxAdapter(
                         child: SimiliarItems(quotationId: cart.quotationId),
                       ),
@@ -250,6 +260,12 @@ class _NonEmptyCart extends ConsumerWidget {
                       PickupList(cart: cart)
                     else
                       SliverList.list(children: [
+                        if (feastDelivery != null)
+                          CustomDeliveryContainer(
+                              deliveryType: feastDelivery,
+                              currency: cart.currency,
+                              isOnlyGroup: hasOneGroup,
+                              total: feastDelivery.subTotal),
                         if (normalDelivery != null)
                           CustomDeliveryContainer(
                               deliveryType: normalDelivery,
@@ -314,7 +330,7 @@ class _NonEmptyCart extends ConsumerWidget {
                       ]),
                     const SliverToBoxAdapter(child: SizedBox(height: 20)),
                     SliverToBoxAdapter(child: CartSummary(cart: cart)),
-                    if (cart.mubadara != 1) ...[
+                    if (canSuggestItems) ...[
                       const SliverToBoxAdapter(child: SizedBox(height: 20.0)),
                       SliverToBoxAdapter(
                           child: RecentlyViewd(quotationId: cart.quotationId)),
@@ -352,7 +368,7 @@ class _NonEmptyCart extends ConsumerWidget {
 
     if (content is CartContent) {
       if (hasUnavailableItems(content)) {
-        showUnAvailableItems(context);
+        showUnAvailableItems(context, content);
         return;
       }
 

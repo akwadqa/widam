@@ -35,6 +35,8 @@ abstract class Cart with _$Cart {
     required OrderTotal orderTotal,
     required Fulfilment? fulfilment,
     @_CartContentConverter() required dynamic cartContent,
+    int? feast,
+    double? totalFeastCharges,
   }) = _Cart;
 
   factory Cart.fromJson(Map<String, dynamic> json) => _$CartFromJson(json);

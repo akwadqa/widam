@@ -22,6 +22,7 @@ import '../../../mubadara_pickup/presentation/mubadara_checkout/widgets/mubadara
 import '../../../mubadara_pickup/presentation/mubadara_checkout/widgets/mubadara_checkout_payment.dart';
 import '../../../mubadara_pickup/presentation/mubadara_checkout/widgets/mubadara_checkout_section.dart';
 import '../../../mubadara_pickup/presentation/mubadara_checkout/widgets/mubadara_checkout_summary.dart';
+// import '../../../payment_methods/domain/payment_methods_data/payment_method.dart';
 import '../../../payment_methods/presentation/payment_method_selector/payment_method_selector.dart';
 import '../../../time_slots/domain/geofence_details/time_slot.dart';
 import '../../../time_slots/presentation/time_slots_selector/time_slots_selector.dart';
@@ -90,6 +91,7 @@ class _CheckoutBodyState extends ConsumerState<CheckoutBody> {
       context: context,
       builder: (_) => PaymentMethodSelector(
         isMubadara: cart?.mubadara == 1,
+        isFeast: cart?.feast == 1,
         selectedPaymentMethodId: cart?.paymentMethod?.paymentMethodId,
         selectedPaymentTokenId: cart?.savedCard?.paymentTokenId,
         hasMoreDeliveryMethods: (content is CartContent &&
@@ -164,16 +166,16 @@ class _CheckoutBodyState extends ConsumerState<CheckoutBody> {
     final deliveryTypes = getAllDeliveryTypes(cart.cartContent);
     final address = cart.shippingAddressDetails;
     final isMubadara = cart.mubadara == 1;
-    final isSlotMissing = isDeliverySlotMissing(cart);
+    final missingMessage = _missingMessage(cart);
     const gap = SizedBox(height: 24);
     return MubadaraCheckoutPage(
       bottomBar: TotalContainer(
         cart: cart,
         orderTotal: cart.grandTotal,
-        missingMessage: _missingMessage(cart, isSlotMissing: isSlotMissing),
+        missingMessage: missingMessage,
         button: CheckoutButton(
           cart: cart,
-          canPlaceOrder: isSlotMissing ? false : null,
+          canPlaceOrder: missingMessage != null ? false : null,
         ),
       ),
       children: [
@@ -234,10 +236,16 @@ class _CheckoutBodyState extends ConsumerState<CheckoutBody> {
     );
   }
 
-  String? _missingMessage(Cart cart, {required bool isSlotMissing}) {
+  String? _missingMessage(Cart cart) {
     final s = S.of(context);
-    if (isSlotMissing) return s.missingDeliverySlot;
-    if (cart.paymentMethod == null) return s.missingPaymentMethod;
+    final paymentMethod = cart.paymentMethod;
+    if (isDeliverySlotMissing(cart)) return s.missingDeliverySlot;
+    if (paymentMethod == null) return s.missingPaymentMethod;
+    // Suspended so that a feast can be paid by hand while testing. Restore it,
+    // its import and `isFeast` in the payment method selector before release.
+    // if (cart.feast == 1 && paymentMethod.isCashOnDelivery) {
+    //   return s.feastOnlinePaymentOnly;
+    // }
     return null;
   }
 }

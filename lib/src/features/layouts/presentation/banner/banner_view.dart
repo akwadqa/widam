@@ -10,6 +10,7 @@ import '../../../../utils/utils.dart';
 import '../../../../common_widgets/app_cached_network_image.dart';
 import '../../domain/banner/banner.dart';
 import '../../domain/block_types.dart';
+import '../widgets/block_section_header.dart';
 import 'carousel_dots_indicator.dart';
 
 class BannerView extends ConsumerWidget {
@@ -21,28 +22,19 @@ class BannerView extends ConsumerWidget {
   final List<Banner> banners;
   final BannerViewType viewType;
 
-  static const double _verticalSpacing = 10;
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final firstBanner = banners.firstOrNull;
     if (firstBanner == null) return const SizedBox.shrink();
+    if (viewType == BannerViewType.vertical) {
+      return _TallBannersCarousel(
+          banners: banners,
+          onTap: (banner) => _onBannerTap(context, banner, ref));
+    }
     if (banners.length == 1) {
       return _BannerImage(
           banner: firstBanner,
           onTap: () => _onBannerTap(context, firstBanner, ref));
-    }
-    if (viewType == BannerViewType.vertical) {
-      return Column(
-        children: [
-          for (var index = 0; index < banners.length; index++) ...[
-            if (index > 0) const SizedBox(height: _verticalSpacing),
-            _BannerImage(
-                banner: banners[index],
-                onTap: () => _onBannerTap(context, banners[index], ref)),
-          ],
-        ],
-      );
     }
     return _BannerCarousel(
         banners: banners,
@@ -98,6 +90,54 @@ class _BannerImage extends StatelessWidget {
         ),
       ),
     );
+  }
+}
+
+/// Tall banners in an endless, auto playing carousel without dots. The banner
+/// starts at the page margin and the next one peeks in.
+class _TallBannersCarousel extends StatelessWidget {
+  const _TallBannersCarousel({required this.banners, required this.onTap});
+
+  final List<Banner> banners;
+  final ValueChanged<Banner> onTap;
+
+  static const double _spacing = BlockSectionHeader.horizontalPadding;
+  static const double _radius = 26;
+
+  /// Banner width relative to the screen, and height relative to the width.
+  static const double _widthFactor = 0.67;
+  static const double _heightFactor = 1.42;
+
+  @override
+  Widget build(BuildContext context) {
+    final hasSeveral = banners.length > 1;
+    return LayoutBuilder(builder: (context, constraints) {
+      final width = constraints.maxWidth * _widthFactor;
+      return CarouselSlider.builder(
+        itemCount: banners.length,
+        itemBuilder: (context, index, _) => Padding(
+          padding: const EdgeInsetsDirectional.only(start: _spacing),
+          child: GestureDetector(
+            onTap: () => onTap(banners[index]),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(_radius),
+              child: AppCachedNetworkImage(
+                imageUrl: banners[index].bannerImage,
+                width: double.infinity,
+                height: double.infinity,
+              ),
+            ),
+          ),
+        ),
+        options: CarouselOptions(
+          height: width * _heightFactor,
+          viewportFraction: (width + _spacing) / constraints.maxWidth,
+          padEnds: false,
+          autoPlay: hasSeveral,
+          enableInfiniteScroll: hasSeveral,
+        ),
+      );
+    });
   }
 }
 

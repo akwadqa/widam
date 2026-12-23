@@ -6,6 +6,7 @@ import '../../../../../../generated/l10n.dart';
 import '../../../../../common_widgets/app_shimmer.dart';
 import '../../../../../theme/app_colors.dart';
 import '../../../../../theme/app_text_styles.dart';
+import '../../../../../utils/date_label.dart';
 import '../../../../cart/domain/cart/fulfilment/fulfilment.dart';
 import '../../../domain/pickup_point/mubadara_pickup_point.dart';
 import '../../../domain/pickup_point/mubadara_pickup_points.dart';
@@ -213,7 +214,8 @@ class _PointCard extends StatelessWidget {
     final dateFormatted = next?.dateFormatted;
     final timeFormatted = next?.timeFormatted;
     if (dateFormatted == null || timeFormatted == null) return null;
-    return S.of(context).nextAvailableSlot('$dateFormatted · $timeFormatted');
+    return S.of(context).nextAvailableSlot(
+        '${shortMonthLabel(dateFormatted)} · $timeFormatted');
   }
 
   static String? _reasonText(S s, PickupIneligibleReason? reason) =>

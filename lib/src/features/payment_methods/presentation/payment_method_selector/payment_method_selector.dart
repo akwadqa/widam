@@ -19,11 +19,13 @@ class PaymentMethodSelector extends StatefulWidget {
       required this.selectedPaymentMethodId,
       this.selectedPaymentTokenId,
       required this.isMubadara,
+      this.isFeast = false,
       required this.hasMoreDeliveryMethods});
 
   final String? selectedPaymentMethodId;
   final String? selectedPaymentTokenId;
   final bool isMubadara;
+  final bool isFeast;
   final bool hasMoreDeliveryMethods;
 
   @override
@@ -85,6 +87,7 @@ class _PaymentMethodSelectorState extends State<PaymentMethodSelector> {
             ),
             _PaymentMethodsList(
                 isMubadara: widget.isMubadara,
+                isFeast: widget.isFeast,
                 hasMoreDeliveryMethods: widget.hasMoreDeliveryMethods,
                 isWalletSelected: _isWalletSelected,
                 selectedPaymentMethodId: widget.selectedPaymentMethodId,
@@ -102,12 +105,14 @@ class _PaymentMethodsList extends ConsumerWidget {
       this.selectedPaymentTokenId,
       required this.isWalletSelected,
       required this.isMubadara,
+      required this.isFeast,
       required this.hasMoreDeliveryMethods});
 
   final String? selectedPaymentMethodId;
   final String? selectedPaymentTokenId;
   final bool isWalletSelected;
   final bool isMubadara;
+  final bool isFeast;
   final bool hasMoreDeliveryMethods;
 
   @override
@@ -124,9 +129,11 @@ class _PaymentMethodsList extends ConsumerWidget {
             }
           }).toList();
 
-          if (isMubadara || hasMoreDeliveryMethods) {
+          // `isFeast` is suspended so that a feast can be paid by hand while
+          // testing. Restore it before release.
+          if (isMubadara || /* isFeast || */ hasMoreDeliveryMethods) {
             paymentMethods = paymentMethods
-                .where((element) => element.processor != 'Offline')
+                .where((element) => !element.isCashOnDelivery)
                 .toList();
           }
           return ListView.separated(

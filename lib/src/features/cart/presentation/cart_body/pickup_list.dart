@@ -3,6 +3,7 @@ import 'package:widam/src/features/cart/presentation/cart_body/pickup_image.dart
 import 'cart_item/cart_item.dart';
 import 'pickup_data.dart';
 import 'widgets/cart_slot_line.dart';
+import '../../../../utils/date_label.dart';
 import '../../../../theme/app_colors.dart';
 
 import '../../../../../generated/l10n.dart';
@@ -37,7 +38,7 @@ class PickupList extends StatelessWidget {
               timeSlotWidget: deliveryDate != null && timeSlot != null
                   ? CartSlotLine(
                       text:
-                          '$slotLabel: ${deliveryDate.dateFormatted}، ${timeSlot.timeFormatted}')
+                          '$slotLabel: ${shortMonthLabel(deliveryDate.dateFormatted)}، ${timeSlot.timeFormatted}')
                   : null,
               content: Column(
                 children: [

@@ -28,16 +28,6 @@ class ItemGroupScreen extends ConsumerStatefulWidget {
 }
 
 class _ItemGroupScreenState extends ConsumerState<ItemGroupScreen> {
-  // @override
-  // void initState() {
-  //   Future(() {
-  //     ref
-  //         .read(selectedItemGroupControllerProvider.notifier)
-  //         .onCategorySelected(widget.itemGroupId);
-  //   });
-  //   StatusBarControl.setStyle(StatusBarStyle.DARK_CONTENT);
-  //   super.initState();
-  // }
 @override
 void initState() {
   super.initState();

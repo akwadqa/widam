@@ -34,10 +34,12 @@ class SalesOrderItem extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       borderRadius: BorderRadius.circular(2),
-      onTap: salesOrderType == SalesOrderType.open
+      onTap: salesOrderType == SalesOrderType.open && salesOrder.isFeast != 1
           ? null
           : () => context.pushRoute(SalesOrderDetailsScreen(
-              salesOrder: salesOrder, statuses: statuses)),
+              salesOrder: salesOrder,
+              statuses: statuses,
+              canReorder: salesOrderType == SalesOrderType.past)),
       child: Container(
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(2),
@@ -210,7 +212,9 @@ class SalesOrderItem extends StatelessWidget {
                 ProviderScope(overrides: [
                   reorderControllerProvider
                       .overrideWith(() => ReorderController())
-                ], child: ReorderButton(salesOrderId: salesOrder.salesOrderId))
+                ], child: ReorderButton(
+                    salesOrderId: salesOrder.salesOrderId,
+                    isFeast: salesOrder.isFeast == 1))
             ],
           )
        

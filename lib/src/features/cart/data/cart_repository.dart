@@ -6,6 +6,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:synchronized/synchronized.dart';
 import '../../../common_models/response/app_response.dart';
 import '../../../constants/end_points.dart';
+import '../../feast/domain/feast_selection.dart';
 import '../domain/cart/cart.dart';
 import 'package:widam/src/network/exception/dio_exceptions.dart';
 import 'package:widam/src/network/services/dio_client.dart';
@@ -128,6 +129,34 @@ class CartRepository {
           {'website_item_id': itemId, 'quantity': 0}
         ]),
         if (row != null) 'row': row,
+      });
+      final response = await _networkService.put(EndPoints.cart,
+          data: formData,
+          queryParameters:
+              warehouseId != null ? {'warehouse': warehouseId} : null);
+      return _handleResponse(response);
+    });
+  }
+
+  /// Adds a feast line, or changes the line [row]. A [quantity] of 0 removes
+  /// it.
+  Future<Cart?> updateFeastLine(
+      {required String itemId,
+      required int quantity,
+      FeastSelection? selection,
+      String? row,
+      String? warehouseId}) async {
+    return await _lock.synchronized(() async {
+      final FormData formData = FormData.fromMap({
+        'website_items': jsonEncode([
+          {
+            'website_item_id': itemId,
+            'quantity': quantity,
+            if (row != null) 'row': row,
+            if (selection != null) 'feast': selection.toJson(),
+          }
+        ]),
+        if (warehouseId != null) 'warehouse': warehouseId,
       });
       final response = await _networkService.put(EndPoints.cart,
           data: formData,

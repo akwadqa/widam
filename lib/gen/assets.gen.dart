@@ -55,6 +55,10 @@ class $AssetsIconsGen {
   SvgGenImage get categoryIcon =>
       const SvgGenImage('assets/icons/category_icon.svg');
 
+  /// File path: assets/icons/chef_hat_icon.svg
+  SvgGenImage get chefHatIcon =>
+      const SvgGenImage('assets/icons/chef_hat_icon.svg');
+
   /// File path: assets/icons/clock_icon.svg
   SvgGenImage get clockIcon => const SvgGenImage('assets/icons/clock_icon.svg');
 
@@ -219,6 +223,7 @@ class $AssetsIconsGen {
         cartIcon,
         categoriesIcon,
         categoryIcon,
+        chefHatIcon,
         clockIcon,
         couponsIcon,
         dateTimeIcon,

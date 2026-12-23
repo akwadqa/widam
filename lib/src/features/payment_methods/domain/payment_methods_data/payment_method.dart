@@ -23,3 +23,9 @@ abstract class PaymentMethod with _$PaymentMethod {
   factory PaymentMethod.fromJson(Map<String, dynamic> json) =>
       _$PaymentMethodFromJson(json);
 }
+
+extension PaymentMethodX on PaymentMethod {
+  static const String _offlineProcessor = 'Offline';
+
+  bool get isCashOnDelivery => processor == _offlineProcessor;
+}

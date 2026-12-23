@@ -29,6 +29,11 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m_includingFee(Object fee) => "incl. ${fee}";
   static String m_chooseOption(Object option) => "Choose: ${option}";
   static String m_splitOrdersTitle(Object count) => "Your purchase was split into ${count} orders";
+  static String m_feastTotalBreakdown(Object base, Object options, Object quantity) => "(Base ${base} + options ${options}) × ${quantity}";
+  static String m_chooseRequiredOptions(Object selected, Object total) => "Choose the required options (${selected} of ${total})";
+  static String m_feastItemName(Object name) => "${name} feast";
+  static String m_feastPriceChangedText(Object total) => "The new total is ${total}. Do you want to continue at the new price?";
+  static String m_feastOrderNumber(Object id) => "Order ${id}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -806,14 +811,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "readLess": MessageLookupByLibrary.simpleMessage("Show less"),
     "qidDetailsTitle": MessageLookupByLibrary.simpleMessage("ID card details"),
     "qidDetailsSubtitle": MessageLookupByLibrary.simpleMessage("Needed to check that you are eligible for the initiative"),
-    "qidFrontSide": MessageLookupByLibrary.simpleMessage("Front side"),
-    "qidBackSide": MessageLookupByLibrary.simpleMessage("Back side"),
     "qidPhotoHint": MessageLookupByLibrary.simpleMessage("Take or upload a photo"),
     "qidPhotoAdded": MessageLookupByLibrary.simpleMessage("Added · Change"),
     "qidPrivacyNote": MessageLookupByLibrary.simpleMessage("A clear photo of the whole card. The details are only used to check eligibility."),
     "qidLengthError": MessageLookupByLibrary.simpleMessage("The ID number must be 11 digits"),
     "missingQidNumber": MessageLookupByLibrary.simpleMessage("Enter the ID number"),
-    "missingQidPhotos": MessageLookupByLibrary.simpleMessage("Add photos of both sides of the ID"),
+    "missingQidPhoto": MessageLookupByLibrary.simpleMessage("Add a photo of the ID"),
     "increaseQuantity": MessageLookupByLibrary.simpleMessage("Increase quantity"),
     "decreaseQuantity": MessageLookupByLibrary.simpleMessage("Decrease quantity"),
     "continueToCheckout": MessageLookupByLibrary.simpleMessage("Continue to checkout"),
@@ -829,5 +832,35 @@ class MessageLookup extends MessageLookupByLibrary {
     "backToHome": MessageLookupByLibrary.simpleMessage("Back to home"),
     "splitOrdersTitle": m_splitOrdersTitle,
     "splitOrdersText": MessageLookupByLibrary.simpleMessage("Each order is delivered separately."),
+    "feastTag": MessageLookupByLibrary.simpleMessage("Feast"),
+    "feastsTitle": MessageLookupByLibrary.simpleMessage("Feasts"),
+    "feastsSubtitle": MessageLookupByLibrary.simpleMessage("Choose the lamb, then the kitchen"),
+    "priceFrom": MessageLookupByLibrary.simpleMessage("From"),
+    "chooseKitchen": MessageLookupByLibrary.simpleMessage("Choose the kitchen"),
+    "chooseKitchenHint": MessageLookupByLibrary.simpleMessage("Choose a kitchen to see its options and prices"),
+    "noFeastKitchens": MessageLookupByLibrary.simpleMessage("No kitchen is available for this lamb right now"),
+    "feastBasePrice": MessageLookupByLibrary.simpleMessage("Base price"),
+    "feastOptionsHint": MessageLookupByLibrary.simpleMessage("Choose every required option. Any option with a price is added to the base price."),
+    "feastTotalBreakdown": m_feastTotalBreakdown,
+    "chooseRequiredOptions": m_chooseRequiredOptions,
+    "wholeLambOneTray": MessageLookupByLibrary.simpleMessage("“No cutting” cooks the whole lamb on one tray"),
+    "feastItemName": m_feastItemName,
+    "feastKitchen": MessageLookupByLibrary.simpleMessage("Kitchen"),
+    "editFeastOptions": MessageLookupByLibrary.simpleMessage("Edit options"),
+    "saveFeastOptions": MessageLookupByLibrary.simpleMessage("Save changes"),
+    "feastOptionsTotal": MessageLookupByLibrary.simpleMessage("Feast options"),
+    "feastInCartTitle": MessageLookupByLibrary.simpleMessage("Your cart has a feast"),
+    "feastInCartText": MessageLookupByLibrary.simpleMessage("A feast is ordered on its own. Complete the feast order first, or empty the cart to add this product."),
+    "otherItemsInCartTitle": MessageLookupByLibrary.simpleMessage("Your cart has other products"),
+    "otherItemsInCartText": MessageLookupByLibrary.simpleMessage("A feast is ordered on its own. Complete your current order first, or empty the cart to add the feast."),
+    "goToTheCart": MessageLookupByLibrary.simpleMessage("Go to the cart"),
+    "clearCartAndAdd": MessageLookupByLibrary.simpleMessage("Empty the cart and add the product"),
+    "feastUnavailable": MessageLookupByLibrary.simpleMessage("These feast options are no longer available. Edit them or remove the feast."),
+    "feastOnlinePaymentOnly": MessageLookupByLibrary.simpleMessage("A feast is paid online only. Change the payment method."),
+    "feastPriceChangedTitle": MessageLookupByLibrary.simpleMessage("The feast price has changed"),
+    "feastPriceChangedText": m_feastPriceChangedText,
+    "continueAtNewPrice": MessageLookupByLibrary.simpleMessage("Continue"),
+    "feastReorderHint": MessageLookupByLibrary.simpleMessage("Same kitchen and options, at today's prices"),
+    "feastOrderNumber": m_feastOrderNumber,
   };
 }

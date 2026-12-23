@@ -30,6 +30,7 @@ import 'quantity_form_field.dart';
 import '../../../../../../generated/l10n.dart';
 import '../../../../../common_widgets/submit_button.dart';
 import '../../../../cart/application/cart_service.dart';
+import '../../../../feast/presentation/cart_conflict_sheet/cart_conflict_sheet.dart';
 import '../item_details_controller.dart';
 
 enum FormType { variants, options, slotterFees, pickupPoint,product }
@@ -113,15 +114,17 @@ class AddToCartWidget extends StatelessWidget {
       return null;
     }
 
-    return () => _onSubmitPressed(ref);
+    return () => _onSubmitPressed(context, ref);
   }
 
-  void _onSubmitPressed(WidgetRef ref) {
+  Future<void> _onSubmitPressed(BuildContext context, WidgetRef ref) async {
     if (ref.read(canVibrateProvider).requireValue) {
       Vibrate.feedback(FeedbackType.heavy);
     }
 
     if (attributesFormKey.currentState?.validate() ?? true) {
+      if (!await confirmCartAccepts(context, ref, isFeast: false)) return;
+      if (!context.mounted) return;
       _addToCart(ref: ref, attributionToken: attributionToken);
     } else {
       onInvalidForm(FormType.variants);

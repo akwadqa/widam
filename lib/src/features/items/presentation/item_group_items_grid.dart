@@ -14,8 +14,16 @@ import '../../item_groups/presentation/item_groups_body/sub_item_groups_list/sub
 import '../application/item_group_items_controller.dart';
 
 class ItemGroupItemsGrid extends ConsumerWidget {
-  const ItemGroupItemsGrid({super.key, this.childAspectRatio = 0.49});
+  const ItemGroupItemsGrid({
+    super.key,
+    this.childAspectRatio = 0.49,
+    this.spacing = 8,
+    this.padding =
+        const EdgeInsetsDirectional.only(start: 8.0, bottom: 8.0, end: 10.0),
+  });
   final double childAspectRatio;
+  final double spacing;
+  final EdgeInsetsGeometry padding;
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     ref.listen(itemGroupItemsControllerProvider, (previous, next) {
@@ -71,6 +79,8 @@ class ItemGroupItemsGrid extends ConsumerWidget {
           child: ItemsGrid(
             items: data.items,
             childAspectRatio: childAspectRatio,
+            spacing: spacing,
+            padding: padding,
           ),
         );
       },

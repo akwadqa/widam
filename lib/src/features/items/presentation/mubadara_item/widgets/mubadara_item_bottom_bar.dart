@@ -9,6 +9,7 @@ import '../../../../../routing/app_router.gr.dart';
 import '../../../../../theme/app_colors.dart';
 import '../../../../../theme/app_text_styles.dart';
 import '../../../../auth/application/user_data_provider.dart';
+import '../../../../feast/presentation/cart_conflict_sheet/cart_conflict_sheet.dart';
 import '../../../../mubadara_pickup/presentation/mubadara_checkout/widgets/mubadara_checkout_bottom_bar.dart';
 import '../../../domain/item_details/item_details.dart';
 import '../../item_details/item_details_body/pickup_points_form_field/selected_pickup_point_controller.dart';
@@ -46,12 +47,12 @@ class MubadaraItemBottomBar extends ConsumerWidget {
     }
     if (item.requiresQid) {
       if (!state.isQidComplete) return s.missingQidNumber;
-      if (!state.hasQidPhotos) return s.missingQidPhotos;
+      if (state.qidPhoto == null) return s.missingQidPhoto;
     }
     return null;
   }
 
-  void _onAddToCart(BuildContext context, WidgetRef ref) {
+  Future<void> _onAddToCart(BuildContext context, WidgetRef ref) async {
     if (ref.read(userDataProvider) == null) {
       context.pushRoute(const LoginScreen());
       return;
@@ -62,6 +63,8 @@ class MubadaraItemBottomBar extends ConsumerWidget {
           duration: const Duration(milliseconds: 300));
       return;
     }
+    if (!await confirmCartAccepts(context, ref, isFeast: false)) return;
+    if (!context.mounted) return;
     if (ref.read(canVibrateProvider).value ?? false) {
       Vibrate.feedback(FeedbackType.heavy);
     }

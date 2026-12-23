@@ -29,6 +29,11 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m_includingFee(Object fee) => "شامل ${fee}";
   static String m_chooseOption(Object option) => "اختر ${option}";
   static String m_splitOrdersTitle(Object count) => "تم تقسيم مشترياتك إلى ${count} طلبات";
+  static String m_feastTotalBreakdown(Object base, Object options, Object quantity) => "(الأساسي ${base} + الخيارات ${options}) × ${quantity}";
+  static String m_chooseRequiredOptions(Object selected, Object total) => "اختر الخيارات المطلوبة (${selected} من ${total})";
+  static String m_feastItemName(Object name) => "وليمة ${name}";
+  static String m_feastPriceChangedText(Object total) => "الإجمالي الجديد ${total}. هل تريد المتابعة بالسعر الجديد؟";
+  static String m_feastOrderNumber(Object id) => "طلب ${id}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -759,14 +764,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "readLess": MessageLookupByLibrary.simpleMessage("عرض أقل"),
     "qidDetailsTitle": MessageLookupByLibrary.simpleMessage("بيانات البطاقة الشخصية"),
     "qidDetailsSubtitle": MessageLookupByLibrary.simpleMessage("مطلوبة للتحقق من أهليتك للمبادرة"),
-    "qidFrontSide": MessageLookupByLibrary.simpleMessage("الوجه الأمامي"),
-    "qidBackSide": MessageLookupByLibrary.simpleMessage("الوجه الخلفي"),
     "qidPhotoHint": MessageLookupByLibrary.simpleMessage("تصوير أو رفع صورة"),
     "qidPhotoAdded": MessageLookupByLibrary.simpleMessage("تم الرفع · تغيير"),
     "qidPrivacyNote": MessageLookupByLibrary.simpleMessage("صورة واضحة لكامل البطاقة. تُستخدم البيانات للتحقق من الأهلية فقط."),
     "qidLengthError": MessageLookupByLibrary.simpleMessage("رقم البطاقة الشخصية يجب أن يتكون من 11 رقماً"),
     "missingQidNumber": MessageLookupByLibrary.simpleMessage("أدخل رقم البطاقة الشخصية"),
-    "missingQidPhotos": MessageLookupByLibrary.simpleMessage("ارفع صورة البطاقة من الجهتين"),
+    "missingQidPhoto": MessageLookupByLibrary.simpleMessage("ارفع صورة البطاقة"),
     "increaseQuantity": MessageLookupByLibrary.simpleMessage("زيادة الكمية"),
     "decreaseQuantity": MessageLookupByLibrary.simpleMessage("إنقاص الكمية"),
     "continueToCheckout": MessageLookupByLibrary.simpleMessage("متابعة إلى الدفع"),
@@ -782,5 +785,35 @@ class MessageLookup extends MessageLookupByLibrary {
     "backToHome": MessageLookupByLibrary.simpleMessage("العودة للرئيسية"),
     "splitOrdersTitle": m_splitOrdersTitle,
     "splitOrdersText": MessageLookupByLibrary.simpleMessage("يصلك كل طلب على حدة."),
+    "feastTag": MessageLookupByLibrary.simpleMessage("وليمة"),
+    "feastsTitle": MessageLookupByLibrary.simpleMessage("الولائم"),
+    "feastsSubtitle": MessageLookupByLibrary.simpleMessage("اختر الخروف، ثم المطبخ"),
+    "priceFrom": MessageLookupByLibrary.simpleMessage("من"),
+    "chooseKitchen": MessageLookupByLibrary.simpleMessage("اختر المطبخ"),
+    "chooseKitchenHint": MessageLookupByLibrary.simpleMessage("اختر مطبخاً لعرض خياراته وأسعاره"),
+    "noFeastKitchens": MessageLookupByLibrary.simpleMessage("لا يوجد مطبخ متاح لهذا الخروف حالياً"),
+    "feastBasePrice": MessageLookupByLibrary.simpleMessage("السعر الأساسي"),
+    "feastOptionsHint": MessageLookupByLibrary.simpleMessage("اختر كل الخيارات المطلوبة. أي خيار عليه سعر يُضاف للسعر الأساسي."),
+    "feastTotalBreakdown": m_feastTotalBreakdown,
+    "chooseRequiredOptions": m_chooseRequiredOptions,
+    "wholeLambOneTray": MessageLookupByLibrary.simpleMessage("«بدون تقطيع» يُطبخ الخروف كاملاً في صينية واحدة"),
+    "feastItemName": m_feastItemName,
+    "feastKitchen": MessageLookupByLibrary.simpleMessage("المطبخ"),
+    "editFeastOptions": MessageLookupByLibrary.simpleMessage("تعديل الخيارات"),
+    "saveFeastOptions": MessageLookupByLibrary.simpleMessage("حفظ التعديلات"),
+    "feastOptionsTotal": MessageLookupByLibrary.simpleMessage("خيارات الوليمة"),
+    "feastInCartTitle": MessageLookupByLibrary.simpleMessage("سلتك فيها وليمة"),
+    "feastInCartText": MessageLookupByLibrary.simpleMessage("الوليمة تُطلب وحدها. أكمل طلب الوليمة أولاً، أو أفرغ السلة لإضافة هذا المنتج."),
+    "otherItemsInCartTitle": MessageLookupByLibrary.simpleMessage("سلتك فيها منتجات أخرى"),
+    "otherItemsInCartText": MessageLookupByLibrary.simpleMessage("الوليمة تُطلب وحدها. أكمل طلبك الحالي أولاً، أو أفرغ السلة لإضافة الوليمة."),
+    "goToTheCart": MessageLookupByLibrary.simpleMessage("الذهاب إلى السلة"),
+    "clearCartAndAdd": MessageLookupByLibrary.simpleMessage("إفراغ السلة وإضافة المنتج"),
+    "feastUnavailable": MessageLookupByLibrary.simpleMessage("خيارات الوليمة لم تعد متاحة. عدّلها أو احذف الوليمة."),
+    "feastOnlinePaymentOnly": MessageLookupByLibrary.simpleMessage("الوليمة تُدفع إلكترونياً فقط. غيّر طريقة الدفع."),
+    "feastPriceChangedTitle": MessageLookupByLibrary.simpleMessage("تغيّر سعر الوليمة"),
+    "feastPriceChangedText": m_feastPriceChangedText,
+    "continueAtNewPrice": MessageLookupByLibrary.simpleMessage("متابعة"),
+    "feastReorderHint": MessageLookupByLibrary.simpleMessage("بنفس المطبخ والخيارات، وبأسعار اليوم"),
+    "feastOrderNumber": m_feastOrderNumber,
   };
 }

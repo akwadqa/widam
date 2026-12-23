@@ -8,6 +8,7 @@ import 'package:widam/src/common_widgets/fade_circle_loading_indicator.dart';
 import 'package:widam/src/routing/app_router.gr.dart';
 
 import '../../data/udhiya_coupons_repository.dart';
+import '../widgets/coupon_page.dart';
 import '../widgets/coupon_qr_image.dart';
 import '../widgets/coupon_status_label.dart';
 
@@ -17,9 +18,9 @@ class UdhiyaCouponsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-        appBar: AppBar(title: Text(S.of(context).coupons)),
-        body: Consumer(builder: (context, ref, _) {
+    return CouponPage(
+        title: S.of(context).coupons,
+        child: Consumer(builder: (context, ref, _) {
           final couponsAsync = ref.watch(udhiyaCouponsProvider);
           return couponsAsync.when(
               data: (coupons) {
@@ -32,6 +33,9 @@ class UdhiyaCouponsScreen extends StatelessWidget {
                     itemCount: coupons.length,
                     itemBuilder: (context, index) {
                       final coupon = coupons[index];
+                      final pickupTime =
+                          coupon.pickupDetails.pickupTimeSlot?.timeFormatted;
+                      final pickupDate = coupon.pickupDetails.pickupDate?.date;
                       return GestureDetector(
                         onTap: (){
                           context.pushRoute(
@@ -53,17 +57,17 @@ class UdhiyaCouponsScreen extends StatelessWidget {
                                     style: const TextStyle(
                                         fontWeight: FontWeight.bold,
                                         color: Colors.black)),
-                                const SizedBox(height: 10),
-                                Row(
-                                  children: [
-                                    Assets.icons.clockIcon.svg(height: 14),
-                                    const SizedBox(width: 4),
-                                    Text(
-                                        coupon.pickupDetails.pickupTimeSlot
-                                            .timeFormatted,
-                                        style: const TextStyle(fontSize: 12)),
-                                  ],
-                                ),
+                                if (pickupTime != null) ...[
+                                  const SizedBox(height: 10),
+                                  Row(
+                                    children: [
+                                      Assets.icons.clockIcon.svg(height: 14),
+                                      const SizedBox(width: 4),
+                                      Text(pickupTime,
+                                          style: const TextStyle(fontSize: 12)),
+                                    ],
+                                  ),
+                                ],
                               ],
                             ),
                             const Spacer(flex: 3),
@@ -71,8 +75,10 @@ class UdhiyaCouponsScreen extends StatelessWidget {
                               crossAxisAlignment: CrossAxisAlignment.end,
                               children: [
                                 CouponStatusLabel(status: coupon.status),
-                                const SizedBox(height: 10),
-                                Text(coupon.pickupDetails.pickupDate.date),
+                                if (pickupDate != null) ...[
+                                  const SizedBox(height: 10),
+                                  Text(pickupDate),
+                                ],
                                 TextButton(
                                     style: TextButton.styleFrom(
                                         textStyle: const TextStyle(

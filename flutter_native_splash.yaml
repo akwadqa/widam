@@ -12,6 +12,9 @@ flutter_native_splash:
   # size of the app. Only one parameter can be used, color and background_image cannot both be set.
   #color: "#42a5f5"
   background_image: "assets/splash/splash.png"
+  # Android is maintained by hand in android/app/src/main/res (white background,
+  # splash_icon for Android 12+, splash_logo below it), so it is not generated.
+  android: false
 
   # Optional parameters are listed below.  To enable a parameter, uncomment the line by removing
   # the leading # character.

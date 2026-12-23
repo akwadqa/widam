@@ -12,6 +12,7 @@ abstract class CartContent with _$CartContent {
     required DeliveryType? expressDelivery,
     required DeliveryType? preOrderDelivery,
     required DeliveryType? pickupDelivery,
+    DeliveryType? feastDelivery,
   }) = _CartContent;
 
   factory CartContent.fromJson(Map<String, dynamic> json) =>

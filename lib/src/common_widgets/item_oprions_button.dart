@@ -19,7 +19,8 @@ class ItemOprionsButton extends ConsumerWidget {
           itemId: item.websiteItemId,
           itemType: item.websiteItemType,
           isMubadara: item.isMubadara,
-          mubadaraId: item.mubadaraId),
+          mubadaraId: item.mubadaraId,
+          isFeastItem: item.isFeastItem),
       child: Padding(
         padding: const EdgeInsets.all(8.0),
         child: Assets.icons.optionsIcon.svg(),

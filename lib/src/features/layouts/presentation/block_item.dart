@@ -8,6 +8,7 @@ import 'block_data_item.dart';
 import 'categories/categories_block_view.dart';
 import 'category_circles/category_circles_block_view.dart';
 import 'category_tiles/category_tiles_block_view.dart';
+import 'featured_item_group/featured_item_group_block_view.dart';
 import 'mubadara/mubadara_block_view.dart';
 import 'utils/block_background.dart';
 import 'widgets/block_section_header.dart';
@@ -52,15 +53,13 @@ class BlockItem extends StatelessWidget {
       return MubadaraBlockView(block: block);
     }
     if (block.blockType == BlockTypes.featuredItemGroup) {
-      return CategoryCirclesBlockView(block: block);
+      return FeaturedItemGroupBlockView(block: block);
     }
     if (_isNamedSquareItemGroups) {
       // TODO(category-tiles): the API has no field that tells these designs
       // apart, so they are picked from the data: "Meat corner" is the only
-      // one with a title icon. "Latest products" is sent as a "Featured Item
-      // Group" from now on; the white background check below keeps the
-      // servers that still send it as an "Item Group" working, remove it
-      // once they all moved.
+      // one with a title icon, and "Latest products" the only one with a
+      // white item background.
       if (block.icon != null) return CategoryTilesBlockView(block: block);
       if (_hasWhiteItemBackground) {
         return CategoryCirclesBlockView(block: block);
@@ -68,11 +67,10 @@ class BlockItem extends StatelessWidget {
       return CategoriesBlockView(block: block);
     }
     final backgroundColor = AppColors.hexToColor(block.background);
-    // The carousel adds its own side margins; stacked banners do not.
+    // Banner lists add their own side margins; a single wide banner does not.
     final isBannerCarousel = block.blockType == BlockTypes.banner &&
-        block.bannerView == BannerViewType.horizontal &&
-        block.data is List &&
-        block.data.length > 1;
+        (block.bannerView == BannerViewType.vertical ||
+            (block.data is List && block.data.length > 1));
     final withoutHorizontalPadding = block.viewType == 'Circle' ||
         block.viewType == 'Horizontal Scroll' ||
         block.blockType == BlockTypes.item;

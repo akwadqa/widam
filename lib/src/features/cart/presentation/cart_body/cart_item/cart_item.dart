@@ -10,11 +10,13 @@ import '../../../../../global_providers/global_providers.dart';
 import '../../../../../theme/app_colors.dart';
 import '../../../../../theme/app_text_styles.dart';
 import '../../../../../utils/amount_format.dart';
+import '../../../../feast/presentation/feast_cart_item/feast_cart_item.dart';
 import '../../../../items/domain/item_details/item_details.dart';
 import '../../../application/cart_service.dart';
 import '../../add_to_cart_button/quantity_controller.dart';
 import '../../utils/cart_amounts.dart';
 import '../widgets/mubadara_tag.dart';
+import 'cart_item_delete_button.dart';
 import 'cart_item_quantity.dart';
 
 class CartItemsList extends StatelessWidget {
@@ -49,7 +51,9 @@ class CartItem extends StatelessWidget {
         updateCartProvider.overrideWith(() => UpdateCart()),
         quantityControllerProvider,
       ],
-      child: _CartItemCard(item: itemDetails),
+      child: itemDetails.feast != null
+          ? FeastCartItem(item: itemDetails)
+          : _CartItemCard(item: itemDetails),
     );
   }
 }
@@ -147,7 +151,7 @@ class _CartItemCard extends ConsumerWidget {
                       ),
                     ),
                     const SizedBox(width: 8),
-                    _DeleteButton(
+                    CartItemDeleteButton(
                       onPressed: isUpdating
                           ? null
                           : () {
@@ -229,34 +233,6 @@ class _CartItemCard extends ConsumerWidget {
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _DeleteButton extends StatelessWidget {
-  const _DeleteButton({required this.onPressed});
-
-  final VoidCallback? onPressed;
-
-  static const double _size = 32;
-
-  @override
-  Widget build(BuildContext context) {
-    return Tooltip(
-      message: S.of(context).removeFromCart,
-      child: Material(
-        color: AppColors.lightRose,
-        shape: const CircleBorder(),
-        child: InkWell(
-          customBorder: const CircleBorder(),
-          onTap: onPressed,
-          child: const SizedBox.square(
-            dimension: _size,
-            child: Icon(Icons.delete_outline_rounded,
-                size: 18, color: AppColors.crimson),
-          ),
-        ),
       ),
     );
   }

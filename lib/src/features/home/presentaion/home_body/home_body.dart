@@ -19,6 +19,8 @@ class HomeBody extends ConsumerWidget {
   /// Content fades out over this height under the header while scrolling.
   static const double _topFadeHeight = 14;
 
+  static const int _cartTabIndex = 3;
+
   static Shader _topFadeShader(Rect bounds) {
     final fadeEnd = bounds.height == 0
         ? 0.0
@@ -42,6 +44,9 @@ class HomeBody extends ConsumerWidget {
           break;
         case GoToHome():
           context.tabsRouter.setActiveIndex(0);
+          break;
+        case GoToCart():
+          context.tabsRouter.setActiveIndex(_cartTabIndex);
           break;
         case ShowCartDialog():
           Future.delayed(const Duration(milliseconds: 300), () {

@@ -90,6 +90,23 @@ class UpdateCart extends _$UpdateCart {
     }
   }
 
+  Future<bool> deleteFeastLine({required String itemId, String? row}) async {
+    final cartRepository = ref.read(cartRepositoryProvider);
+    final cartController = ref.read(cartControllerProvider.notifier);
+    final warehouseId = ref.read(localLocationInfoProvider).warehouseId;
+    state = const AsyncLoading();
+    try {
+      final cart = await cartRepository.updateFeastLine(
+          itemId: itemId, quantity: 0, row: row, warehouseId: warehouseId);
+      cartController.updateCart(cart);
+      if (ref.mounted) state = const AsyncData(null);
+      return true;
+    } catch (e, st) {
+      if (ref.mounted) state = AsyncError(e, st);
+      return false;
+    }
+  }
+
   void refreshCart() {
     ref.invalidate(cartControllerProvider);
   }
@@ -129,6 +146,7 @@ List<DeliveryType> getAllDeliveryTypes(dynamic cartContent) {
       if (cartContent.preOrderDelivery != null) cartContent.preOrderDelivery!,
       if (cartContent.expressDelivery != null) cartContent.expressDelivery!,
       if (cartContent.pickupDelivery != null) cartContent.pickupDelivery!,
+      if (cartContent.feastDelivery != null) cartContent.feastDelivery!,
     ];
   } else if (cartContent is List<Pickup>) {
     return cartContent.map((p) => p.toDeliveryType()).nonNulls.toList();
@@ -192,6 +210,11 @@ bool isInCart(Ref ref, String itemId) {
                     .any((item) => item.websiteItemId == itemId)) {
               return true;
             }
+
+            final feastItems = content.feastDelivery?.websiteItems ?? const [];
+            if (feastItems.any((item) => item.websiteItemId == itemId)) {
+              return true;
+            }
           }
           return false;
         },
@@ -248,6 +271,9 @@ int _getItemQuantityInCart(Cart cart, String itemId) {
   }
   if (cart.cartContent.pickupDelivery != null) {
     addItemQuantity(cart.cartContent.pickupDelivery!.websiteItems);
+  }
+  if (cart.cartContent.feastDelivery != null) {
+    addItemQuantity(cart.cartContent.feastDelivery!.websiteItems);
   }
 
   return count;

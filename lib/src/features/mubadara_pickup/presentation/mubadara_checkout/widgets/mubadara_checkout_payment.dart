@@ -34,7 +34,10 @@ class MubadaraCheckoutPayment extends ConsumerWidget {
         await showAdaptiveModalBottomSheet<(bool, String, String?)?>(
       context: context,
       builder: (_) => PaymentMethodSelector(
-        isMubadara: true,
+        // Pickup also lists cash while the online-only rule is suspended for
+        // testing. Restore `isMubadara: true` before release.
+        // isMubadara: true,
+        isMubadara: !(cart.fulfilment?.isPickup ?? false),
         selectedPaymentMethodId: cart.paymentMethod?.paymentMethodId,
         selectedPaymentTokenId: cart.savedCard?.paymentTokenId,
         hasMoreDeliveryMethods: false,
@@ -58,10 +61,11 @@ class MubadaraCheckoutPayment extends ConsumerWidget {
     final label = cardNumber != null && cardNumber.length >= _cardDigitsShown
         ? '${S.of(context).cardEndingIn} ${cardNumber.substring(cardNumber.length - _cardDigitsShown)}'
         : paymentMethod?.title ?? S.of(context).addAPaymentMethod;
-    final isFulfilmentPickup = cart.fulfilment?.isPickup ?? false;
+    // Suspended with the online-only rule above.
+    // final isFulfilmentPickup = cart.fulfilment?.isPickup ?? false;
     return MubadaraCheckoutSection(
       title: S.of(context).paymentMethod,
-      subtitle: isFulfilmentPickup ? S.of(context).pickupPaidOnline : null,
+      // subtitle: isFulfilmentPickup ? S.of(context).pickupPaidOnline : null,
       isRequired: paymentMethod == null,
       trailing: paymentMethod != null
           ? MubadaraCheckoutPillButton(

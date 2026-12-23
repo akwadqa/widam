@@ -6,9 +6,12 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:widam/src/features/layouts/data/layouts_repository.dart';
 import 'package:widam/src/features/layouts/domain/block.dart';
 import 'package:widam/src/global_providers/global_providers.dart';
+import 'package:widam/src/network/exception/dio_exceptions.dart';
+import '../../../../../generated/l10n.dart';
 import '../../../addresses/application/local_location_info.dart';
 
 import '../../../layouts/domain/banner/banner.dart';
+import '../../../notifications/application/notifications_service.dart';
 import '../../application/app_data_controller.dart';
 
 part 'app_initial_controller.g.dart';
@@ -44,6 +47,9 @@ class AppInitialController extends _$AppInitialController {
       }
       return GoHome();
     } else {
+      // Android shows one permission dialog at a time, and the location picker
+      // asks for the location permission.
+      await ref.read(notificationsServiceProvider).ready;
       return GoLocationSelector();
     }
   }
@@ -90,14 +96,25 @@ class AppInitialController extends _$AppInitialController {
   Future<void> setDefaultAddress(
       WidgetRef ref, String? geofenceId, String latitude, String longitude,
       [String? warehouseId]) async {
-    ref
-        .read(localLocationInfoProvider.notifier)
-        .setLocalLocationInfo(latitude, longitude, warehouseId);
-        ref
-        .read(localGeofenceIdProvider.notifier)
-        .setLocalGeofenceId(geofenceId);
-    await ref.read(appDataControllerProvider.future);
-    state = AsyncData(GoHome());
+    final locationNotifier = ref.read(localLocationInfoProvider.notifier);
+    final geofenceNotifier = ref.read(localGeofenceIdProvider.notifier);
+    await locationNotifier.setLocalLocationInfo(
+        latitude, longitude, warehouseId);
+    if (!this.ref.mounted) return;
+    if (geofenceId == null) {
+      state = AsyncError(
+          AppException(S.current.requestError), StackTrace.current);
+      return;
+    }
+    // Saving the geofence rebuilds this controller, which then loads the app
+    // data and the home layout with the saved geofence.
+    await geofenceNotifier.setLocalGeofenceId(geofenceId);
+  }
+
+  /// Loads everything again after a failed start.
+  void retry() {
+    ref.invalidate(appDataControllerProvider);
+    ref.invalidateSelf();
   }
 
   void goHome() {

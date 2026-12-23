@@ -22,7 +22,10 @@ abstract class SalesOrder with _$SalesOrder {
       required List<DeliveryCharge> deliveryCharges,
       required List<Item> items,
       required Address address,
-      required DeliveryTrip? deliveryTrip}) = _SalesOrder;
+      required DeliveryTrip? deliveryTrip,
+      int? isFeast,
+      double? feastCharges,
+      double? total}) = _SalesOrder;
 
   factory SalesOrder.fromJson(Map<String, dynamic> json) =>
       _$SalesOrderFromJson(json);

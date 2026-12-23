@@ -11,8 +11,7 @@ abstract class MubadaraItemState with _$MubadaraItemState {
 
   const factory MubadaraItemState({
     @Default('') String qid,
-    XFile? qidFront,
-    XFile? qidBack,
+    XFile? qidPhoto,
     @Default(AsyncData(null)) AsyncValue<void> addToCart,
   }) = _MubadaraItemState;
 
@@ -21,6 +20,4 @@ abstract class MubadaraItemState with _$MubadaraItemState {
   bool get isQidComplete => qid.length == qidLength;
 
   bool get hasQidError => qid.isNotEmpty && !isQidComplete;
-
-  bool get hasQidPhotos => qidFront != null && qidBack != null;
 }

@@ -5,6 +5,7 @@ import '../../../../../generated/l10n.dart';
 import '../../../../routing/app_router.gr.dart';
 import '../../../../theme/app_colors.dart';
 import '../../../../theme/app_text_styles.dart';
+import '../../../../utils/date_label.dart';
 import '../../../cart/domain/cart/fulfilment/fulfilment_collector.dart';
 import '../../../checkout/presentation/ordered_successfully_screen/widgets/order_details_card.dart';
 import '../../../checkout/presentation/ordered_successfully_screen/widgets/order_note_card.dart';
@@ -24,7 +25,10 @@ class MubadaraPickupConfirmation extends StatelessWidget {
     final collectorType = collector?.collectorType;
     final dateFormatted = summary.dateFormatted;
     final timeFormatted = summary.timeFormatted;
-    final slot = [dateFormatted, timeFormatted].nonNulls.join(' · ');
+    final slot = [
+      if (dateFormatted != null) shortMonthLabel(dateFormatted),
+      timeFormatted,
+    ].nonNulls.join(' · ');
     final rows = [
       OrderDetailsRow(label: s.fulfilmentMethod, value: s.fulfilmentPickup),
       if (summary.pickupPointName case final name?)

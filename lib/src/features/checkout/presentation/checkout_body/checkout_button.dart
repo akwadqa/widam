@@ -15,10 +15,12 @@ import 'package:widam/src/global_providers/global_providers.dart';
 import '../../../../common_widgets/banner/app_banner_dialog.dart';
 import '../../../../common_widgets/fade_circle_loading_indicator.dart';
 import '../../../../common_widgets/forward_submit_button.dart';
+import '../../../../utils/amount_format.dart';
 import '../../../../utils/utils.dart';
 import '../../../cart/domain/cart/cart.dart';
 import '../../../cart/domain/cart/cart_content.dart';
 import '../../../../network/exception/dio_exceptions.dart';
+import '../../../feast/domain/feast_order_errors.dart';
 import '../../../mubadara_pickup/domain/mubadara_pickup_summary.dart';
 import '../../../mubadara_pickup/presentation/utils/mubadara_pickup_errors.dart';
 import '../../../sales_orders/data/sales_orders_repository.dart';
@@ -159,7 +161,7 @@ class _CheckoutButtonState extends ConsumerState<CheckoutButton> {
                 if (widget.cart.cartContent is CartContent) {
                   final cartContent = widget.cart.cartContent as CartContent;
                   if (hasUnavailableItems(cartContent)) {
-                    showUnAvailableItems(context);
+                    showUnAvailableItems(context, cartContent);
                   } else {
                     ref
                         .read(placeOrderControllerProvider.notifier)
@@ -275,6 +277,15 @@ class _CheckoutButtonState extends ConsumerState<CheckoutButton> {
   void _handleOrderError(
       BuildContext context, Object error, StackTrace? stackTrace) {
     final s = S.of(context);
+    if (FeastPriceChange.fromError(error) case final change?) {
+      _confirmPriceChange(context, change);
+      return;
+    }
+    if (invalidFeastLinesMessage(error) case final message?) {
+      showAppBannerDialog(context, message, stackTrace);
+      ref.read(updateCartProvider.notifier).refreshCart();
+      return;
+    }
     final isRejectedAfterPayment = error is ApiException &&
         error.errorData?['order_rejected'] == 1;
     final message = isRejectedAfterPayment
@@ -282,6 +293,37 @@ class _CheckoutButtonState extends ConsumerState<CheckoutButton> {
         : localizedPickupErrorMessage(error, s);
     showAppBannerDialog(context, message, stackTrace);
     widget.onOrderError?.call(error);
+  }
+
+  /// The feast costs more or less than in the cart: the order is placed again
+  /// only when the customer accepts the new total.
+  Future<void> _confirmPriceChange(
+      BuildContext context, FeastPriceChange change) async {
+    final s = S.of(context);
+    final isAccepted = await showAdaptiveDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog.adaptive(
+        title: Text(s.feastPriceChangedTitle),
+        content: Text(s.feastPriceChangedText(
+            formatPrice(change.grandTotal, widget.cart.currency, s))),
+        actions: [
+          TextButton(
+              onPressed: () => Navigator.of(context).pop(false),
+              child: Text(s.cancel)),
+          TextButton(
+              onPressed: () => Navigator.of(context).pop(true),
+              child: Text(s.continueAtNewPrice)),
+        ],
+      ),
+    );
+    if (!mounted) return;
+    if (isAccepted ?? false) {
+      ref
+          .read(placeOrderControllerProvider.notifier)
+          .placeOrder(widget.cart.quotationId, confirmPriceChange: true);
+    } else {
+      ref.read(updateCartProvider.notifier).refreshCart();
+    }
   }
 
   void _handlePaymentFailed(BuildContext context, [PaymentResult? result]) {

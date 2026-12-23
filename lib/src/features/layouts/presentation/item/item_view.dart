@@ -213,6 +213,7 @@ class ItemsCircleHorizontalGrid extends ConsumerWidget {
                 itemType: item.websiteItemType,
                 isMubadara: item.isMubadara,
                 mubadaraId: item.mubadaraId,
+                isFeastItem: item.isFeastItem,
                 attributionToken: attributionToken,
               );
             },
@@ -297,6 +298,7 @@ class ItemGridItem extends ConsumerWidget {
                       insideBottomSheet != null ? "V" : item!.websiteItemType,
                   isMubadara: item!.isMubadara,
                   mubadaraId: item!.mubadaraId,
+                  isFeastItem: item!.isFeastItem,
                   attributionToken: null,
                 );
               }
@@ -371,6 +373,7 @@ class ItemsHorizontalListItem extends ConsumerWidget {
                 itemType: item.websiteItemType,
                 isMubadara: item.isMubadara,
                 mubadaraId: item.mubadaraId,
+                isFeastItem: item.isFeastItem,
                 attributionToken: attributionToken,
               );
             },

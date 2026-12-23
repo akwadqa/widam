@@ -22,6 +22,7 @@ class AppRouter extends RootStackRouter {
     AutoRoute(page: RegisterScreen.page),
     AutoRoute(page: SubscriptionScreen.page),
     AutoRoute(page: ItemDetailsScreen.page),
+    AutoRoute(page: FeastItemScreen.page),
     AutoRoute(page: EditProfileScreen.page),
     AutoRoute(page: AddressesScreen.page),
     AutoRoute(page: AddEditAddressScreen.page),

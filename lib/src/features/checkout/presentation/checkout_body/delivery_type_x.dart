@@ -9,6 +9,8 @@ extension DeliveryTypeX on DeliveryType {
 
   bool get isUdhiya => websiteItems.firstOrNull?.isUdhiyaItem == 1;
 
+  bool get isFeast => websiteItems.any((item) => item.feast != null);
+
   /// The point to send along with a new slot, if the group has one.
   String? get slotPickupPointId => isPickup || isUdhiya ? pickupPointId : null;
 }
@@ -19,7 +21,8 @@ bool isDeliverySlotMissing(Cart cart) {
   if (content is! CartContent) return false;
   return [
     content.normalDelivery,
-    content.preOrderDelivery
+    content.preOrderDelivery,
+    content.feastDelivery,
   ].nonNulls.any((type) =>
       !type.isExpress && (type.deliveryDate == null || type.timeSlot == null));
 }

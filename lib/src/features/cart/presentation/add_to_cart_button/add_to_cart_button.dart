@@ -12,6 +12,7 @@ import '../../../../common_widgets/fade_circle_loading_indicator.dart';
 import '../../../../theme/app_colors.dart';
 
 import '../../../../../gen/assets.gen.dart';
+import '../../../feast/presentation/cart_conflict_sheet/cart_conflict_sheet.dart';
 import '../../../items/presentation/item_card/circle_button.dart';
 import '../../application/cart_service.dart';
 
@@ -258,6 +259,8 @@ class _AddToCartButtonState extends ConsumerState<AddToCartButton> {
 
   Future<void> _handleInitialAddButtonTap() async {
     _heavyFeedback();
+    if (!await confirmCartAccepts(context, ref, isFeast: false)) return;
+    if (!mounted) return;
     setState(() {
       _isExpanded = true;
     });

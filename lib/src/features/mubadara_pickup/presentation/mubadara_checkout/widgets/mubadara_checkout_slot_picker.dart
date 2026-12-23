@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../../../generated/l10n.dart';
 import '../../../../../theme/app_colors.dart';
 import '../../../../../theme/app_text_styles.dart';
+import '../../../../../utils/date_label.dart';
 
 class MubadaraCheckoutDateOption {
   const MubadaraCheckoutDateOption({
@@ -117,9 +118,9 @@ class _DateCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // "Tomorrow, 01 December" → "01 December" over "Tomorrow".
-    final parts = option.dateFormatted.split(',');
-    final day = parts.length > 1 ? parts.last.trim() : option.dateFormatted;
+    // "Tomorrow, 01 December" → "01 Dec" over "Tomorrow".
+    final parts = shortMonthLabel(option.dateFormatted).split(',');
+    final day = parts.last.trim();
     final label = parts.length > 1 ? parts.first.trim() : '';
     final foreground = isSelected
         ? Colors.white

@@ -23,6 +23,9 @@ class CartSummary extends StatelessWidget {
           OrderSummaryLine(
               label: s.slaughterAndCuttingFees,
               value: price(cart.slaughterFees)),
+        if (cart.totalFeastCharges case final charges? when charges > 0)
+          OrderSummaryLine(
+              label: s.feastOptionsTotal, value: price(charges)),
         OrderSummaryLine(label: s.deliveryOrPickup, value: s.decidedAtCheckout),
       ],
       total: price(cart.total),

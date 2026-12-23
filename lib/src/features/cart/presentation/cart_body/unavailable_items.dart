@@ -15,14 +15,9 @@ class UnavailableItems extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     ref.listen(cartControllerProvider, (previous, next) {
-      if ((next is AsyncData && next.asData?.value == null) ||
-          (next is AsyncData &&
-              !(hasUnavailableItems(
-                      next.asData?.value?.cartContent.normalDelivery) ||
-                  hasUnavailableItems(
-                      next.asData?.value?.cartContent.expressDelivery) ||
-                  hasUnavailableItems(
-                      next.asData?.value?.cartContent.pickupDelivery)))) {
+      if (next is! AsyncData) return;
+      final content = next.value?.cartContent;
+      if (content is! CartContent || !hasUnavailableItems(content)) {
         context.maybePop();
       }
     });

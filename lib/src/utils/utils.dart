@@ -20,6 +20,7 @@ import '../constants/keys.dart';
 import '../features/addresses/presentation/maps/validate_coordinates_banner/validate_coordinates_notifier.dart';
 import '../features/cart/domain/cart/cart.dart';
 import '../features/cart/presentation/cart_body/unavailable_items.dart';
+import '../features/feast/presentation/utils/open_feast_item.dart';
 import '../features/items/domain/item_details/item_details.dart';
 import '../features/items/presentation/item_details/item_details_body/item_details_content.dart';
 import '../routing/app_router.gr.dart';
@@ -147,8 +148,11 @@ void navigateToItemDetails(
     String? itemType,
     int? isMubadara,
     String? mubadaraId,
+    int? isFeastItem,
     String? attributionToken}) {
-  if (itemType == 'V' || isMubadara == 1) {
+  if (isFeastItem == 1) {
+    openFeastItem(context, itemId: itemId);
+  } else if (itemType == 'V' || isMubadara == 1) {
     context
         .pushRoute(ItemDetailsScreen(itemId: itemId, mubadaraId: mubadaraId));
   } else {
@@ -189,6 +193,11 @@ void _showItemDetailsSheet(
     {required ItemDetails item,
     required BuildContext context,
     String? attributionToken}) {
+  // Opened from a place that doesn't say the item is a feast, e.g. a banner.
+  if (item.isFeastItem == 1) {
+    openFeastItem(context, itemId: item.websiteItemId);
+    return;
+  }
   showAdaptiveModalBottomSheet(
       animationCurve: Curves.easeOutQuart,
       barrierColor: Colors.black38,
@@ -242,7 +251,12 @@ Future<void> pushItemGroupScreen(
   });
 }
 
-void showUnAvailableItems(BuildContext context) {
+void showUnAvailableItems(BuildContext context, CartContent cartContent) {
+  // The feast's own card in the cart offers to edit or remove it.
+  if (cartContent.feastDelivery != null) {
+    showAppBannerDialog(context, S.of(context).feastUnavailable);
+    return;
+  }
   showAdaptiveModalBottomSheet(
       context: context,
       builder: (context) {
@@ -261,7 +275,10 @@ bool hasUnavailableItems(CartContent? cartContent) {
               .any((element) => element.inStock == 0) ||
       cartContent.pickupDelivery != null &&
           cartContent.pickupDelivery!.websiteItems
-              .any((element) => element.inStock == 0);
+              .any((element) => element.inStock == 0) ||
+      cartContent.feastDelivery != null &&
+          cartContent.feastDelivery!.websiteItems.any((element) =>
+              element.inStock == 0 || (element.feast?.isUnavailable ?? false));
 }
 
 bool hasOnlyNormalDelivery(Cart cart) {

@@ -9,6 +9,7 @@ import 'package:widam/src/theme/app_colors.dart';
 
 import '../../../cart/domain/cart/fulfilment/fulfilment_collector.dart';
 import '../../data/udhiya_coupons_repository.dart';
+import '../widgets/coupon_page.dart';
 import '../widgets/coupon_qr_image.dart';
 import '../widgets/coupon_status_label.dart';
 
@@ -20,11 +21,9 @@ class UdhiyaCouponDetailsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(S.of(context).couponDetails),
-      ),
-      body: Center(
+    return CouponPage(
+      title: S.of(context).couponDetails,
+      child: Center(
         child: Consumer(
           builder: (context, ref, child) {
             final couponDetailsAsync =
@@ -35,6 +34,10 @@ class UdhiyaCouponDetailsScreen extends StatelessWidget {
                 final latitude = double.tryParse(coordinates?.latitude ?? '');
                 final longitude =
                     double.tryParse(coordinates?.longitude ?? '');
+                final pickupPoint = coupon.pickupDetails.pickupPoint;
+                final pickupDate = coupon.pickupDetails.pickupDate?.date;
+                final pickupTime =
+                    coupon.pickupDetails.pickupTimeSlot?.timeFormatted;
                 final hasQr =
                     coupon.qrCodeDataUri != null || coupon.qrCode != null;
                 final collector = coupon.collector;
@@ -95,21 +98,25 @@ class UdhiyaCouponDetailsScreen extends StatelessWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            _InfoRow(
-                              label: S.of(context).pickupLocation,
-                              value: coupon.pickupDetails.pickupPoint,
-                            ),
-                            const SizedBox(height: 10),
-                            _InfoRow(
-                              label: S.of(context).pickupDate,
-                              value: coupon.pickupDetails.pickupDate.date,
-                            ),
-                            const SizedBox(height: 10),
-                            _InfoRow(
-                              label: S.of(context).pickupTime,
-                              value: coupon
-                                  .pickupDetails.pickupTimeSlot.timeFormatted,
-                            ),
+                            if (pickupPoint != null)
+                              _InfoRow(
+                                label: S.of(context).pickupLocation,
+                                value: pickupPoint,
+                              ),
+                            if (pickupDate != null) ...[
+                              const SizedBox(height: 10),
+                              _InfoRow(
+                                label: S.of(context).pickupDate,
+                                value: pickupDate,
+                              ),
+                            ],
+                            if (pickupTime != null) ...[
+                              const SizedBox(height: 10),
+                              _InfoRow(
+                                label: S.of(context).pickupTime,
+                                value: pickupTime,
+                              ),
+                            ],
                             if (collector?.collectorType case final type?) ...[
                               const SizedBox(height: 10),
                               _InfoRow(
@@ -135,8 +142,7 @@ class UdhiyaCouponDetailsScreen extends StatelessWidget {
                               Center(
                                 child: ElevatedButton(
                                     onPressed: () => _launchMap(latitude,
-                                        longitude,
-                                        coupon.pickupDetails.pickupPoint),
+                                        longitude, pickupPoint ?? ''),
                                     child: Text(S.of(context).goToLocation)),
                               ),
                             ],

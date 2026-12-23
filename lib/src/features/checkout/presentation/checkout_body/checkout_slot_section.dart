@@ -45,7 +45,8 @@ class _CheckoutSlotSectionState extends ConsumerState<CheckoutSlotSection> {
         child: MubadaraCheckoutDeliverySlots(
           deliveryType: deliveryType,
           pickedDate: _pickedDate,
-          canUseOtherMethod: true,
+          // A feast has its kitchen's own slots only.
+          canUseOtherMethod: !deliveryType.isFeast,
           onDateTap: (date) => setState(() => _pickedDate = date),
           onSlotSelected: (date, timeSlotId) =>
               ref.read(updateCartProvider.notifier).updateCart(

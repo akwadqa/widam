@@ -3050,18 +3050,6 @@ abstract class AppLocalizations {
   /// **'Needed to check that you are eligible for the initiative'**
   String get qidDetailsSubtitle;
 
-  /// No description provided for @qidFrontSide.
-  ///
-  /// In en, this message translates to:
-  /// **'Front side'**
-  String get qidFrontSide;
-
-  /// No description provided for @qidBackSide.
-  ///
-  /// In en, this message translates to:
-  /// **'Back side'**
-  String get qidBackSide;
-
   /// No description provided for @qidPhotoHint.
   ///
   /// In en, this message translates to:
@@ -3092,11 +3080,11 @@ abstract class AppLocalizations {
   /// **'Enter the ID number'**
   String get missingQidNumber;
 
-  /// No description provided for @missingQidPhotos.
+  /// No description provided for @missingQidPhoto.
   ///
   /// In en, this message translates to:
-  /// **'Add photos of both sides of the ID'**
-  String get missingQidPhotos;
+  /// **'Add a photo of the ID'**
+  String get missingQidPhoto;
 
   /// No description provided for @increaseQuantity.
   ///
@@ -3187,6 +3175,186 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Each order is delivered separately.'**
   String get splitOrdersText;
+
+  /// No description provided for @feastTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Feast'**
+  String get feastTag;
+
+  /// No description provided for @feastsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Feasts'**
+  String get feastsTitle;
+
+  /// No description provided for @feastsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the lamb, then the kitchen'**
+  String get feastsSubtitle;
+
+  /// No description provided for @priceFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get priceFrom;
+
+  /// No description provided for @chooseKitchen.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the kitchen'**
+  String get chooseKitchen;
+
+  /// No description provided for @chooseKitchenHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a kitchen to see its options and prices'**
+  String get chooseKitchenHint;
+
+  /// No description provided for @noFeastKitchens.
+  ///
+  /// In en, this message translates to:
+  /// **'No kitchen is available for this lamb right now'**
+  String get noFeastKitchens;
+
+  /// No description provided for @feastBasePrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Base price'**
+  String get feastBasePrice;
+
+  /// No description provided for @feastOptionsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose every required option. Any option with a price is added to the base price.'**
+  String get feastOptionsHint;
+
+  /// No description provided for @feastTotalBreakdown.
+  ///
+  /// In en, this message translates to:
+  /// **'(Base {base} + options {options}) × {quantity}'**
+  String feastTotalBreakdown(Object base, Object options, Object quantity);
+
+  /// No description provided for @chooseRequiredOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the required options ({selected} of {total})'**
+  String chooseRequiredOptions(Object selected, Object total);
+
+  /// No description provided for @wholeLambOneTray.
+  ///
+  /// In en, this message translates to:
+  /// **'“No cutting” cooks the whole lamb on one tray'**
+  String get wholeLambOneTray;
+
+  /// No description provided for @feastItemName.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} feast'**
+  String feastItemName(Object name);
+
+  /// No description provided for @feastKitchen.
+  ///
+  /// In en, this message translates to:
+  /// **'Kitchen'**
+  String get feastKitchen;
+
+  /// No description provided for @editFeastOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit options'**
+  String get editFeastOptions;
+
+  /// No description provided for @saveFeastOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Save changes'**
+  String get saveFeastOptions;
+
+  /// No description provided for @feastOptionsTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Feast options'**
+  String get feastOptionsTotal;
+
+  /// No description provided for @feastInCartTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your cart has a feast'**
+  String get feastInCartTitle;
+
+  /// No description provided for @feastInCartText.
+  ///
+  /// In en, this message translates to:
+  /// **'A feast is ordered on its own. Complete the feast order first, or empty the cart to add this product.'**
+  String get feastInCartText;
+
+  /// No description provided for @otherItemsInCartTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your cart has other products'**
+  String get otherItemsInCartTitle;
+
+  /// No description provided for @otherItemsInCartText.
+  ///
+  /// In en, this message translates to:
+  /// **'A feast is ordered on its own. Complete your current order first, or empty the cart to add the feast.'**
+  String get otherItemsInCartText;
+
+  /// No description provided for @goToTheCart.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to the cart'**
+  String get goToTheCart;
+
+  /// No description provided for @clearCartAndAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Empty the cart and add the product'**
+  String get clearCartAndAdd;
+
+  /// No description provided for @feastUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'These feast options are no longer available. Edit them or remove the feast.'**
+  String get feastUnavailable;
+
+  /// No description provided for @feastOnlinePaymentOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'A feast is paid online only. Change the payment method.'**
+  String get feastOnlinePaymentOnly;
+
+  /// No description provided for @feastPriceChangedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The feast price has changed'**
+  String get feastPriceChangedTitle;
+
+  /// No description provided for @feastPriceChangedText.
+  ///
+  /// In en, this message translates to:
+  /// **'The new total is {total}. Do you want to continue at the new price?'**
+  String feastPriceChangedText(Object total);
+
+  /// No description provided for @continueAtNewPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get continueAtNewPrice;
+
+  /// No description provided for @feastReorderHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Same kitchen and options, at today\'s prices'**
+  String get feastReorderHint;
+
+  /// No description provided for @feastOrderNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Order {id}'**
+  String feastOrderNumber(Object id);
 }
 
 class _AppLocalizationsDelegate

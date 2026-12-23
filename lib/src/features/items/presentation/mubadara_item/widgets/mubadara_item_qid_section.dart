@@ -16,17 +16,15 @@ import '../mubadara_item_controller.dart';
 import '../mubadara_item_state.dart';
 import 'mubadara_item_check_badge.dart';
 
-/// The beneficiary's ID number and photos of both sides of the card.
+/// The beneficiary's ID number and the photo of the card.
 class MubadaraItemQidSection extends ConsumerWidget {
   const MubadaraItemQidSection({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final s = S.of(context);
-    final front = ref
-        .watch(mubadaraItemControllerProvider.select((state) => state.qidFront));
-    final back = ref
-        .watch(mubadaraItemControllerProvider.select((state) => state.qidBack));
+    final photo = ref
+        .watch(mubadaraItemControllerProvider.select((state) => state.qidPhoto));
     final controller = ref.read(mubadaraItemControllerProvider.notifier);
     return MubadaraCheckoutSection(
       title: s.qidDetailsTitle,
@@ -44,25 +42,7 @@ class MubadaraItemQidSection extends ConsumerWidget {
             const SizedBox(height: 14),
             _FieldLabel(label: s.qidPhoto),
             const SizedBox(height: 10),
-            Row(
-              children: [
-                Expanded(
-                  child: _PhotoBox(
-                    label: s.qidFrontSide,
-                    photo: front,
-                    onPicked: controller.setQidFront,
-                  ),
-                ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: _PhotoBox(
-                    label: s.qidBackSide,
-                    photo: back,
-                    onPicked: controller.setQidBack,
-                  ),
-                ),
-              ],
-            ),
+            _PhotoBox(photo: photo, onPicked: controller.setQidPhoto),
             const SizedBox(height: 10),
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -189,12 +169,10 @@ class _QidFieldState extends ConsumerState<_QidField> {
   }
 }
 
-/// One side of the card: a dashed box to add the photo, or the photo itself.
+/// The photo of the card: a dashed box to add the photo, or the photo itself.
 class _PhotoBox extends StatelessWidget {
-  const _PhotoBox(
-      {required this.label, required this.photo, required this.onPicked});
+  const _PhotoBox({required this.photo, required this.onPicked});
 
-  final String label;
   final XFile? photo;
   final ValueChanged<XFile> onPicked;
 
@@ -248,8 +226,8 @@ class _PhotoBox extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.all(10),
               child: photo == null
-                  ? _EmptyPhoto(label: label)
-                  : _AddedPhoto(label: label, photo: photo),
+                  ? const _EmptyPhoto()
+                  : _AddedPhoto(photo: photo),
             ),
           ),
         ),
@@ -259,9 +237,7 @@ class _PhotoBox extends StatelessWidget {
 }
 
 class _EmptyPhoto extends StatelessWidget {
-  const _EmptyPhoto({required this.label});
-
-  final String label;
+  const _EmptyPhoto();
 
   @override
   Widget build(BuildContext context) {
@@ -275,20 +251,17 @@ class _EmptyPhoto extends StatelessWidget {
           child: Icon(Icons.photo_camera_outlined,
               size: 22, color: AppColors.navyBlue),
         ),
-        Text(label,
-            style: AppTextStyles.bold13.copyWith(color: AppColors.navyBlue)),
         Text(S.of(context).qidPhotoHint,
             textAlign: TextAlign.center,
-            style: AppTextStyles.medium11.copyWith(color: AppColors.slateGray)),
+            style: AppTextStyles.bold13.copyWith(color: AppColors.navyBlue)),
       ],
     );
   }
 }
 
 class _AddedPhoto extends StatelessWidget {
-  const _AddedPhoto({required this.label, required this.photo});
+  const _AddedPhoto({required this.photo});
 
-  final String label;
   final XFile photo;
 
   @override
@@ -300,10 +273,8 @@ class _AddedPhoto extends StatelessWidget {
         ClipRRect(
           borderRadius: BorderRadius.circular(7),
           child: Image.file(File(photo.path),
-              width: 92, height: 56, cacheWidth: 276, fit: BoxFit.cover),
+              width: 126, height: 78, cacheWidth: 378, fit: BoxFit.cover),
         ),
-        Text(label,
-            style: AppTextStyles.bold12.copyWith(color: AppColors.navyBlue)),
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           spacing: 4,

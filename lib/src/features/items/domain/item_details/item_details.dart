@@ -1,6 +1,8 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:widam/src/features/items/domain/item_details/product_option.dart';
 import '../../../addresses/domain/address/warehouse.dart';
+import '../../../feast/domain/feast_line.dart';
+import '../../../feast/domain/feast_options.dart';
 import '../../../tags/domain/tag/tag.dart';
 import '../additional_image/additional_image.dart';
 import '../item_specification/item_specification.dart';
@@ -50,6 +52,16 @@ abstract class ItemDetails with _$ItemDetails {
       required int? isUdhiyaItem,
       required Warehouse? warehouse,
        @JsonKey(name: 'product_options')   required List<ProductOption>? productOptions,
+      int? isFeastItem,
+
+      /// The kitchens to choose from, on the item page.
+      FeastOptions? feastOptions,
+
+      /// What was chosen, on a cart line.
+      FeastLine? feast,
+
+      /// The price of the chosen options for one lamb, on a cart line.
+      double? feastCharge,
 
       }) = _ItemDetails;
 

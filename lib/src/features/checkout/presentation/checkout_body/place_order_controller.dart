@@ -16,7 +16,8 @@ class PlaceOrderController extends _$PlaceOrderController {
     return Initial();
   }
 
-  void placeOrder(String quatationId) {
+  /// [confirmPriceChange] accepts the new feast price the API asked about.
+  void placeOrder(String quatationId, {bool confirmPriceChange = false}) {
     final checkoutRepository = ref.watch(checkoutRepositoryProvider);
     final languageCode = ref.watch(currentLanguageProvider);
     final savedCardValue = ref.watch(savedCardValueControllerProvider);
@@ -24,7 +25,8 @@ class PlaceOrderController extends _$PlaceOrderController {
     state = const AsyncLoading();
     checkoutRepository
         .palceOrder(
-            quatationId, languageCode, savedCardValue ? 1 : 0, warehouseId)
+            quatationId, languageCode, savedCardValue ? 1 : 0, warehouseId,
+            confirmPriceChange)
         .then((value) {
       if (value is Order) {
         state = AsyncData(OrderPlaced(value));

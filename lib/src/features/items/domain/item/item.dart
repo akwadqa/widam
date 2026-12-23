@@ -26,7 +26,8 @@ abstract class Item with _$Item {
     required int inStock,
     required int? isMubadara,
     required String? mubadaraId,
-    required Warehouse? warehouse
+    required Warehouse? warehouse,
+    int? isFeastItem,
   }) = _Item;
 
   factory Item.fromJson(Map<String, dynamic> json) => _$ItemFromJson(json);

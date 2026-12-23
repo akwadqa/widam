@@ -145,6 +145,7 @@ class ItemContainer extends ConsumerWidget {
                         itemType: item.websiteItemType,
                         isMubadara: item.isMubadara,
                         mubadaraId: item.mubadaraId,
+                        isFeastItem: item.isFeastItem,
                         attributionToken: attributionToken,
                       ),
           child: Padding(

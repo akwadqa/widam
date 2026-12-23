@@ -15,24 +15,26 @@ import '../../../../routing/app_router.gr.dart';
 import '../../../../utils/utils.dart';
 import '../../domain/login_response.dart';
 import '../../../../common_widgets/app_header.dart';
+import '../auth_navigation.dart';
 import 'login_controller.dart';
 
 @RoutePage()
-class LoginScreen extends StatefulWidget {
+class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({super.key});
 
   @override
-  State<LoginScreen> createState() => _LoginScreenState();
+  ConsumerState<LoginScreen> createState() => _LoginScreenState();
 }
 
-class _LoginScreenState extends State<LoginScreen> {
+class _LoginScreenState extends ConsumerState<LoginScreen> {
   final _formKey = GlobalKey<FormState>();
   String? _mobile;
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-        body: SafeArea(
+    return AuthPopScope(
+        child: Scaffold(
+            body: SafeArea(
       left: false,
       right: false,
       bottom: false,
@@ -103,12 +105,12 @@ class _LoginScreenState extends State<LoginScreen> {
           ),
         ),
       ),
-    ));
+    )));
   }
 
   void _handleOtpResult(bool isUserExist) {
     if (isUserExist) {
-      context.router.popUntilRoot();
+      finishAuth(context, ref);
     } else {
       context.replaceRoute(RegisterScreen(mobileNumber: _mobile!));
     }

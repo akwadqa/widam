@@ -13,6 +13,10 @@ class GoToTabController extends _$GoToTabController {
     state = GoToHome();
   }
 
+  void goToCart() {
+    state = GoToCart();
+  }
+
   void showCartDialog() {
     state = ShowCartDialog();
   }
@@ -23,5 +27,7 @@ sealed class GoToTabState {}
 class Initial extends GoToTabState {}
 
 class GoToHome extends GoToTabState {}
+
+class GoToCart extends GoToTabState {}
 
 class ShowCartDialog extends GoToTabState {}

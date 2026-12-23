@@ -63,9 +63,15 @@ class OrderedSuccessfullyScreen extends StatelessWidget {
     String price(num amount) => formatPrice(amount, order.currency, s);
     final slaughterFees = order.websiteItems.fold<double>(
         0, (sum, item) => sum + item.slaughterFee * (item.qtyInCart ?? 0));
+    final feastCharges = order.websiteItems.fold<double>(
+        0, (sum, item) => sum + (item.feastCharge ?? 0) * (item.qtyInCart ?? 0));
     return [
       OrderDetailsRow(
-          label: s.subTotal, value: price(order.subTotal - slaughterFees)),
+          label: s.subTotal,
+          value: price(order.subTotal - slaughterFees - feastCharges)),
+      if (feastCharges > 0)
+        OrderDetailsRow(
+            label: s.feastOptionsTotal, value: price(feastCharges)),
       if (slaughterFees > 0)
         OrderDetailsRow(
             label: s.slaughterAndCuttingFees, value: price(slaughterFees)),

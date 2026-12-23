@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -12,7 +11,6 @@ import '../item_details/item_details_body/quantity_form_field.dart';
 import '../item_details/product_option_section.dart';
 import 'mubadara_item_state.dart';
 import 'utils/mubadara_item_details_x.dart';
-import 'utils/qid_photos_merger.dart';
 
 part 'mubadara_item_controller.g.dart';
 
@@ -23,9 +21,7 @@ class MubadaraItemController extends _$MubadaraItemController {
 
   void setQid(String qid) => state = state.copyWith(qid: qid);
 
-  void setQidFront(XFile photo) => state = state.copyWith(qidFront: photo);
-
-  void setQidBack(XFile photo) => state = state.copyWith(qidBack: photo);
+  void setQidPhoto(XFile photo) => state = state.copyWith(qidPhoto: photo);
 
   Future<void> addToCart(ItemDetails item, {String? attributionToken}) async {
     if (state.addToCart.isLoading) return;
@@ -33,23 +29,17 @@ class MubadaraItemController extends _$MubadaraItemController {
     final quantity = ref.read(quantityProvider);
     final pickupPointId = ref.read(selectedPickupPointControllerProvider);
     final enteredOptions = ref.read(productOptionsControllerProvider);
-    final front = state.qidFront;
-    final back = state.qidBack;
+    final qidPhoto = state.qidPhoto;
     final qid = state.qid;
 
     state = state.copyWith(addToCart: const AsyncLoading());
-    XFile? qidPhoto;
     try {
-      if (item.requiresQid && front != null && back != null) {
-        // The API takes one attachment per line, so both sides go in one image.
-        qidPhoto = await mergeQidPhotos(front: front, back: back);
-      }
       final isAdded = await updateCart.updateCart(
         itemId: item.websiteItemId,
         quantity: quantity,
         pickupPointId: pickupPointId,
         qid: item.requiresQid ? qid : null,
-        file: qidPhoto,
+        file: item.requiresQid ? qidPhoto : null,
         attributionToken: attributionToken,
         isPriceModifier: item.hasSlaughterFee,
         express: item.isUdhiyaItem != 1,
@@ -77,18 +67,6 @@ class MubadaraItemController extends _$MubadaraItemController {
     } catch (error, stackTrace) {
       if (!ref.mounted) return;
       state = state.copyWith(addToCart: AsyncError(error, stackTrace));
-    } finally {
-      await _deleteQuietly(qidPhoto);
-    }
-  }
-
-  /// The merged photo is a copy of an ID card, so it does not stay on disk.
-  Future<void> _deleteQuietly(XFile? photo) async {
-    if (photo == null) return;
-    try {
-      await deleteMergedQidPhoto(photo);
-    } catch (error) {
-      debugPrint('Could not delete the merged ID photo: $error');
     }
   }
 

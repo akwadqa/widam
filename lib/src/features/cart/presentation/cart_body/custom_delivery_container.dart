@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../utils/date_label.dart';
 import '../../../../../generated/l10n.dart';
 import '../../../../utils/amount_format.dart';
 import '../../domain/cart/delivery_type.dart';
@@ -50,6 +51,6 @@ class CustomDeliveryContainer extends StatelessWidget {
     if (date == null || slot == null) return null;
     final label = s.earliestDelivery.replaceAll('\n', ' ');
     return CartSlotLine(
-        text: '$label: ${date.dateFormatted}، ${slot.timeFormatted}');
+        text: '$label: ${shortMonthLabel(date.dateFormatted)}، ${slot.timeFormatted}');
   }
 }
